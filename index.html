@@ -295,6 +295,37 @@ p{margin:0;text-wrap:pretty}
 .cursor-af.lock i{border-color:var(--rec)}
 @media (hover:none),(pointer:coarse){.cursor-af{display:none}}
 
+
+/* BRANDING: tablero de marca en 3D que se acerca y entra en foco con el scroll */
+.brandscene{position:absolute;inset:0;background:radial-gradient(120% 90% at 64% 40%,#26221A 0%,#181712 45%,var(--bg) 100%);overflow:hidden;perspective:1100px;perspective-origin:64% 42%}
+.brandscene .bs-grid{position:absolute;left:-50%;right:-50%;top:52%;height:140%;background-image:linear-gradient(rgba(242,232,216,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,232,216,.07) 1px,transparent 1px);background-size:80px 80px;transform:rotateX(78deg) translateY(var(--gy,0px));transform-origin:50% 0;-webkit-mask:linear-gradient(180deg,transparent,#000 30%,#000 60%,transparent);mask:linear-gradient(180deg,transparent,#000 30%,#000 60%,transparent)}
+.bs-world{position:absolute;left:64%;top:42%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+.bs-el{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform,filter,opacity}
+.bs-logo{width:300px;height:300px;margin:-150px 0 0 -150px;display:grid;place-items:center;border-radius:40px;background:linear-gradient(160deg,#211E16,#141309);border:1px solid rgba(242,232,216,.14);box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.bs-logo svg{width:62%;height:62%;color:var(--ink)}
+.bs-logo svg path{stroke-dasharray:60;stroke-dashoffset:var(--draw,60)}
+.bs-logo small{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;line-height:16px;color:var(--ink-mute);letter-spacing:.12em}
+.bs-sw{width:104px;margin:-70px 0 0 -52px;background:#F4EFE6;border-radius:12px;padding:8px 8px 10px;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.bs-sw i{display:block;height:84px;border-radius:6px;background:var(--c)}
+.bs-sw span{display:block;margin-top:8px;font-family:var(--mono);font-size:11px;line-height:14px;color:#3A3428}
+.bs-type{width:230px;margin:-90px 0 0 -115px;padding:20px;border-radius:16px;background:var(--ink);color:#131209;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.bs-type b{display:block;font-size:88px;line-height:1;font-weight:600;letter-spacing:-0.04em}
+.bs-type span{display:block;margin-top:10px;font-family:var(--mono);font-size:11px;line-height:14px;color:#5A5243}
+.bs-card{width:240px;height:140px;margin:-70px 0 0 -120px;border-radius:10px;background:#8E2433;color:var(--ink);padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.bs-card svg{width:34px;height:34px}
+.bs-card span{font-size:12px;line-height:16px;opacity:.85}
+.bs-ph{width:220px;margin:-80px 0 0 -110px;background:#F4EFE6;padding:8px 8px 28px;border-radius:3px;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.bs-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.bs-ph span{position:absolute;left:10px;bottom:7px;font-family:var(--mono);font-size:11px;line-height:14px;color:#3A3428}
+.bs-dist{position:absolute;z-index:2;left:64%;top:calc(42% + 200px);transform:translateX(-50%);display:flex;gap:var(--s200);font-family:var(--mono);font-size:12px;line-height:16px;color:var(--ink-soft);white-space:nowrap}
+.bs-dist b{color:var(--rec);font-weight:500}
+@media (max-width:860px){
+  .brandscene{perspective-origin:50% 30%}
+  .bs-world{left:50%;top:30%}
+  .bs-dist{left:50%;top:calc(30% + 130px)}
+  .bs-logo{width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:28px}
+  .bs-logo small{bottom:10px}
+}
 /* Secciones */
 section.block{padding-block:var(--s900)}
 .eyebrow-tag{color:var(--rec);margin-bottom:var(--s200);display:block}
@@ -513,11 +544,25 @@ footer{border-top:1px solid var(--line);padding-block:var(--s600) calc(var(--s60
     <span class="anchor" id="redes" style="top:50%"></span>
     <span class="anchor" id="pauta" style="top:75%"></span>
     <div class="stage" id="stage">
-      <img class="frame on" src="assets/branding.jpg" alt="" data-frame>
+      <div class="frame on brandscene" data-frame id="brandScene" aria-hidden="true">
+        <div class="bs-grid"></div>
+        <div class="bs-world" id="bsWorld">
+          <div class="bs-el bs-logo" data-z="0" data-x="0" data-y="0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26 16 6l11 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="6" r="3" fill="#E5483A"/></svg><small>TU MARCA</small></div>
+          <div class="bs-el bs-sw" data-z="-300" data-x="-330" data-y="-170" data-r="-8" style="--c:#E5483A"><i></i><span>#E5483A</span></div>
+          <div class="bs-el bs-sw" data-z="-700" data-x="300" data-y="-200" data-r="6" style="--c:#8A8A4A"><i></i><span>#8A8A4A</span></div>
+          <div class="bs-el bs-sw" data-z="-1300" data-x="-120" data-y="-300" data-r="-4" style="--c:#F2E8D8"><i></i><span>#F2E8D8</span></div>
+          <div class="bs-el bs-type" data-z="-500" data-x="360" data-y="150" data-r="5"><b>Aa</b><span>Tipografía principal</span></div>
+          <div class="bs-el bs-card" data-z="-900" data-x="-380" data-y="170" data-r="-6"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26 16 6l11 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="6" r="3" fill="#E5483A"/></svg><span>Tarjeta · papelería</span></div>
+          <div class="bs-el bs-ph" data-z="-1100" data-x="420" data-y="-40" data-r="4"><img src="assets/paleta.jpg" alt="" loading="lazy"><span>Paleta</span></div>
+          <div class="bs-el bs-ph" data-z="-1600" data-x="-430" data-y="-20" data-r="-5"><img src="assets/boceto.jpg" alt="" loading="lazy"><span>Bocetos</span></div>
+          <div class="bs-el bs-ph" data-z="-2000" data-x="80" data-y="260" data-r="3"><img src="assets/diseno.jpg" alt="" loading="lazy"><span>Aplicaciones</span></div>
+        </div>
+        <div class="bs-dist"><span>DISTANCIA <b id="bsDist">50 m</b></span><span id="bsFocus">BUSCANDO FOCO</span></div>
+      </div>
       <img class="frame" src="assets/fotografia.jpg" alt="" data-frame loading="lazy">
       <img class="frame" src="assets/redes.jpg" alt="" data-frame loading="lazy">
       <img class="frame" src="assets/pauta.jpg" alt="" data-frame loading="lazy">
-      <video class="clip" data-clip data-src="assets/branding.mp4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      <video class="clip" data-clip muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
       <video class="clip" data-clip data-src="assets/fotografia.mp4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
       <video class="clip" data-clip data-src="assets/redes.mp4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
       <video class="clip" data-clip data-src="assets/pauta.mp4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
@@ -571,7 +616,7 @@ footer{border-top:1px solid var(--line);padding-block:var(--s600) calc(var(--s60
       <aside class="roll" aria-label="Tomas reveladas">
         <div class="roll-head caption-5 mono"><span>Carrete</span><span id="rollCount">1 / 4</span></div>
         <div class="prints">
-          <figure class="print in" style="--r:-4deg;margin:0"><img src="assets/branding.jpg" alt=""><span>01 · Branding</span></figure>
+          <figure class="print in" style="--r:-4deg;margin:0"><img src="assets/paleta.jpg" alt=""><span>01 · Branding</span></figure>
           <figure class="print" style="--r:3deg;margin:0;top:12px"><img src="assets/fotografia.jpg" alt=""><span>02 · Fotografía</span></figure>
           <figure class="print" style="--r:-2deg;margin:0;top:24px"><img src="assets/redes.jpg" alt=""><span>03 · Redes</span></figure>
           <figure class="print" style="--r:5deg;margin:0;top:36px"><img src="assets/pauta.jpg" alt=""><span>04 · Pauta</span></figure>
@@ -854,7 +899,7 @@ footer{border-top:1px solid var(--line);padding-block:var(--s600) calc(var(--s60
       <details><summary>Política de privacidad</summary><p>Usamos los datos del formulario solo para responderte y coordinar la llamada. No los compartimos con terceros. {{texto_legal_privacidad}}</p></details>
       <details><summary>Términos</summary><p>{{texto_legal_terminos}}</p></details>
     </div>
-    <p class="credits caption-5">Videos: <a href="https://mixkit.co/free-stock-video/camera/" target="_blank" rel="noopener">Mixkit</a> (licencia gratuita de Mixkit): obturador de cámara réflex, anillo de enfoque de un lente, fotógrafo con cámara, tinta roja en agua, sesión de fotos en estudio, persona usando redes en el celular y partículas encendidas. Fotos (incluidas las de los anuncios de ejemplo): <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a> (licencia Unsplash). © 2026 Vértice Studio Creativo.</p>
+    <p class="credits caption-5">Videos: <a href="https://mixkit.co/free-stock-video/camera/" target="_blank" rel="noopener">Mixkit</a> (licencia gratuita de Mixkit): obturador de cámara réflex, anillo de enfoque de un lente, fotógrafo con cámara, sesión de fotos en estudio, persona usando redes en el celular y partículas encendidas. Fotos (incluidas las de los anuncios de ejemplo): <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a> (licencia Unsplash). © 2026 Vértice Studio Creativo.</p>
   </div>
 </footer>
 
@@ -910,7 +955,7 @@ footer{border-top:1px solid var(--line);padding-block:var(--s600) calc(var(--s60
 
   /* Carga de un clip como blob (scrub fluido) */
   const loadClip = async (v) => {
-    const src = v.dataset.src; v.preload = 'auto';
+    const src = v.dataset.src; if (!src) return false; v.preload = 'auto';
     try { const r = await fetch(src); if (!r.ok) throw 0; v.src = URL.createObjectURL(await r.blob()); } catch { v.src = src; }
     const ok = await new Promise((res) => { v.addEventListener('loadeddata', () => res(true), { once: true }); v.addEventListener('error', () => res(false), { once: true }); });
     if (ok) { await v.play().catch(() => {}); v.pause(); }
@@ -1002,6 +1047,48 @@ footer{border-top:1px solid var(--line);padding-block:var(--s600) calc(var(--s60
       sync();
     }
   };
+
+
+  /* BRANDING: la marca se ve chiquita y desenfocada de lejos; con el scroll nos acercamos y entra en foco */
+  const bsScene = document.getElementById('brandScene');
+  const bsWorld = document.getElementById('bsWorld');
+  const bsEls = [...bsScene.querySelectorAll('.bs-el')];
+  const bsDist = document.getElementById('bsDist');
+  const bsFocus = document.getElementById('bsFocus');
+  const bsGrid = bsScene.querySelector('.bs-grid');
+  const renderBrand = () => {
+    const r = world.getBoundingClientRect();
+    const span = r.height - innerHeight;
+    const lp = reduce ? 1 : clamp((-r.top / (span || 1)) * N * 1.15);
+    const e = 1 - Math.pow(1 - lp, 3);
+    const small = innerWidth <= 860 ? 0.55 : 1;
+    const travel = e * 2100;
+    bsEls.forEach((el) => {
+      const z0 = +el.dataset.z;
+      const isLogo = z0 === 0;
+      const zz = isLogo ? -1400 * (1 - e) : (z0 - 1400) + travel;
+      const x = +el.dataset.x * small, y = +el.dataset.y * small, rot = +(el.dataset.r || 0);
+      const far = Math.abs(Math.min(zz, 0));
+      const blur = isLogo ? (1 - e) * 14 : Math.min(far / 140, 6) + Math.max(0, zz) / 60;
+      const op = zz > 700 ? Math.max(0, 1 - (zz - 700) / 300) : 1;
+      el.style.transform = `translate3d(${x}px,${y}px,${zz}px) rotate(${rot * (1 - e * .5)}deg)`;
+      el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : 'none';
+      el.style.opacity = String(op);
+    });
+    bsScene.style.setProperty('--draw', String(60 * (1 - clamp(e * 1.3))));
+    bsGrid.style.setProperty('--gy', `${travel * 0.06}px`);
+    const m = Math.max(1, Math.round(50 - e * 49));
+    bsDist.textContent = `${m} m`;
+    bsFocus.textContent = e > 0.92 ? 'EN FOCO' : 'BUSCANDO FOCO';
+  };
+  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    stage.addEventListener('pointermove', (ev) => {
+      if (current !== 0) return;
+      const x = ev.clientX / innerWidth - 0.5, y = ev.clientY / innerHeight - 0.5;
+      bsWorld.style.setProperty('--ry', `${x * 16}deg`); bsWorld.style.setProperty('--rx', `${-y * 12}deg`);
+    });
+    stage.addEventListener('pointerleave', () => { bsWorld.style.setProperty('--ry', '0deg'); bsWorld.style.setProperty('--rx', '0deg'); });
+  }
 
   /* Nav actual */
   const navLinks = [...document.querySelectorAll('[data-nav]')];
@@ -1126,7 +1213,7 @@ footer{border-top:1px solid var(--line);padding-block:var(--s600) calc(var(--s60
     dialField.classList.remove('invalid'); dialField.querySelector('.err').textContent = '';
   });
 
-  const tick = () => { renderHero(); renderWheel(); renderWorld(); renderAds(); renderNav(); if (!reduce) stepTagline(); };
+  const tick = () => { renderHero(); renderWheel(); renderWorld(); renderBrand(); renderAds(); renderNav(); if (!reduce) stepTagline(); };
   let queued = false;
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
   addEventListener('scroll', onScroll, { passive: true });

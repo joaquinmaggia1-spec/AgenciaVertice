@@ -9,4 +9,4 @@ Dirección: sitio por capítulos (ref. tablero Pinterest "landiggg") con una cá
 - El formulario arma un mensaje de WhatsApp/email; no guarda los datos en ningún servidor.
 
 ## Créditos
-Fotos: Unsplash (licencia Unsplash).
+Fotos: las de `assets/trabajos/` son sesiones reales de Vértice (gimnasio, evento de agencia de viajes, catering, glamping), optimizadas a 1400px / 720x900 para los recortes 4:5. `assets/trabajos/dron.jpg` es de Unsplash (licencia Unsplash) hasta tener una toma aérea propia. Resto: Unsplash.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vértice · Hacemos foco en que vendas más</title>
-<meta name="description" content="Vértice es una agencia de marketing digital de Las Varillas, Córdoba. Estrategia, redes, publicidad en Meta y Google, branding, contenido y landings para dueños de negocios que quieren crecer con método.">
+<meta name="description" content="Vértice es una agencia de marketing digital de Las Varillas, Córdoba. Estrategia, redes, publicidad en Meta y Google, branding, foto, video, dron y landings para dueños de negocios que quieren crecer con método.">
 <meta name="theme-color" content="#0A1410">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vértice · Agencia digital para escalar tu negocio">
@@ -256,6 +256,25 @@ main,.foot{position:relative;z-index:2}
 .svc li::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:50%;background:var(--green)}
 @media (hover:hover) and (pointer:fine){.svc:hover{transform:translateY(-4px);border-color:var(--line-2)}}
 .svc-note{margin-top:var(--s300);color:var(--ink-3)}
+/* dron: tarjeta destacada a lo ancho */
+.svc-dron{grid-column:1/-1;display:grid;gap:var(--s300);padding:var(--s200);overflow:hidden;border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
+.svc-dron .svc-media{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#13241c}
+.svc-dron .svc-media img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-dron .svc-body{padding:var(--s100) var(--s100) var(--s200)}
+.svc-dron .tag{display:inline-block;margin-left:var(--s100);vertical-align:12px;padding:2px 10px;border-radius:999px;background:rgba(75,227,154,.16);color:var(--green)}
+.svc-dron .btn{margin-top:var(--s300)}
+@media (min-width:768px){.svc-dron{grid-template-columns:1.1fr 1fr;align-items:center;gap:var(--s500)}.svc-dron .svc-media{aspect-ratio:auto;height:100%;min-height:340px}}
+/* rollo de sesiones reales */
+.roll .sec-head{margin-bottom:var(--s500)}
+.roll-track{display:flex;gap:var(--s200);overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s100) max(16px,calc((100vw - 1200px)/2)) var(--s300);scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;-webkit-overflow-scrolling:touch}
+.roll-track:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.roll-item{flex:none;margin:0;height:clamp(300px,44vh,440px);aspect-ratio:9/16;scroll-snap-align:center;position:relative;border-radius:18px;overflow:hidden;background:#1a1530;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.roll-item.wide{aspect-ratio:16/10}
+.roll-item:nth-child(3n+2){transform:translateY(24px)}
+.roll-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease-out)}
+.roll-item figcaption{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(10,20,16,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ECF3EE}
+@media (hover:hover) and (pointer:fine){.roll-item:hover img{transform:scale(1.04)}}
+@media (max-width:640px){.roll-item{height:58vh}.roll-item.wide{aspect-ratio:4/5}.roll-item:nth-child(3n+2){transform:none}}
 
 /* ───────── 03 · Cámara desarmada ───────── */
 #como{height:520vh}
@@ -527,7 +546,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   </div>
 </section>
 
-<!-- ───────── 02 · QUÉ HACEMOS: seis disparos ───────── -->
+<!-- ───────── 02 · QUÉ HACEMOS: seis disparos (sesiones reales) ───────── -->
 <section class="seq" id="que" data-theme-sec="violet" data-hud="02 Qué hacemos|f/4|1/250|ISO 400" aria-labelledby="que-t">
   <span class="marker" style="top:50vh" data-cam='{"x":0,"y":0.14,"s":0.74,"yaw":0,"pitch":0.06,"roll":0}' data-cam-m='{"x":0,"y":0.12,"s":0.8,"yaw":0,"pitch":0.06,"roll":0}'></span>
   <span class="marker" style="top:calc(50vh + 55vh)" data-cam='{"x":0,"y":0.03,"s":0.82,"yaw":0,"pitch":0.06,"roll":0}' data-cam-m='{"x":0,"y":-0.07,"s":0.85,"yaw":0,"pitch":0.06,"roll":0}'></span>
@@ -537,19 +556,19 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
     <div class="que-head" id="queHead">
       <p class="kicker caption-3" style="justify-content:center"><b>02</b> Qué hacemos</p>
       <h2 class="display d-lg" id="que-t">Seis disparos.<br><em class="v">Un mismo objetivo.</em></h2>
-      <p class="body-3">Cada foto que sale de la cámara es una parte de lo que hacemos por tu negocio.</p>
+      <p class="body-3">Cada foto que sale de la cámara es de una sesión real que hizo el equipo.</p>
     </div>
     <div class="shots" id="shots">
-      <figure class="shot" data-title="Estrategia de marketing" data-desc="Auditoría, competencia y un plan claro antes de invertir."><img src="assets/estrategia.jpg" alt="Reunión de estrategia frente a una pantalla" loading="lazy"><figcaption><span>01</span>Estrategia</figcaption></figure>
-      <figure class="shot" data-title="Gestión de redes" data-desc="Calendario, diseño, copy, publicación y reporte mensual."><img src="assets/redes.jpg" alt="Perfil de Instagram en un celular" loading="lazy"><figcaption><span>02</span>Redes</figcaption></figure>
-      <figure class="shot" data-title="Publicidad en Meta y Google" data-desc="Campañas segmentadas, optimizadas y medidas peso por peso."><img src="assets/pauta.jpg" alt="Pantalla con métricas de campañas" loading="lazy"><figcaption><span>03</span>Publicidad</figcaption></figure>
-      <figure class="shot" data-title="Branding y diseño" data-desc="Logo, paleta, tipografías y piezas que se ven de la misma marca."><img src="assets/branding.jpg" alt="Muestras de color y bocetos de identidad" loading="lazy"><figcaption><span>04</span>Branding</figcaption></figure>
-      <figure class="shot" data-title="Foto y video" data-desc="Producto, equipo, local y videos cortos para redes."><img src="assets/producto.jpg" alt="Foto de producto: zapato verde sobre una base" loading="lazy"><figcaption><span>05</span>Foto y video</figcaption></figure>
-      <figure class="shot" data-title="Landing pages" data-desc="Páginas que convierten, conectadas a WhatsApp y al píxel."><img src="assets/landing.jpg" alt="Boceto de una página web en una tablet" loading="lazy"><figcaption><span>06</span>Landings</figcaption></figure>
+      <figure class="shot" data-title="Sesión de marca · gimnasio" data-desc="Retratos y entrenamiento real para redes y publicidad."><img src="assets/trabajos/gym-peso-muerto-45.jpg" alt="Entrenador levantando una barra con discos en un gimnasio" width="720" height="900" loading="lazy"><figcaption><span>01</span>Gimnasio</figcaption></figure>
+      <figure class="shot" data-title="Cobertura de evento" data-desc="Presentación de una agencia de viajes: sala, oradores y público."><img src="assets/trabajos/evento-sala-45.jpg" alt="Sala llena durante la presentación de una agencia de viajes" width="720" height="900" loading="lazy"><figcaption><span>02</span>Evento</figcaption></figure>
+      <figure class="shot" data-title="Fotografía gastronómica" data-desc="Producto en primer plano para menú, redes y anuncios."><img src="assets/trabajos/gastro-05-45.jpg" alt="Tabla de bocados de catering en primer plano" width="720" height="900" loading="lazy"><figcaption><span>03</span>Gastronomía</figcaption></figure>
+      <figure class="shot" data-title="Turismo y glamping" data-desc="Imágenes que venden la experiencia antes de la reserva."><img src="assets/trabajos/glamping-45.jpg" alt="Domo de glamping en medio del monte al atardecer" width="720" height="900" loading="lazy"><figcaption><span>04</span>Glamping</figcaption></figure>
+      <figure class="shot" data-title="Foto grupal del evento" data-desc="El cierre de la jornada, con todos los asistentes."><img src="assets/trabajos/evento-grupo-45.jpg" alt="Foto grupal de los asistentes al evento" width="720" height="900" loading="lazy"><figcaption><span>05</span>Grupo</figcaption></figure>
+      <figure class="shot" data-title="Contenido para redes" data-desc="Piezas verticales listas para reels e historias."><img src="assets/trabajos/gym-mancuerna-45.jpg" alt="Hombre entrenando con mancuernas frente a la cámara" width="720" height="900" loading="lazy"><figcaption><span>06</span>Reels</figcaption></figure>
     </div>
     <div class="shot-hud" id="shotHud" aria-live="polite">
       <div class="c caption-3"><b>Disparo <span data-n class="tnum">01</span></b> / 06</div>
-      <div class="t" data-t>Estrategia de marketing</div>
+      <div class="t" data-t>Sesión de marca · gimnasio</div>
       <div class="d caption-2" data-d></div>
     </div>
   </div>
@@ -569,10 +588,37 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
       <article class="svc reveal" style="--d:1"><span class="n">02</span><h3 class="heading-5">Gestión de redes</h3><p class="body-3">Planificamos, diseñamos, escribimos y publicamos con la voz de tu marca, pensando en vender.</p><ul><li>Calendario mensual</li><li>Diseño de posteos y copy</li><li>Publicación y reporte mensual</li></ul></article>
       <article class="svc reveal" style="--d:2"><span class="n">03</span><h3 class="heading-5">Publicidad en Meta y Google</h3><p class="body-3">Campañas para llegar a quien te puede comprar, y un reporte de qué pasó con cada peso.</p><ul><li>Meta Ads (Instagram y Facebook)</li><li>Google Ads (Buscador, Display, YouTube)</li><li>Optimización y reportes</li></ul></article>
       <article class="svc reveal"><span class="n">04</span><h3 class="heading-5">Branding y diseño</h3><p class="body-3">Una identidad clara para que tu marca se vea igual de profesional en todos lados.</p><ul><li>Logo, paleta y tipografías</li><li>Manual de marca simple</li><li>Piezas para redes, flyers y presentaciones</li></ul></article>
-      <article class="svc reveal" style="--d:1"><span class="n">05</span><h3 class="heading-5">Foto y video</h3><p class="body-3">El contenido que tu marca necesita: producto, equipo, local y videos cortos.</p><ul><li>Fotografía de producto y de marca</li><li>Video para redes y edición</li><li>Cobertura de eventos</li></ul></article>
+      <article class="svc reveal" style="--d:1"><span class="n">05</span><h3 class="heading-5">Foto y video</h3><p class="body-3">El contenido que tu marca necesita: producto, equipo, local y videos cortos.</p><ul><li>Fotografía de producto y de marca</li><li>Video para redes y edición</li><li>Cobertura de eventos y gastronomía</li></ul></article>
       <article class="svc reveal" style="--d:2"><span class="n">06</span><h3 class="heading-5">Landing pages</h3><p class="body-3">Páginas pensadas para convertir visitas en consultas o ventas.</p><ul><li>Diseño y desarrollo a medida</li><li>Integración con WhatsApp</li><li>Píxel y medición de conversiones</li></ul></article>
+      <article class="svc svc-dron reveal">
+        <figure class="svc-media"><img src="assets/trabajos/dron.jpg" alt="Dron con cámara volando sobre un bosque" width="1400" height="934" loading="lazy"></figure>
+        <div class="svc-body"><span class="n">07</span><span class="tag caption-3">Nuevo</span><h3 class="heading-5">Dron: foto y video aéreo</h3><p class="body-3">Tomas desde el aire para mostrar lo que desde el piso no se ve: tu predio, tu obra, tu evento o el paisaje que rodea tu negocio.</p><ul><li>Fotografía aérea</li><li>Video aéreo editado para redes y web</li><li>Campos, obras, inmobiliarias, turismo y eventos</li></ul><a class="btn btn-ghost" href="#contacto">Consultá por una sesión con dron</a></div>
+      </article>
     </div>
     <p class="svc-note caption-2">La inversión en publicidad se paga directo a Meta o Google. Branding se cotiza aparte del plan mensual.</p>
+  </div>
+</section>
+
+<!-- Sesiones reales -->
+<section class="section roll" id="sesiones" data-theme-sec="violet" data-hud="02 Sesiones reales|f/2|1/160|ISO 800" aria-labelledby="ses-t">
+  <span class="marker" style="top:50%" data-cam='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}'></span>
+  <div class="wrap">
+    <div class="sec-head roll-head">
+      <p class="kicker caption-3 reveal"><b>02</b> Sesiones reales</p>
+      <h2 class="display d-md reveal" id="ses-t" style="--d:1">Fotos nuestras,<br><em>no de catálogo.</em></h2>
+      <p class="body-lead reveal" style="--d:2">Gimnasios, gastronomía, turismo y eventos. Así trabajamos cuando vamos a tu negocio con la cámara.</p>
+    </div>
+  </div>
+  <div class="roll-track" tabindex="0" aria-label="Galería de sesiones, desplazable hacia los costados">
+        <figure class="roll-item"><img src="assets/trabajos/gym-soga.jpg" alt="Entrenamiento con soga en el gimnasio" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gastro-01.jpg" alt="Bocados de catering sobre una tabla de madera" loading="lazy"><figcaption class="caption-3">Catering</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/evento-charla.jpg" alt="Oradora presentando frente al público" loading="lazy"><figcaption class="caption-3">Agencia de viajes</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/glamping.jpg" alt="Domo de glamping en el monte" loading="lazy"><figcaption class="caption-3">Glamping</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gym-plancha.jpg" alt="Entrenador haciendo plancha sobre el césped sintético" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gastro-06.jpg" alt="Detalle de la mesa de catering durante el evento" loading="lazy"><figcaption class="caption-3">Catering</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/evento-grupo.jpg" alt="Foto grupal con todos los asistentes al evento" loading="lazy"><figcaption class="caption-3">Agencia de viajes</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gastro-07.jpg" alt="Primer plano de bocados con tomate y albahaca" loading="lazy"><figcaption class="caption-3">Catering</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/gym-peso-muerto.jpg" alt="Entrenador haciendo peso muerto" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
   </div>
 </section>
 
@@ -630,7 +676,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
           <button type="button" id="whoNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
-      <figure class="who-photo who-anim" style="margin:0 auto"><img id="whoImg" src="assets/comercio.jpg" alt="Dueño de un local atendiendo a una clienta en el mostrador"></figure>
+      <figure class="who-photo who-anim" style="margin:0 auto"><img id="whoImg" src="assets/trabajos/gastro-01-45.jpg" alt="Bocados de catering sobre una tabla, de una sesión gastronómica"></figure>
       <div class="who-goal">
         <span class="caption-3" style="color:var(--ink-3)">Objetivo</span>
         <span class="big who-anim" id="whoGoal">Más gente <em>en la puerta.</em></span>
@@ -903,9 +949,9 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 
   /* Para quién: slider con eco tipográfico + theming */
   const WHO = [
-    { echo: 'Comercios', h: 'Comercios y<br><em>negocios locales.</em>', t: 'Locales, gastronomía, salud, servicios del barrio. Que te encuentren los de la zona y te escriban por WhatsApp.', g: 'Más gente <em>en la puerta.</em>', img: 'comercio.jpg', alt: 'Dueño de un local atendiendo a una clienta en el mostrador', theme: 'green', short: 'Comercios y negocios locales' },
+    { echo: 'Comercios', h: 'Comercios y<br><em>negocios locales.</em>', t: 'Locales, gastronomía, salud, servicios del barrio. Que te encuentren los de la zona y te escriban por WhatsApp.', g: 'Más gente <em>en la puerta.</em>', img: 'trabajos/gastro-01-45.jpg', alt: 'Bocados de catering sobre una tabla, de una sesión gastronómica', theme: 'green', short: 'Comercios y negocios locales' },
     { echo: 'Online', h: 'Tiendas<br><em>online.</em>', t: 'Marcas que venden por web o Instagram y necesitan más ventas con un costo por compra que cierre.', g: 'Más ventas <em>rentables.</em>', img: 'ecommerce.jpg', alt: 'Cliente pagando con tarjeta en un terminal de cobro', theme: 'violet', short: 'Tiendas online' },
-    { echo: 'Profesionales', h: 'Servicios<br><em>profesionales.</em>', t: 'Estudios, consultoras y profesionales independientes. Que la agenda se llene de consultas que valen la pena.', g: 'Clientes <em>de calidad.</em>', img: 'servicios.jpg', alt: 'Profesionales trabajando frente a sus computadoras', theme: 'mint', short: 'Servicios profesionales' },
+    { echo: 'Profesionales', h: 'Servicios<br><em>profesionales.</em>', t: 'Estudios, consultoras y profesionales independientes. Que la agenda se llene de consultas que valen la pena.', g: 'Clientes <em>de calidad.</em>', img: 'trabajos/evento-charla-45.jpg', alt: 'Oradora presentando frente al público en un evento', theme: 'mint', short: 'Servicios profesionales' },
   ];
   const who = document.getElementById('para-quien');
   let wi = 0, busy = false;

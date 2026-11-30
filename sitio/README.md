@@ -1,7 +1,7 @@
 # Vértice · Sitio para dueños de negocios
 
 Sitio estático (sin build): `index.html`, `privacidad.html`, `favicon.svg`, `assets/`.
-Dirección: "El punto más alto". Verdes + violeta, Manrope, logo en serif (placeholder recreado del wordmark).
+Dirección: cámara réflex 3D (Three.js r160, vendorizado en assets/vendor) que dispara y lanza fotos de los servicios con el scroll. Verdes + violeta, Manrope, logo en serif (placeholder).
 
 ## Pendiente
 - Logo original en SVG/PNG grande (hoy es un wordmark en Cinzel, `data-logo`).

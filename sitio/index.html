@@ -124,62 +124,89 @@ section{position:relative}
 .mobile-menu ul a small{font-size:12px;line-height:16px;color:var(--ink-3);font-weight:600;letter-spacing:.08em}
 .mobile-menu .btn{width:100%}
 
-/* ───────── Hero ───────── */
-.hero{padding:144px 0 var(--s800);overflow:hidden}
-@media (min-width:1024px){.hero{padding:168px 0 var(--s900);min-height:min(100svh,920px);display:flex;align-items:center}}
-.hero .wrap{display:grid;gap:var(--s700);align-items:center}
-@media (min-width:1024px){.hero .wrap{grid-template-columns:1.05fr 1fr;gap:var(--s600)}}
-.hero h1{max-width:680px;background:linear-gradient(90deg,#FFFFFF 0%,#C9D8CF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--green) 0%,var(--violet-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .sub{max-width:560px;margin:var(--s300) 0 0;color:var(--ink-2)}
+/* ───────── Hero · cámara 3D ───────── */
+.camwrap{position:relative;height:520vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.stage-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(42% 46% at 50% 52%,rgba(75,227,154,.16),rgba(75,227,154,0) 70%),radial-gradient(30% 34% at 62% 40%,rgba(143,107,255,.16),rgba(143,107,255,0) 70%);
+  transform:scale(calc(1 - var(--outro,0) * .1))}
+#cam3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;z-index:1;outline:none}
+.grabbing #cam3d{cursor:grabbing}
+#cam3d:focus-visible{outline:2px solid var(--violet-2);outline-offset:-6px;border-radius:24px}
+.cam-fallback{display:none;position:absolute;left:50%;top:50%;width:min(56vw,520px);transform:translate(-50%,-50%);border-radius:24px;opacity:.85}
+.nogl .cam-fallback{display:block}
+.nogl #cam3d{pointer-events:none}
+
+.hero-copy{position:absolute;inset:0;z-index:3;display:flex;align-items:center;pointer-events:none;will-change:transform,opacity}
+.hero-copy .wrap{pointer-events:none}
+.hero-copy .wrap > *{pointer-events:auto;max-width:560px}
+.hero-copy h1{max-width:620px;background:linear-gradient(90deg,#FFFFFF 0%,#C9D8CF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy h1 em{font-style:normal;background:linear-gradient(90deg,var(--green) 0%,var(--violet-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy .sub{margin:var(--s300) 0 0;color:var(--ink-2)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s100);margin-top:var(--s500)}
-.hero-note{display:flex;align-items:center;gap:var(--s75);margin-top:var(--s300);color:var(--ink-3)}
-.hero-note svg{width:16px;height:16px;color:var(--green)}
+@media (max-width:899px){
+  .hero-copy{align-items:flex-start;padding-top:112px}
+  .hero-copy .sub{font-size:16px;line-height:24px;margin-top:var(--s200)}
+  .hero-ctas{margin-top:var(--s300)}
+}
+@media (max-width:899px) and (max-height:760px){.hero-copy .sub{display:none}}
 
 /* load choreography */
 .js .rise{opacity:0;transform:translateY(16px);filter:blur(2px)}
 .loaded .rise{opacity:1;transform:none;filter:none;transition:opacity .6s var(--ease-out),transform .6s var(--ease-out),filter .6s var(--ease-out);transition-delay:calc(var(--i,0) * 110ms)}
+.js #cam3d{opacity:0;transform:scale(.96)}
+.loaded.cam-ready #cam3d{opacity:1;transform:none;transition:opacity .9s var(--ease-out) .2s,transform 1.1s var(--ease-out) .2s}
 
-/* hero panel */
-.panel-wrap{perspective:1200px;position:relative}
-.panel{position:relative;border-radius:24px;background:var(--surface);border:1px solid var(--line-2);padding:var(--s300);box-shadow:0 40px 80px -24px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.2);
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
-.panel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s200)}
-.panel-top .k{color:var(--ink-3)}
-.panel-top .v{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.02em;margin-top:var(--s50)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:var(--s50) var(--s100);border-radius:999px;font-size:12px;line-height:16px;font-weight:600;background:rgba(75,227,154,.12);color:var(--green);white-space:nowrap}
-.chip.violet{background:rgba(143,107,255,.16);color:var(--violet-2)}
-.chart{margin-top:var(--s300);position:relative}
-.chart svg{width:100%;height:auto;overflow:visible;display:block}
-.chart .grid line{stroke:rgba(214,238,224,.07)}
-.chart .curve{fill:none;stroke:url(#gCurve);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.js .chart .curve{stroke-dasharray:1;stroke-dashoffset:1}
-.loaded .chart .curve{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--ease-in-out) .35s}
-.chart .area{fill:url(#gArea);opacity:0}
-.loaded .chart .area{opacity:1;transition:opacity 1s ease 1.1s}
-.chart .vertex{opacity:0;transform:scale(.6);transform-origin:center;transform-box:fill-box}
-.loaded .chart .vertex{opacity:1;transform:none;transition:opacity .4s var(--ease-out) 1.8s,transform .5s var(--ease-out) 1.8s}
-.loaded .chart .halo{animation:halo 2.4s var(--ease-out) 2.2s 3}
-@keyframes halo{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.2);opacity:0}}
-.chart .halo{transform-origin:center;transform-box:fill-box;opacity:0}
-.chart-axis{display:flex;justify-content:space-between;color:var(--ink-3);margin-top:var(--s75)}
-.vertex-tag{position:absolute;right:2%;top:-4px;transform:translateY(-100%);opacity:0}
-.loaded .vertex-tag{opacity:1;transition:opacity .4s var(--ease-out) 2s}
-.panel-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s75);margin-top:var(--s300)}
-.stat{border-radius:12px;background:var(--bg-2);border:1px solid var(--line);padding:var(--s100)}
-.stat b{display:block;font-size:18px;line-height:28px;font-weight:600}
-.stat span{color:var(--ink-3);font-size:12px;line-height:16px}
-.float{position:absolute;border-radius:16px;background:rgba(23,42,33,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line-2);padding:var(--s100) var(--s200);box-shadow:0 24px 48px -16px rgba(0,0,0,.6);display:flex;align-items:center;gap:var(--s100);transform:translateZ(60px)}
-.float .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
-.float .ic svg{width:18px;height:18px}
-.float b{display:block;font-size:14px;line-height:20px;font-weight:600}
-.float span{display:block;font-size:12px;line-height:16px;color:var(--ink-3)}
-.float-1{left:-32px;top:132px}
-.float-1 .ic{background:rgba(75,227,154,.14);color:var(--green)}
-.float-2{right:-20px;top:-26px}
-.float-2 .ic{background:rgba(143,107,255,.18);color:var(--violet-2)}
-@media (max-width:640px){.float-1{left:-8px;top:118px}.float-2{right:-6px;top:-30px}.float{padding:var(--s75) var(--s100)}.float .ic{width:30px;height:30px}}
-.panel-legend{margin-top:var(--s200);color:var(--ink-3);text-align:center}
+/* viewfinder brackets */
+.vf{position:absolute;inset:88px 24px 24px;z-index:2;pointer-events:none;opacity:calc(.35 + var(--outro,0) * .3)}
+.vf i{position:absolute;width:28px;height:28px;border:2px solid var(--green);opacity:.55}
+.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:8px}
+.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:8px}
+.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.shutter .vf i{animation:vfSnap .38s var(--ease-out)}
+@keyframes vfSnap{0%{transform:scale(1)}40%{transform:scale(.82);opacity:1}100%{transform:scale(1)}}
+
+/* photos thrown by the camera */
+.shots{position:absolute;inset:0;z-index:4;pointer-events:none}
+.shot{position:absolute;left:0;top:0;margin:0;width:clamp(150px,14.5vw,230px);padding:8px 8px 0;border-radius:14px;background:#EEF3EF;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.08);opacity:0;visibility:hidden;will-change:transform,opacity;transform-origin:50% 50%}
+.shot img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;background:#cfd8d3}
+.shot figcaption{display:flex;align-items:center;gap:8px;padding:8px 4px 10px;color:#0A1410;font-size:13px;line-height:16px;font-weight:600}
+.shot figcaption span{font-size:11px;font-variant-numeric:tabular-nums;color:#1B5E40;background:rgba(75,227,154,.28);padding:2px 6px;border-radius:999px}
+.shot.landed{box-shadow:0 24px 48px -20px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.08)}
+@media (max-width:899px){.shot{width:24vw;max-width:140px;padding:5px 5px 0;border-radius:10px}.shot img{border-radius:6px}.shot figcaption{font-size:11px;padding:6px 2px 7px;gap:4px}.shot figcaption span{display:none}}
+
+/* flash */
+.flash{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(60% 60% at 50% 50%,#fff,rgba(236,243,238,.75));opacity:0}
+.flash.go{animation:flash .42s var(--ease-out)}
+@keyframes flash{0%{opacity:.62}100%{opacity:0}}
+
+/* HUD */
+.hud{position:absolute;z-index:5;left:50%;top:96px;transform:translate(-50%,-12px);width:min(560px,calc(100% - 32px));padding:var(--s200) var(--s300);border-radius:20px;background:rgba(10,20,16,.72);border:1px solid var(--line-2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-align:center;opacity:0;pointer-events:none;transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+.hud.on{opacity:1;transform:translate(-50%,0)}
+.hud-count{color:var(--ink-3)}
+.hud-count b{color:var(--green)}
+.hud-title{margin-top:var(--s50)}
+.hud-desc{color:var(--ink-2);margin-top:var(--s25)}
+.hud-cta{margin-top:var(--s200);display:none;pointer-events:auto}
+.hud.end .hud-cta{display:inline-flex}
+@media (max-width:899px){.hud{top:88px;padding:var(--s100) var(--s200);border-radius:16px}.hud-title{font-size:18px;line-height:24px}}
+
+/* scroll cue */
+.cue{position:absolute;z-index:5;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:var(--s100);color:var(--ink-3);white-space:nowrap;pointer-events:none}
+.cue .mouse{width:20px;height:30px;border:2px solid var(--ink-3);border-radius:10px;position:relative}
+.cue .mouse i{position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:var(--green);animation:cue 1.6s var(--ease-out) infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}100%{transform:translateY(9px);opacity:0}}
+@media (hover:none){.cue .hint-drag{display:none}}
+
+/* reduced motion: sin pin, fotos en grilla */
+.rm .camwrap{height:auto}
+.rm .stage{position:relative;height:auto;min-height:100svh;overflow:visible;padding-bottom:var(--s700)}
+.rm .hero-copy{position:relative;inset:auto;min-height:100svh}
+.rm #cam3d{position:absolute;inset:0;height:100svh}
+.rm .shots{position:relative;inset:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s200);max-width:var(--wrap);margin:0 auto;padding:0 var(--s300)}
+.rm .shot{position:relative;opacity:1;visibility:visible;transform:none!important;width:auto;max-width:none}
+.rm .hud,.rm .cue,.rm .flash{display:none}
 
 /* ───────── Marquee ───────── */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:var(--s300) 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -395,11 +422,9 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
   .js .rise,.js .reveal{opacity:1;transform:none;filter:none}
-  .js .chart .curve{stroke-dashoffset:0}
-  .chart .area,.chart .vertex,.vertex-tag{opacity:1;transform:none}
+  .js #cam3d{opacity:1;transform:none}
   .tagline .w{color:var(--ink)}
   .marquee-track{animation:none}
-  .panel{transform:none!important}
 }
 </style>
 </head>
@@ -433,63 +458,47 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 </div>
 
 <main id="main">
-<!-- ───────── HERO ───────── -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow caption-3 rise" style="--i:0">Agencia de marketing digital</p>
-      <h1 class="heading-1 rise" style="--i:1">Escalá tu negocio<br>con un plan<br><em>que se mide.</em></h1>
-      <p class="sub body-lead rise" style="--i:2">Somos Vértice. Ordenamos tu marca, tus redes y tu publicidad para que vendas más todos los meses, con números claros y sin depender de la suerte.</p>
-      <div class="hero-ctas rise" style="--i:3">
-        <a class="btn btn-primary" href="#contacto">Agendá tu diagnóstico
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="#como">Ver cómo trabajamos</a>
+<!-- ───────── HERO · CÁMARA 3D ───────── -->
+<section class="camwrap" id="top" aria-label="Vértice: escalá tu negocio">
+  <div class="stage" id="stage">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <img class="cam-fallback" src="assets/camara.jpg" alt="" aria-hidden="true">
+    <canvas id="cam3d" tabindex="0" role="img" aria-label="Cámara réflex 3D de Vértice. Arrastrá para girarla y tocala para disparar."></canvas>
+
+    <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div class="hero-copy" id="heroCopy">
+      <div class="wrap">
+        <p class="eyebrow caption-3 rise" style="--i:0">Agencia de marketing digital</p>
+        <h1 class="heading-1 rise" style="--i:1">Escalá tu negocio<br>con un plan<br><em>que se mide.</em></h1>
+        <p class="sub body-lead rise" style="--i:2">Somos Vértice. Ordenamos tu marca, tus redes y tu publicidad para que vendas más todos los meses, con números claros y sin depender de la suerte.</p>
+        <div class="hero-ctas rise" style="--i:3">
+          <a class="btn btn-primary" href="#contacto">Agendá tu diagnóstico
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#que">Ver lo que hacemos</a>
+        </div>
       </div>
-      <p class="hero-note caption-2 rise" style="--i:4">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        Para comercios, e‑commerce y servicios profesionales.
-      </p>
     </div>
 
-    <div class="panel-wrap rise" style="--i:2" aria-label="Panel de ejemplo con una curva de crecimiento" role="img">
-      <div class="panel" id="panel">
-        <div class="panel-top">
-          <div>
-            <div class="caption-3 k">Consultas del mes</div>
-            <div class="v tnum">Panel de ejemplo</div>
-          </div>
-        </div>
-        <div class="chart">
-          <span class="chip violet vertex-tag">Tu vértice</span>
-          <svg viewBox="0 0 400 200" aria-hidden="true">
-            <defs>
-              <linearGradient id="gCurve" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2FB879"/><stop offset=".75" stop-color="#4BE39A"/><stop offset="1" stop-color="#B9A6FF"/></linearGradient>
-              <linearGradient id="gArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4BE39A" stop-opacity=".22"/><stop offset="1" stop-color="#4BE39A" stop-opacity="0"/></linearGradient>
-            </defs>
-            <g class="grid"><line x1="0" x2="400" y1="40" y2="40"/><line x1="0" x2="400" y1="90" y2="90"/><line x1="0" x2="400" y1="140" y2="140"/><line x1="0" x2="400" y1="190" y2="190"/></g>
-            <path class="area" d="M4 178 C40 176 60 170 90 166 S140 150 170 152 S220 128 250 118 S300 86 330 66 S370 30 384 22 L384 200 L4 200 Z"/>
-            <path class="curve" pathLength="1" d="M4 178 C40 176 60 170 90 166 S140 150 170 152 S220 128 250 118 S300 86 330 66 S370 30 384 22"/>
-            <circle class="halo" cx="384" cy="22" r="7" fill="#8F6BFF"/>
-            <g class="vertex"><circle cx="384" cy="22" r="10" fill="#8F6BFF" fill-opacity=".25"/><circle cx="384" cy="22" r="5.5" fill="#B9A6FF"/></g>
-          </svg>
-          <div class="chart-axis caption-3"><span>Mes 1</span><span>Mes 3</span><span>Mes 6</span></div>
-        </div>
-        <div class="panel-foot">
-          <div class="stat"><b>Marca</b><span>Ordenada</span></div>
-          <div class="stat"><b>Pauta</b><span>Medida</span></div>
-          <div class="stat"><b>Ventas</b><span>En subida</span></div>
-        </div>
-        <div class="float float-1" aria-hidden="true">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg></div>
-          <div><b>Nueva consulta</b><span>desde un anuncio en Instagram</span></div>
-        </div>
-        <div class="float float-2" aria-hidden="true">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
-          <div><b>Reporte mensual</b><span>listo para revisar</span></div>
-        </div>
-      </div>
-      <p class="panel-legend caption-2">Ilustración. Los números reales los vemos juntos en el diagnóstico.</p>
+    <div class="shots" id="shots">
+      <figure class="shot" data-title="Estrategia de marketing" data-desc="Auditoría, competencia y un plan claro antes de invertir."><img src="assets/estrategia.jpg" alt="Reunión de estrategia frente a una pantalla" loading="lazy"><figcaption><span>01</span>Estrategia</figcaption></figure>
+      <figure class="shot" data-title="Gestión de redes" data-desc="Calendario, diseño, copy, publicación y reporte mensual."><img src="assets/redes.jpg" alt="Perfil de Instagram en un celular" loading="lazy"><figcaption><span>02</span>Redes</figcaption></figure>
+      <figure class="shot" data-title="Publicidad en Meta y Google" data-desc="Campañas segmentadas, optimizadas y medidas peso por peso."><img src="assets/pauta.jpg" alt="Pantalla con métricas de campañas" loading="lazy"><figcaption><span>03</span>Publicidad</figcaption></figure>
+      <figure class="shot" data-title="Branding y diseño" data-desc="Logo, paleta, tipografías y piezas que se ven de la misma marca."><img src="assets/branding.jpg" alt="Muestras de color y bocetos de identidad" loading="lazy"><figcaption><span>04</span>Branding</figcaption></figure>
+      <figure class="shot" data-title="Foto y video" data-desc="Producto, equipo, local y videos cortos para redes."><img src="assets/producto.jpg" alt="Foto de producto: zapato verde sobre una base" loading="lazy"><figcaption><span>05</span>Foto y video</figcaption></figure>
+      <figure class="shot" data-title="Landing pages" data-desc="Páginas que convierten, conectadas a WhatsApp y al píxel."><img src="assets/landing.jpg" alt="Boceto de una página web en una tablet" loading="lazy"><figcaption><span>06</span>Landings</figcaption></figure>
     </div>
+
+    <div class="flash" id="flash" aria-hidden="true"></div>
+
+    <div class="hud" id="hud" aria-live="polite">
+      <div class="hud-count caption-3"><b>Disparo <span id="hudNum" class="tnum">01</span></b> / 06</div>
+      <div class="hud-title heading-6" id="hudTitle">Estrategia de marketing</div>
+      <div class="hud-desc caption-2" id="hudDesc"></div>
+      <a class="hud-cta btn btn-primary btn-sm" href="#que">Ver todos los servicios</a>
+    </div>
+
+    <div class="cue caption-3" id="cue" aria-hidden="true"><span class="mouse"><i></i></span>Bajá para disparar<span class="hint-drag"> · Arrastrá para girar</span></div>
   </div>
 </section>
 
@@ -872,26 +881,6 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   }), { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
   document.querySelectorAll('.reveal').forEach(el => revIO.observe(el));
 
-  /* Hero panel tilt: spring-ish lerp, pointer-fine only */
-  const panel = document.getElementById('panel');
-  if (fine && !reduce) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-    const loop = () => {
-      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-      panel.style.setProperty('--rx', cy.toFixed(2) + 'deg');
-      panel.style.setProperty('--ry', cx.toFixed(2) + 'deg');
-      raf = (Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01) ? requestAnimationFrame(loop) : 0;
-    };
-    const hero = document.querySelector('.hero');
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 8;
-      ty = -((e.clientY - r.top) / r.height - 0.5) * 6;
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
-  }
-
   /* Tagline: word by word */
   const tag = document.getElementById('tagline');
   const words = [];
@@ -1072,5 +1061,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   });
 })();
 </script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<script type="module" src="assets/camara.js"></script>
 </body>
 </html>

@@ -298,35 +298,6 @@ main,.foot{position:relative;z-index:2}
 @media (hover:hover) and (pointer:fine){.roll-item:hover img{transform:scale(1.04)}}
 @media (max-width:640px){.roll-item{height:58vh}.roll-item.wide{aspect-ratio:4/5}.roll-item:nth-child(3n+2){transform:none}}
 
-/* ───────── 03 · Para quién: slider con eco tipográfico ───────── */
-.who{min-height:100vh;display:flex;align-items:center;padding:var(--s900) 0;overflow:hidden}
-.who .wrap{position:relative;width:100%}
-.who-echo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;white-space:nowrap;font-family:var(--serif);font-size:clamp(90px,17vw,280px);line-height:1;letter-spacing:-0.02em}
-.who-echo span{display:block;color:rgba(236,243,238,.07)}
-.who-echo span.ghost{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px rgba(75,227,154,.22);filter:blur(3px);transform:translateX(3%)}
-.who-grid{position:relative;z-index:1;display:grid;gap:var(--s500);align-items:center}
-@media (min-width:960px){.who-grid{grid-template-columns:1fr auto 1fr;gap:var(--s600)}}
-.who-photo{width:min(360px,72vw);aspect-ratio:4/5;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);border:1px solid var(--line-2);transform:rotate(-3deg)}
-.who-photo img{width:100%;height:100%;object-fit:cover}
-.who-side p{color:var(--ink-2);margin:var(--s200) 0 0}
-.who-goal{display:flex;flex-direction:column;gap:var(--s100)}
-.who-goal .big{font-family:var(--serif);font-size:clamp(34px,3.4vw,48px);line-height:1.05}
-.who-goal .big em{font-style:italic;color:var(--green)}
-.who-ctrl{display:flex;align-items:center;gap:var(--s200);margin-top:var(--s400)}
-.who-ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--ease-out),border-color .2s ease,background-color .2s ease}
-.who-ctrl button:active{transform:scale(.94)}
-.who-ctrl button svg{width:18px;height:18px}
-@media (hover:hover) and (pointer:fine){.who-ctrl button:hover{border-color:rgba(214,238,224,.4);background:rgba(255,255,255,.04)}}
-.who-count{font-variant-numeric:tabular-nums;color:var(--ink-3);font-weight:600;font-size:14px}
-.who-count b{color:var(--ink)}
-.who-next{display:flex;align-items:center;gap:var(--s100);margin-top:var(--s300);padding:var(--s75);padding-right:var(--s200);border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);cursor:pointer;color:var(--ink-2);font-size:14px;line-height:20px;text-align:left;transition:border-color .2s ease}
-.who-next img{width:48px;height:48px;border-radius:10px;object-fit:cover}
-.who-next b{display:block;color:var(--ink);font-weight:600}
-@media (hover:hover) and (pointer:fine){.who-next:hover{border-color:var(--line-2)}}
-.who-anim{transition:opacity .45s var(--ease-out),transform .45s var(--ease-out),filter .45s var(--ease-out)}
-.who.swap .who-anim{opacity:0;filter:blur(6px);transform:translateX(calc(var(--dir,1) * -24px))}
-.who.swap .who-photo.who-anim{transform:rotate(-3deg) translateX(calc(var(--dir,1) * -40px)) scale(.96)}
-
 /* tagline */
 .tagline{padding:var(--s900) 0}
 @media (min-width:1024px){.tagline{padding:160px 0}}
@@ -459,8 +430,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   <li><a href="#top"><span>INICIO</span><i></i></a></li>
   <li><a href="#quienes"><span>01 QUIÉNES SOMOS</span><i></i></a></li>
   <li><a href="#que"><span>02 QUÉ HACEMOS</span><i></i></a></li>
-  <li><a href="#para-quien"><span>03 PARA QUIÉN</span><i></i></a></li>
-  <li><a href="#contacto"><span>04 CONTACTO</span><i></i></a></li>
+  <li><a href="#contacto"><span>03 CONTACTO</span><i></i></a></li>
 </ol>
 <div class="hudbar" id="hudbar" aria-hidden="true"><span class="rec"></span><b data-h="name">Inicio</b><span class="sep"></span><span data-h="f">f/1.8</span><span data-h="s">1/125</span><span data-h="iso">ISO 100</span></div>
 <header class="nav" id="nav">
@@ -619,33 +589,6 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   </div>
 </section>
 
-<!-- ───────── 03 · PARA QUIÉN: slider con eco ───────── -->
-<section class="who" id="para-quien" data-theme-sec="green" data-hud="03 Para quién|f/2|1/160|ISO 100" aria-labelledby="who-t" aria-roledescription="carrusel">
-  <span class="marker" style="top:50%" data-cam='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}'></span>
-  <div class="who-echo" aria-hidden="true"><span id="echoA">Comercios</span><span class="ghost" id="echoB">Comercios</span></div>
-  <div class="wrap">
-    <div class="who-grid">
-      <div class="who-side">
-        <p class="kicker caption-3"><b>03</b> Para quién</p>
-        <h2 class="display d-md who-anim" id="who-t">Comercios y<br><em>negocios locales.</em></h2>
-        <p class="body-lead who-anim" id="whoText">Locales, gastronomía, salud, servicios del barrio. Que te encuentren los de la zona y te escriban por WhatsApp.</p>
-        <div class="who-ctrl">
-          <button type="button" id="whoPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <span class="who-count" aria-live="polite"><b id="whoN">01</b> / 03</span>
-          <button type="button" id="whoNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-      <figure class="who-photo who-anim" style="margin:0 auto"><img id="whoImg" loading="lazy" src="assets/trabajos/barista-45.webp" alt="Barista preparando café en su local, de una sesión de Vértice"></figure>
-      <div class="who-goal">
-        <span class="caption-3" style="color:var(--ink-3)">Objetivo</span>
-        <span class="big who-anim" id="whoGoal">Más gente <em>en la puerta.</em></span>
-        <a class="btn btn-primary" href="#contacto" style="align-self:flex-start;margin-top:16px">Quiero esto para mi negocio</a>
-        <button type="button" class="who-next" id="whoPeek"><img id="whoPeekImg" loading="lazy" src="assets/ecommerce.webp" alt=""><span><span class="caption-3" style="color:var(--ink-3)">Siguiente</span><b id="whoPeekT">Tiendas online</b></span></button>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Tagline -->
 <section class="tagline" data-theme-sec="ink" data-hud="Nuestra idea|f/2.8|1/250|ISO 200" aria-label="Nuestra idea">
   <span class="marker" style="top:50%" data-cam='{"x":0.95,"y":0.2,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":0.95,"y":0.2,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}'></span>
@@ -763,11 +706,11 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   </div>
 </section>
 
-<section class="final" id="final" data-theme-sec="green" data-hud="04 El próximo disparo|f/1.8|1/125|ISO 100" aria-labelledby="final-t">
+<section class="final" id="final" data-theme-sec="green" data-hud="03 El próximo disparo|f/1.8|1/125|ISO 100" aria-labelledby="final-t">
   <span class="marker" style="top:58%" data-cam='{"x":0,"y":0.06,"s":0.72,"yaw":0,"pitch":0.05,"roll":0}' data-cam-m='{"x":0,"y":0.04,"s":0.8,"yaw":0,"pitch":0.05,"roll":0}'></span>
   <div class="wrap">
     <div class="top">
-      <p class="kicker caption-3" style="justify-content:center"><b>04</b> El próximo disparo</p>
+      <p class="kicker caption-3" style="justify-content:center"><b>03</b> El próximo disparo</p>
       <h2 class="display d-xl" id="final-t">Tu negocio,<br><em>en foco.</em></h2>
     </div>
     <p class="body-lead">Empezamos por entender tu negocio. Después, el plan. Y después, a crecer.</p>
@@ -844,7 +787,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
       links.forEach(l => l.getAttribute('href') === '#' + en.target.id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['top','quienes','que','para-quien','faq','contacto'].forEach(id => { const s = document.getElementById(id); s && secIO.observe(s); });
+  ['top','quienes','que','faq','contacto'].forEach(id => { const s = document.getElementById(id); s && secIO.observe(s); });
 
   /* Reveal once */
   const revIO = new IntersectionObserver(entries => entries.forEach(en => {
@@ -904,48 +847,6 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
     railLinks.forEach(a => a.getAttribute('href') === '#' + el.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }), { rootMargin: '-50% 0px -50% 0px' });
   document.querySelectorAll('[data-theme-sec]').forEach(s => themeIO.observe(s));
-
-  /* Para quién: slider con eco tipográfico + theming */
-  const WHO = [
-    { echo: 'Comercios', h: 'Comercios y<br><em>negocios locales.</em>', t: 'Locales, gastronomía, salud, servicios del barrio. Que te encuentren los de la zona y te escriban por WhatsApp.', g: 'Más gente <em>en la puerta.</em>', img: 'trabajos/barista-45.webp', alt: 'Barista preparando café en su local, de una sesión de Vértice', theme: 'green', short: 'Comercios y negocios locales' },
-    { echo: 'Online', h: 'Tiendas<br><em>online.</em>', t: 'Marcas que venden por web o Instagram y necesitan más ventas con un costo por compra que cierre.', g: 'Más ventas <em>rentables.</em>', img: 'ecommerce.webp', alt: 'Cliente pagando con tarjeta en un terminal de cobro', theme: 'violet', short: 'Tiendas online' },
-    { echo: 'Profesionales', h: 'Servicios<br><em>profesionales.</em>', t: 'Estudios, consultoras y profesionales independientes. Que la agenda se llene de consultas que valen la pena.', g: 'Clientes <em>de calidad.</em>', img: 'trabajos/evento-charla-45.webp', alt: 'Oradora presentando frente al público en un evento', theme: 'mint', short: 'Servicios profesionales' },
-  ];
-  const who = document.getElementById('para-quien');
-  let wi = 0, busy = false;
-  const setWho = (n, dir) => {
-    if (busy || n === wi) return;
-    busy = true; wi = (n + WHO.length) % WHO.length; const d = WHO[wi], nx = WHO[(wi + 1) % WHO.length];
-    who.style.setProperty('--dir', dir);
-    const apply = () => {
-      document.getElementById('who-t').innerHTML = d.h;
-      document.getElementById('whoText').textContent = d.t;
-      document.getElementById('whoGoal').innerHTML = d.g;
-      const img = document.getElementById('whoImg'); img.src = 'assets/' + d.img; img.alt = d.alt;
-      document.getElementById('whoN').textContent = String(wi + 1).padStart(2, '0');
-      document.getElementById('whoPeekImg').src = 'assets/' + nx.img;
-      document.getElementById('whoPeekT').textContent = nx.short;
-      who.dataset.themeSec = d.theme; document.body.dataset.theme = d.theme;
-      const A = document.getElementById('echoA'), B = document.getElementById('echoB');
-      A.textContent = d.echo; B.textContent = d.echo;
-      if (!reduce) {
-        A.animate([{ transform: `translateX(${dir * 8}%)`, filter: 'blur(12px)', opacity: 0 }, { transform: 'none', filter: 'blur(0)', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(0.23,1,0.32,1)' });
-        B.animate([{ transform: `translateX(${dir * 18}%)`, opacity: 0 }, { transform: 'translateX(3%)', opacity: 1 }], { duration: 900, easing: 'cubic-bezier(0.23,1,0.32,1)' });
-      }
-      who.classList.remove('swap');
-      busy = false;
-    };
-    if (reduce) { apply(); return; }
-    who.classList.add('swap');
-    setTimeout(apply, 260);
-  };
-  document.getElementById('whoNext').addEventListener('click', () => setWho(wi + 1, 1));
-  document.getElementById('whoPeek').addEventListener('click', () => setWho(wi + 1, 1));
-  document.getElementById('whoPrev').addEventListener('click', () => setWho(wi - 1, -1));
-  who.addEventListener('keydown', e => { if (e.key === 'ArrowRight') setWho(wi + 1, 1); if (e.key === 'ArrowLeft') setWho(wi - 1, -1); });
-  let sx = null;
-  who.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') sx = e.clientX; });
-  who.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) setWho(wi + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
 
   /* FAQ: one open at a time */
   const dets = [...document.querySelectorAll('.faq details')];

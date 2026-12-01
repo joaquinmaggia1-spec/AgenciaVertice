@@ -1,7 +1,7 @@
 # Vértice · Sitio para dueños de negocios
 
 Sitio estático (sin build): `index.html`, `privacidad.html`, `favicon.svg`, `assets/`.
-Dirección: sitio por capítulos (ref. tablero Pinterest "landiggg") con una cámara réflex 3D fija que acompaña todo: dispara 6 fotos en Qué hacemos, colores por capítulo, slider con eco en Para quién. Three.js r160 vendorizado. Instrument Serif + Manrope.
+Dirección: sitio por capítulos (ref. tablero Pinterest "landiggg") con una cámara réflex 3D fija que acompaña todo: dispara 6 fotos en Qué hacemos, colores por capítulo. Three.js r160 vendorizado. Instrument Serif + Manrope.
 
 ## Pendiente
 - Logo original en SVG/PNG grande (hoy es un wordmark en Cinzel, `data-logo`).

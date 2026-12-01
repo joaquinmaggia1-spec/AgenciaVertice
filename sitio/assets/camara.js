@@ -1,6 +1,6 @@
 // Vértice · cámara réflex 3D (genérica, sin marcas registradas) que acompaña todo el sitio.
 // Fija detrás del contenido: se mueve entre "marcadores" de cada capítulo, dispara fotos
-// en "Qué hacemos" y se desarma en piezas en "Cómo lo hacemos".
+// en "Qué hacemos".
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
@@ -164,14 +164,6 @@ function buildCamera() {
   scene.add(camModel);
 }
 
-function glowPart(k, v) {
-  if (!P[k]) return;
-  P[k].meshes.forEach(o => (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
-    if (!('emissiveIntensity' in m) || m.userData.hasMap || m === glassMat) return;
-    if (m.userData.baseEm === 0) { m.emissive.setHex(0x4be39a); m.emissiveIntensity = v * 0.22; }
-  }));
-}
-
 /* ───────── Keyframes from markers ───────── */
 let W = innerWidth, H = innerHeight, portrait = W / H < 0.9;
 let markers = [];
@@ -205,7 +197,6 @@ const seqProgress = el => {
   return clamp(-r.top / Math.max(1, el.offsetHeight - innerHeight));
 };
 const que = document.getElementById('que');
-const como = document.getElementById('como');
 const shots = [...document.querySelectorAll('.shot')];
 const SHOT_AT = shots.map((_, i) => 0.12 + i * 0.12);
 const FLIGHT = 0.08;
@@ -213,11 +204,9 @@ const SLOTS_WIDE = [[-0.37, -0.14, -7], [0.37, -0.15, 6], [-0.4, 0.2, 4], [0.395
 const SLOTS_TALL = [[-0.31, 0.16, -6], [0, 0.145, 3], [0.31, 0.16, 6], [-0.31, 0.37, 5], [0, 0.355, -3], [0.31, 0.37, -6]];
 const shotHud = document.getElementById('shotHud');
 const queHead = document.getElementById('queHead');
-const steps = [...document.querySelectorAll('.xstep')];
-const xlabel = document.getElementById('xlabel');
-const xline = document.getElementById('xline');
-const xdot = document.getElementById('xdot');
-const xnum = [...document.querySelectorAll('.xnum')];
+// Shot photos load only when "Qué hacemos" gets close (they sit in a sticky layer, so native lazy-load fetched them on first paint).
+const loadShots = () => shots.forEach(el => { const img = el.querySelector('img[data-src]'); if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); } });
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadShots(); io.disconnect(); } }, { rootMargin: '150% 0px' }); io.observe(que); } else loadShots();
 
 /* ───────── Interaction ───────── */
 let pX = 0, pY = 0, tpX = 0, tpY = 0, drag = 0, dragV = 0, dragging = false, downX = 0, moved = 0, kick = 0, lastFire = 0;
@@ -256,7 +245,8 @@ const visH = () => 2 * view.position.z * Math.tan(THREE.MathUtils.degToRad(view.
 
 /* ───────── Frame ───────── */
 const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
-let last = performance.now(), fired = 0, lastStep = -1, cur = null;
+let last = performance.now(), fired = 0, cur = null, odd = false, lastScroll = 0;
+addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
 const proj = (obj) => { obj.getWorldPosition(tmp2); tmp2.project(view); return [(tmp2.x * 0.5 + 0.5) * W, (-tmp2.y * 0.5 + 0.5) * H]; };
 
 function frame(now) {
@@ -275,11 +265,6 @@ function frame(now) {
 
   // sequences
   const pq = flat ? 1 : seqProgress(que);
-  const pc = flat ? 0 : seqProgress(como);
-  const inComo = !flat && como.getBoundingClientRect().top < H * 0.6 && como.getBoundingClientRect().bottom > H * 0.4;
-  const ex = inComo ? easeOut(clamp(pc / 0.14)) * (1 - 0.6 * easeInOut(clamp((pc - 0.78) / 0.18))) : 0;
-  const step = inComo ? Math.min(3, Math.floor(clamp((pc - 0.12) / 0.22, 0, 3.999))) : -1;
-  const backTurn = inComo ? easeInOut(clamp((pc - 0.76) / 0.16)) : 0;
 
   const vh = visH(), vw = vh * view.aspect;
   const base = (portrait ? Math.min(vw * 0.7, vh * 0.3) : Math.min(vw * 0.36, vh * 0.58)) / 3.3;
@@ -289,17 +274,8 @@ function frame(now) {
     const s = base * cur.s;
     camModel.scale.setScalar(s);
     camModel.position.set(cur.x * vw, -cur.y * vh + Math.sin(now / 1400) * 0.06 * s, -kick * 0.5 * s);
-    camModel.rotation.set(cur.pitch + pY * 0.25 + kick * 0.08, cur.yaw + pX * 0.45 + drag + backTurn * 2.75, cur.roll);
-    // explode
-    P.lens.g.position.z = P.lens.base.z + ex * 0.7;
-    P.lensEls.forEach((g, i) => { g.position.z = ex * i * 0.42; });
-    P.prism.g.position.y = ex * 0.85;
-    P.dials.g.position.y = ex * 1.5;
-    P.screen.g.position.z = -ex * 1.1;
-    P.grip.g.position.x = -ex * 0.55;
-    glowPart('lens', step === 0 ? 1 : 0); glowPart('prism', step === 1 ? 1 : 0); glowPart('dials', step === 2 ? 1 : 0); glowPart('screen', step === 3 ? 1 : 0);
-    lcdMat.emissiveIntensity = 0.6 + (step === 3 ? 0.6 : 0);
-    glassMat.emissiveIntensity = kick * 1.4 + (step === 0 ? 0.35 : 0);
+    camModel.rotation.set(cur.pitch + pY * 0.25 + kick * 0.08, cur.yaw + pX * 0.45 + drag, cur.roll);
+    glassMat.emissiveIntensity = kick * 1.4;
     glintMat.opacity = 0.18 + kick * 0.5;
     camModel.updateMatrixWorld(true);
     P.aLens.getWorldPosition(tmp);
@@ -315,23 +291,15 @@ function frame(now) {
     hit.style.display = flat ? 'none' : 'block';
     // shots
     if (!flat) shotsUpdate(pq, lx, ly);
-    // exploded labels
-    if (!flat) labelsUpdate(step, inComo, ex);
-    if (renderer) renderer.render(scene, view);
+    // idle (no scroll, drag or flash for 1.5s): draw at ~30fps to save battery
+    const busy = dragging || kick > 0 || Math.abs(dragV) > 1e-4 || now - lastScroll < 1500;
+    if (renderer && (busy || (odd = !odd))) renderer.render(scene, view);
   } else {
     canvas.style.visibility = 'hidden';
     hit.style.display = 'none';
-    if (!flat) { shotsUpdate(pq, W / 2, H / 2); labelsUpdate(-1, false, 0); }
+    if (!flat) shotsUpdate(pq, W / 2, H / 2);
   }
 
-  // fire when a step "Disparar" starts
-  if (step === 2 && lastStep !== 2) fire(false);
-  if (step !== lastStep) {
-    lastStep = step;
-    steps.forEach((s, i) => s.classList.toggle('on', i === step));
-    xnum.forEach((s, i) => s.classList.toggle('on', i === step));
-    if (step >= 0 && xlabel) { xlabel.querySelector('[data-k]').textContent = steps[step].dataset.k; xlabel.querySelector('[data-p]').textContent = steps[step].dataset.part; }
-  }
 }
 
 function shotsUpdate(p, lx, ly) {
@@ -365,30 +333,6 @@ function shotsUpdate(p, lx, ly) {
     el.style.transform = `translate(${tx}px, ${ty}px) translate(-50%, -50%) rotate(${r}deg) scale(${sc})`;
     el.classList.toggle('landed', t >= 1);
   });
-}
-
-const ANCH = () => [P.aLens, P.aPrism, P.aShutter, P.aScreen];
-function labelsUpdate(step, inComo, ex) {
-  if (!xlabel) return;
-  const show = inComo && step >= 0 && ex > 0.5;
-  xlabel.classList.toggle('on', show);
-  xline.style.opacity = show ? '1' : '0';
-  xdot.style.opacity = show ? '1' : '0';
-  if (!camModel) return;
-  const anchors = ANCH();
-  anchors.forEach((a, i) => { const [x, y] = proj(a); xnum[i].style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; xnum[i].style.opacity = inComo && ex > 0.5 ? '1' : '0'; });
-  if (!show) return;
-  const [x, y] = proj(anchors[step]);
-  const camX = W / 2 + cur.x * W;
-  const right = x >= camX;
-  const lw = xlabel.offsetWidth, lh = xlabel.offsetHeight;
-  let bx = right ? x + 90 : x - 90 - lw;
-  let by = y - lh - 40;
-  bx = clamp(bx, 16, W - lw - 16); by = clamp(by, 90, H - lh - 16);
-  xlabel.style.transform = `translate(${bx}px, ${by}px)`;
-  const ex2 = right ? bx : bx + lw, ey2 = by + lh / 2;
-  xline.setAttribute('x1', x); xline.setAttribute('y1', y); xline.setAttribute('x2', ex2); xline.setAttribute('y2', ey2);
-  xdot.setAttribute('cx', x); xdot.setAttribute('cy', y);
 }
 
 /* ───────── Boot ───────── */

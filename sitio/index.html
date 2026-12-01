@@ -13,6 +13,11 @@
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<link rel="modulepreload" href="assets/camara.js">
+<link rel="modulepreload" href="assets/vendor/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="assets/vendor/RoomEnvironment.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -286,41 +291,7 @@ main,.foot{position:relative;z-index:2}
 @media (hover:hover) and (pointer:fine){.roll-item:hover img{transform:scale(1.04)}}
 @media (max-width:640px){.roll-item{height:58vh}.roll-item.wide{aspect-ratio:4/5}.roll-item:nth-child(3n+2){transform:none}}
 
-/* ───────── 03 · Cámara desarmada ───────── */
-#como{height:520vh}
-.como-text{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;z-index:2;pointer-events:none}
-.como-text .wrap{pointer-events:auto}
-.como-col{max-width:430px;position:relative;min-height:420px}
-.xstep{position:absolute;left:0;right:0;top:120px;opacity:0;transform:translateY(16px);filter:blur(2px);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out),filter .45s var(--ease-out)}
-.xstep.on{opacity:1;transform:none;filter:none}
-.xstep .verb{display:block}
-.xstep p{color:var(--ink-2);margin:var(--s200) 0 0}
-.xstep .deliver{display:inline-flex;align-items:center;gap:var(--s75);margin-top:var(--s300);padding:var(--s75) var(--s200);border-radius:999px;background:rgba(75,227,154,.10);color:var(--green);font-size:14px;line-height:20px;font-weight:600}
-.xstep:last-of-type .deliver{background:rgba(143,107,255,.14);color:var(--violet-2)}
-.xbar{position:absolute;left:0;top:0;display:flex;gap:var(--s75)}
-.xbar i{width:36px;height:4px;border-radius:4px;background:var(--line-2);transition:background-color .3s ease}
-.xbar i.on{background:var(--green)}
-.xsvg{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.xsvg line{stroke:var(--green);stroke-width:1.2;stroke-dasharray:4 4;transition:opacity .3s ease}
-.xsvg circle{fill:var(--green);transition:opacity .3s ease}
-.xlabel{position:absolute;left:0;top:0;z-index:4;padding:var(--s100) var(--s200);border-radius:14px;background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid rgba(75,227,154,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s ease;pointer-events:none;white-space:nowrap}
-.xlabel.on{opacity:1}
-.xlabel .k{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.1em;color:var(--green);text-transform:uppercase}
-.xlabel .p{font-family:var(--serif);font-style:italic;font-size:22px;line-height:26px}
-.xnum{position:absolute;left:0;top:0;z-index:4;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink-3);opacity:0;transition:opacity .3s ease,background-color .3s ease,color .3s ease;pointer-events:none}
-.xnum.on{background:var(--green);color:var(--green-ink);border-color:var(--green)}
-@media (max-width:899px){
-  .como-text{align-items:flex-end;padding-bottom:var(--s300)}
-  .como-col{min-height:270px;max-width:none}
-  .xstep{top:28px}
-  .xstep .display{font-size:44px}
-  .xstep p{font-size:15px;line-height:22px;margin-top:var(--s100)}
-  .xstep .deliver{margin-top:var(--s200)}
-  .xlabel{display:none}
-  .xsvg line{display:none}
-}
-
-/* ───────── 04 · Para quién: slider con eco tipográfico ───────── */
+/* ───────── 03 · Para quién: slider con eco tipográfico ───────── */
 .who{min-height:100vh;display:flex;align-items:center;padding:var(--s900) 0;overflow:hidden}
 .who .wrap{position:relative;width:100%}
 .who-echo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;white-space:nowrap;font-family:var(--serif);font-size:clamp(90px,17vw,280px);line-height:1;letter-spacing:-0.02em}
@@ -376,15 +347,12 @@ main,.foot{position:relative;z-index:2}
 @media (max-width:640px){br.d{display:none}}
 
 /* flat = reduce-motion o sin WebGL: sin pines, todo visible */
-.flat #que,.flat #como{height:auto}
+.flat #que{height:auto}
 .flat .sticky{position:relative;height:auto;overflow:visible;padding:var(--s900) 0}
 .flat .que-head{position:relative;top:auto;margin-bottom:var(--s500)}
 .flat .shots{position:relative;inset:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s200);max-width:var(--wrap);margin:0 auto;padding:0 var(--s300)}
 .flat .shot{position:relative;opacity:1;visibility:visible;transform:none!important;width:auto;max-width:none}
-.flat .shot-hud,.flat .vf,.flat .xsvg,.flat .xlabel,.flat .xnum,.flat .xbar,.flat .cue{display:none}
-.flat .como-text{position:relative;inset:auto;display:block}
-.flat .como-col{min-height:0;max-width:720px}
-.flat .xstep{position:relative;top:auto;opacity:1;transform:none;filter:none;margin-bottom:var(--s600)}
+.flat .shot-hud,.flat .vf,.flat .cue{display:none}
 .flat .final .top{margin-bottom:0}
 .flat #cam3d{position:absolute;height:100vh}
 .flat .cam-glow{position:absolute}
@@ -484,9 +452,8 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   <li><a href="#top"><span>INICIO</span><i></i></a></li>
   <li><a href="#quienes"><span>01 QUIÉNES SOMOS</span><i></i></a></li>
   <li><a href="#que"><span>02 QUÉ HACEMOS</span><i></i></a></li>
-  <li><a href="#como"><span>03 CÓMO LO HACEMOS</span><i></i></a></li>
-  <li><a href="#para-quien"><span>04 PARA QUIÉN</span><i></i></a></li>
-  <li><a href="#contacto"><span>05 CONTACTO</span><i></i></a></li>
+  <li><a href="#para-quien"><span>03 PARA QUIÉN</span><i></i></a></li>
+  <li><a href="#contacto"><span>04 CONTACTO</span><i></i></a></li>
 </ol>
 <div class="hudbar" id="hudbar" aria-hidden="true"><span class="rec"></span><b data-h="name">Inicio</b><span class="sep"></span><span data-h="f">f/1.8</span><span data-h="s">1/125</span><span data-h="iso">ISO 100</span></div>
 <header class="nav" id="nav">
@@ -495,7 +462,6 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
     <ul class="nav-links">
       <li><a href="#quienes">Quiénes somos</a></li>
       <li><a href="#que">Qué hacemos</a></li>
-      <li><a href="#como">Cómo lo hacemos</a></li>
       <li><a href="#faq">Preguntas</a></li>
     </ul>
   </nav>
@@ -507,9 +473,8 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   <ul>
     <li><a href="#quienes"><small>01</small>Quiénes somos</a></li>
     <li><a href="#que"><small>02</small>Qué hacemos</a></li>
-    <li><a href="#como"><small>03</small>Cómo lo hacemos</a></li>
-    <li><a href="#faq"><small>04</small>Preguntas</a></li>
-    <li><a href="#contacto"><small>05</small>Contacto</a></li>
+    <li><a href="#faq"><small>03</small>Preguntas</a></li>
+    <li><a href="#contacto"><small>04</small>Contacto</a></li>
   </ul>
   <a class="btn btn-primary" href="#contacto">Agendá tu diagnóstico</a>
 </div>
@@ -519,7 +484,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 <section class="hero" id="top" data-theme-sec="green" data-hud="Inicio|f/1.8|1/125|ISO 100" aria-label="Inicio">
   <span class="marker" style="top:50vh" data-cam='{"x":0.235,"y":0.03,"s":1.05,"yaw":-0.62,"pitch":0.18,"roll":-0.04}' data-cam-m='{"x":0.3,"y":0.35,"s":0.78,"yaw":-0.6,"pitch":0.2,"roll":-0.04}'></span>
   <div class="giant" aria-hidden="true">VÉRTICE</div>
-  <img class="cam-fallback" src="assets/camara.jpg" alt="" aria-hidden="true">
+  <img class="cam-fallback" src="assets/camara.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap">
     <div class="hero-inner">
       <p class="kicker caption-3 rise" style="--i:0"><b>Vértice</b> Agencia de marketing digital</p>
@@ -547,7 +512,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
       <p class="kicker caption-3 reveal"><b>01</b> Quiénes somos</p>
       <h2 class="display d-lg reveal" id="quienes-t" style="--d:1">Miramos tu negocio<br class="d"> <em>como dueños.</em></h2>
       <p class="body-lead reveal" style="--d:2">Vértice nació en Las Varillas, Córdoba, para ayudar a dueños de negocios que trabajan bien pero sienten que podrían vender mucho más. Estrategia, creatividad y publicidad en un solo equipo, para que no tengas que coordinar a cinco proveedores.</p>
-      <figure class="team reveal" style="--d:2"><img src="assets/trabajos/equipo-45.jpg" alt="Dos integrantes del equipo de Vértice trabajando en un diseño con la notebook" width="720" height="900" loading="lazy"><figcaption><b>El equipo, en el estudio.</b><span class="body-6">Branding y diseño hechos en casa, con las mismas personas que después miden los resultados.</span></figcaption></figure>
+      <figure class="team reveal" style="--d:2"><img src="assets/trabajos/equipo-45.webp" alt="Dos integrantes del equipo de Vértice trabajando en un diseño con la notebook" width="720" height="900" loading="lazy"><figcaption><b>El equipo, en el estudio.</b><span class="body-6">Branding y diseño hechos en casa, con las mismas personas que después miden los resultados.</span></figcaption></figure>
       <div class="pillars">
         <div class="pillar reveal" style="--d:1"><span class="n">i.</span><div><h3 class="heading-6">Hablamos claro</h3><p class="body-6">Te explicamos qué hacemos y por qué, sin jerga. Si algo no conviene, te lo decimos.</p></div></div>
         <div class="pillar reveal" style="--d:2"><span class="n">ii.</span><div><h3 class="heading-6">Medimos todo</h3><p class="body-6">Cada acción tiene un objetivo y un número para seguirlo.</p></div></div>
@@ -570,12 +535,12 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
       <p class="body-3">Cada foto que sale de la cámara es de una sesión real que hizo el equipo.</p>
     </div>
     <div class="shots" id="shots">
-      <figure class="shot" data-title="Sesión de marca · gimnasio" data-desc="Retratos y entrenamiento real para redes y publicidad."><img src="assets/trabajos/gym-peso-muerto-45.jpg" alt="Entrenador levantando una barra con discos en un gimnasio" width="720" height="900" loading="lazy"><figcaption><span>01</span>Gimnasio</figcaption></figure>
-      <figure class="shot" data-title="Cobertura de evento" data-desc="Presentación de una agencia de viajes: sala, oradores y público."><img src="assets/trabajos/evento-sala-45.jpg" alt="Sala llena durante la presentación de una agencia de viajes" width="720" height="900" loading="lazy"><figcaption><span>02</span>Evento</figcaption></figure>
-      <figure class="shot" data-title="Fotografía gastronómica" data-desc="Producto en primer plano para menú, redes y anuncios."><img src="assets/trabajos/gastro-05-45.jpg" alt="Tabla de bocados de catering en primer plano" width="720" height="900" loading="lazy"><figcaption><span>03</span>Gastronomía</figcaption></figure>
-      <figure class="shot" data-title="Turismo y glamping" data-desc="Imágenes que venden la experiencia antes de la reserva."><img src="assets/trabajos/glamping-45.jpg" alt="Domo de glamping en medio del monte al atardecer" width="720" height="900" loading="lazy"><figcaption><span>04</span>Glamping</figcaption></figure>
-      <figure class="shot" data-title="Música en vivo" data-desc="Shows y artistas en blanco y negro, con la energía del escenario."><img src="assets/trabajos/musico-guitarra-45.jpg" alt="Guitarrista tocando en vivo, en blanco y negro" width="720" height="900" loading="lazy"><figcaption><span>05</span>Shows</figcaption></figure>
-      <figure class="shot" data-title="Toma aérea con dron" data-desc="Una ruta entre montañas, vista desde donde nadie más la ve."><img src="assets/trabajos/dron-ruta-45.jpg" alt="Ruta entre montañas fotografiada con dron" width="720" height="900" loading="lazy"><figcaption><span>06</span>Dron</figcaption></figure>
+      <figure class="shot" data-title="Sesión de marca · gimnasio" data-desc="Retratos y entrenamiento real para redes y publicidad."><img data-src="assets/trabajos/gym-peso-muerto-s.webp" alt="Entrenador levantando una barra con discos en un gimnasio" width="720" height="900"><figcaption><span>01</span>Gimnasio</figcaption></figure>
+      <figure class="shot" data-title="Cobertura de evento" data-desc="Presentación de una agencia de viajes: sala, oradores y público."><img data-src="assets/trabajos/evento-sala-s.webp" alt="Sala llena durante la presentación de una agencia de viajes" width="720" height="900"><figcaption><span>02</span>Evento</figcaption></figure>
+      <figure class="shot" data-title="Fotografía gastronómica" data-desc="Producto en primer plano para menú, redes y anuncios."><img data-src="assets/trabajos/gastro-05-s.webp" alt="Tabla de bocados de catering en primer plano" width="720" height="900"><figcaption><span>03</span>Gastronomía</figcaption></figure>
+      <figure class="shot" data-title="Turismo y glamping" data-desc="Imágenes que venden la experiencia antes de la reserva."><img data-src="assets/trabajos/glamping-s.webp" alt="Domo de glamping en medio del monte al atardecer" width="720" height="900"><figcaption><span>04</span>Glamping</figcaption></figure>
+      <figure class="shot" data-title="Música en vivo" data-desc="Shows y artistas en blanco y negro, con la energía del escenario."><img data-src="assets/trabajos/musico-guitarra-s.webp" alt="Guitarrista tocando en vivo, en blanco y negro" width="720" height="900"><figcaption><span>05</span>Shows</figcaption></figure>
+      <figure class="shot" data-title="Toma aérea con dron" data-desc="Una ruta entre montañas, vista desde donde nadie más la ve."><img data-src="assets/trabajos/dron-ruta-s.webp" alt="Ruta entre montañas fotografiada con dron" width="720" height="900"><figcaption><span>06</span>Dron</figcaption></figure>
     </div>
     <div class="shot-hud" id="shotHud" aria-live="polite">
       <div class="c caption-3"><b>Disparo <span data-n class="tnum">01</span></b> / 06</div>
@@ -603,10 +568,10 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
       <article class="svc reveal" style="--d:2"><span class="n">06</span><h3 class="heading-5">Landing pages</h3><p class="body-3">Páginas pensadas para convertir visitas en consultas o ventas.</p><ul><li>Diseño y desarrollo a medida</li><li>Integración con WhatsApp</li><li>Píxel y medición de conversiones</li></ul></article>
       <article class="svc svc-dron reveal">
         <div class="svc-media dron-grid">
-          <figure class="main"><img src="assets/trabajos/dron-ruta.jpg" alt="Ruta entre montañas fotografiada con dron" loading="lazy"><figcaption class="caption-3">Ruta de montaña</figcaption></figure>
-          <figure><img src="assets/trabajos/dron-solar.jpg" alt="Parque solar visto desde el aire" loading="lazy"><figcaption class="caption-3">Parque solar</figcaption></figure>
-          <figure><img src="assets/trabajos/dron-planta.jpg" alt="Planta industrial vista desde arriba" loading="lazy"><figcaption class="caption-3">Planta industrial</figcaption></figure>
-          <figure><img src="assets/trabajos/dron-glamping.jpg" alt="Glamping en el monte visto desde el aire" loading="lazy"><figcaption class="caption-3">Glamping</figcaption></figure>
+          <figure class="main"><img src="assets/trabajos/dron-ruta.webp" alt="Ruta entre montañas fotografiada con dron" loading="lazy"><figcaption class="caption-3">Ruta de montaña</figcaption></figure>
+          <figure><img src="assets/trabajos/dron-solar-t.webp" alt="Parque solar visto desde el aire" loading="lazy"><figcaption class="caption-3">Parque solar</figcaption></figure>
+          <figure><img src="assets/trabajos/dron-planta-t.webp" alt="Planta industrial vista desde arriba" loading="lazy"><figcaption class="caption-3">Planta industrial</figcaption></figure>
+          <figure><img src="assets/trabajos/dron-glamping-t.webp" alt="Glamping en el monte visto desde el aire" loading="lazy"><figcaption class="caption-3">Glamping</figcaption></figure>
         </div>
         <div class="svc-body"><span class="n">07</span><span class="tag caption-3">Nuevo</span><h3 class="heading-5">Dron: foto y video aéreo</h3><p class="body-3">Tomas desde el aire para mostrar lo que desde el piso no se ve: tu predio, tu obra, tu planta, tu evento o el paisaje que rodea tu negocio. Estas son tomas nuestras.</p><ul><li>Fotografía aérea</li><li>Video aéreo editado para redes y web</li><li>Campos, industria, energía, obras, turismo y eventos</li></ul><a class="btn btn-ghost" href="#contacto">Consultá por una sesión con dron</a></div>
       </article>
@@ -626,70 +591,32 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
     </div>
   </div>
   <div class="roll-track" tabindex="0" aria-label="Galería de sesiones, desplazable hacia los costados">
-        <figure class="roll-item"><img src="assets/trabajos/gym-soga.jpg" alt="Entrenamiento con soga en el gimnasio" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
-        <figure class="roll-item"><img src="assets/trabajos/gastro-01.jpg" alt="Bocados de catering sobre una tabla de madera" loading="lazy"><figcaption class="caption-3">Catering</figcaption></figure>
-        <figure class="roll-item wide"><img src="assets/trabajos/evento-charla.jpg" alt="Oradora presentando frente al público" loading="lazy"><figcaption class="caption-3">Agencia de viajes</figcaption></figure>
-        <figure class="roll-item"><img src="assets/trabajos/musico-guitarra.jpg" alt="Guitarrista tocando en vivo, en blanco y negro" loading="lazy"><figcaption class="caption-3">Música en vivo</figcaption></figure>
-        <figure class="roll-item"><img src="assets/trabajos/glamping.jpg" alt="Domo de glamping en el monte" loading="lazy"><figcaption class="caption-3">Glamping</figcaption></figure>
-        <figure class="roll-item wide"><img src="assets/trabajos/dron-glamping.jpg" alt="Glamping visto desde el aire con dron" loading="lazy"><figcaption class="caption-3">Dron</figcaption></figure>
-        <figure class="roll-item"><img src="assets/trabajos/barista.jpg" alt="Barista preparando café detrás del mostrador" loading="lazy"><figcaption class="caption-3">Cafetería</figcaption></figure>
-        <figure class="roll-item"><img src="assets/trabajos/caballos-niebla.jpg" alt="Caballos en el campo con niebla" loading="lazy"><figcaption class="caption-3">Campo</figcaption></figure>
-        <figure class="roll-item wide"><img src="assets/trabajos/evento-grupo.jpg" alt="Foto grupal con todos los asistentes al evento" loading="lazy"><figcaption class="caption-3">Agencia de viajes</figcaption></figure>
-        <figure class="roll-item"><img src="assets/trabajos/musico-voz.jpg" alt="Cantante en el escenario, en blanco y negro" loading="lazy"><figcaption class="caption-3">Música en vivo</figcaption></figure>
-        <figure class="roll-item"><img src="assets/trabajos/gastro-07.jpg" alt="Primer plano de bocados con tomate y albahaca" loading="lazy"><figcaption class="caption-3">Catering</figcaption></figure>
-        <figure class="roll-item"><img src="assets/trabajos/montana.jpg" alt="Cerros y nubes en la montaña" loading="lazy"><figcaption class="caption-3">Paisaje</figcaption></figure>
-        <figure class="roll-item"><img src="assets/trabajos/gym-plancha.jpg" alt="Entrenador haciendo plancha sobre el césped sintético" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
-        <figure class="roll-item wide"><img src="assets/trabajos/dron-solar.jpg" alt="Parque solar visto desde el aire" loading="lazy"><figcaption class="caption-3">Dron</figcaption></figure>
-        <figure class="roll-item wide"><img src="assets/trabajos/gym-peso-muerto.jpg" alt="Entrenador haciendo peso muerto" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gym-soga.webp" alt="Entrenamiento con soga en el gimnasio" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gastro-01.webp" alt="Bocados de catering sobre una tabla de madera" loading="lazy"><figcaption class="caption-3">Catering</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/evento-charla.webp" alt="Oradora presentando frente al público" loading="lazy"><figcaption class="caption-3">Agencia de viajes</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/musico-guitarra.webp" alt="Guitarrista tocando en vivo, en blanco y negro" loading="lazy"><figcaption class="caption-3">Música en vivo</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/glamping.webp" alt="Domo de glamping en el monte" loading="lazy"><figcaption class="caption-3">Glamping</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/dron-glamping.webp" alt="Glamping visto desde el aire con dron" loading="lazy"><figcaption class="caption-3">Dron</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/barista.webp" alt="Barista preparando café detrás del mostrador" loading="lazy"><figcaption class="caption-3">Cafetería</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/caballos-niebla.webp" alt="Caballos en el campo con niebla" loading="lazy"><figcaption class="caption-3">Campo</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/evento-grupo.webp" alt="Foto grupal con todos los asistentes al evento" loading="lazy"><figcaption class="caption-3">Agencia de viajes</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/musico-voz.webp" alt="Cantante en el escenario, en blanco y negro" loading="lazy"><figcaption class="caption-3">Música en vivo</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gastro-07.webp" alt="Primer plano de bocados con tomate y albahaca" loading="lazy"><figcaption class="caption-3">Catering</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/montana.webp" alt="Cerros y nubes en la montaña" loading="lazy"><figcaption class="caption-3">Paisaje</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gym-plancha.webp" alt="Entrenador haciendo plancha sobre el césped sintético" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/dron-solar.webp" alt="Parque solar visto desde el aire" loading="lazy"><figcaption class="caption-3">Dron</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/gym-peso-muerto.webp" alt="Entrenador haciendo peso muerto" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
   </div>
 </section>
 
-<!-- ───────── 03 · CÓMO LO HACEMOS: la cámara se desarma ───────── -->
-<section class="seq" id="como" data-theme-sec="mint" data-hud="03 Cómo lo hacemos|f/5.6|1/500|ISO 200" aria-labelledby="como-t">
-  <span class="marker" style="top:50vh" data-cam='{"x":0.2,"y":0.04,"s":0.86,"yaw":-0.55,"pitch":0.24,"roll":0}' data-cam-m='{"x":0,"y":-0.2,"s":0.7,"yaw":-0.55,"pitch":0.24,"roll":0}'></span>
-  <span class="marker" style="top:calc(100% - 50vh)" data-cam='{"x":0.2,"y":0.04,"s":0.86,"yaw":-0.55,"pitch":0.24,"roll":0}' data-cam-m='{"x":0,"y":-0.2,"s":0.7,"yaw":-0.55,"pitch":0.24,"roll":0}'></span>
-  <div class="sticky">
-    <svg class="xsvg" aria-hidden="true"><line id="xline" x1="0" y1="0" x2="0" y2="0"/><circle id="xdot" r="4" cx="0" cy="0"/></svg>
-    <span class="xnum" aria-hidden="true">1</span><span class="xnum" aria-hidden="true">2</span><span class="xnum" aria-hidden="true">3</span><span class="xnum" aria-hidden="true">4</span>
-    <div class="xlabel" id="xlabel" aria-hidden="true"><div class="k" data-k>Paso 01</div><div class="p" data-p>El lente</div></div>
-    <div class="como-text">
-      <div class="wrap">
-        <div class="como-col">
-          <p class="kicker caption-3" id="como-t"><b>03</b> Cómo lo hacemos</p>
-          <div class="xstep" data-k="Paso 01 · Diagnóstico" data-part="El lente: enfocar">
-            <h3 class="display d-md"><span class="verb">Primero,</span> <em>enfocamos.</em></h3>
-            <p class="body-3">Diagnóstico: entendemos qué vendés, a quién, cómo te encuentran hoy y dónde se te escapan ventas.</p>
-            <span class="deliver">Te llevás un mapa de prioridades</span>
-          </div>
-          <div class="xstep" data-k="Paso 02 · Estrategia" data-part="El visor: encuadrar">
-            <h3 class="display d-md"><span class="verb">Después,</span> <em>encuadramos.</em></h3>
-            <p class="body-3">Estrategia: un plan con objetivos medibles, canales, mensajes y presupuesto. Sabés qué vamos a hacer antes de empezar.</p>
-            <span class="deliver">Te llevás un plan y un presupuesto por escrito</span>
-          </div>
-          <div class="xstep" data-k="Paso 03 · Ejecución" data-part="El disparador: disparar">
-            <h3 class="display d-md"><span class="verb">Ahí,</span> <em>disparamos.</em></h3>
-            <p class="body-3">Ejecución: diseñamos, producimos, publicamos y lanzamos campañas. Vos aprobás lo importante.</p>
-            <span class="deliver">Te llevás tu marca activa todos los meses</span>
-          </div>
-          <div class="xstep" data-k="Paso 04 · Medición" data-part="La pantalla: revelar">
-            <h3 class="display d-md"><span class="verb">Y siempre,</span> <em class="v">revelamos.</em></h3>
-            <p class="body-3">Medición y escala: cada mes revisamos los números con vos, cortamos lo que no rinde y escalamos lo que sí.</p>
-            <span class="deliver">Te llevás un reporte mensual y el próximo paso</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── 04 · PARA QUIÉN: slider con eco ───────── -->
-<section class="who" id="para-quien" data-theme-sec="green" data-hud="04 Para quién|f/2|1/160|ISO 100" aria-labelledby="who-t" aria-roledescription="carrusel">
-  <span class="marker" style="top:50%" data-cam='{"x":-0.95,"y":0.1,"s":0.4,"yaw":1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":-0.95,"y":0.1,"s":0.4,"yaw":1.2,"pitch":0.2,"roll":0}'></span>
+<!-- ───────── 03 · PARA QUIÉN: slider con eco ───────── -->
+<section class="who" id="para-quien" data-theme-sec="green" data-hud="03 Para quién|f/2|1/160|ISO 100" aria-labelledby="who-t" aria-roledescription="carrusel">
+  <span class="marker" style="top:50%" data-cam='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}'></span>
   <div class="who-echo" aria-hidden="true"><span id="echoA">Comercios</span><span class="ghost" id="echoB">Comercios</span></div>
   <div class="wrap">
     <div class="who-grid">
       <div class="who-side">
-        <p class="kicker caption-3"><b>04</b> Para quién</p>
+        <p class="kicker caption-3"><b>03</b> Para quién</p>
         <h2 class="display d-md who-anim" id="who-t">Comercios y<br><em>negocios locales.</em></h2>
         <p class="body-lead who-anim" id="whoText">Locales, gastronomía, salud, servicios del barrio. Que te encuentren los de la zona y te escriban por WhatsApp.</p>
         <div class="who-ctrl">
@@ -698,12 +625,12 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
           <button type="button" id="whoNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
-      <figure class="who-photo who-anim" style="margin:0 auto"><img id="whoImg" src="assets/trabajos/barista-45.jpg" alt="Barista preparando café en su local, de una sesión de Vértice"></figure>
+      <figure class="who-photo who-anim" style="margin:0 auto"><img id="whoImg" loading="lazy" src="assets/trabajos/barista-45.webp" alt="Barista preparando café en su local, de una sesión de Vértice"></figure>
       <div class="who-goal">
         <span class="caption-3" style="color:var(--ink-3)">Objetivo</span>
         <span class="big who-anim" id="whoGoal">Más gente <em>en la puerta.</em></span>
         <a class="btn btn-primary" href="#contacto" style="align-self:flex-start;margin-top:16px">Quiero esto para mi negocio</a>
-        <button type="button" class="who-next" id="whoPeek"><img id="whoPeekImg" src="assets/ecommerce.jpg" alt=""><span><span class="caption-3" style="color:var(--ink-3)">Siguiente</span><b id="whoPeekT">Tiendas online</b></span></button>
+        <button type="button" class="who-next" id="whoPeek"><img id="whoPeekImg" loading="lazy" src="assets/ecommerce.webp" alt=""><span><span class="caption-3" style="color:var(--ink-3)">Siguiente</span><b id="whoPeekT">Tiendas online</b></span></button>
       </div>
     </div>
   </div>
@@ -826,11 +753,11 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   </div>
 </section>
 
-<section class="final" id="final" data-theme-sec="green" data-hud="05 El próximo disparo|f/1.8|1/125|ISO 100" aria-labelledby="final-t">
+<section class="final" id="final" data-theme-sec="green" data-hud="04 El próximo disparo|f/1.8|1/125|ISO 100" aria-labelledby="final-t">
   <span class="marker" style="top:58%" data-cam='{"x":0,"y":0.06,"s":0.72,"yaw":0,"pitch":0.05,"roll":0}' data-cam-m='{"x":0,"y":0.04,"s":0.8,"yaw":0,"pitch":0.05,"roll":0}'></span>
   <div class="wrap">
     <div class="top">
-      <p class="kicker caption-3" style="justify-content:center"><b>05</b> El próximo disparo</p>
+      <p class="kicker caption-3" style="justify-content:center"><b>04</b> El próximo disparo</p>
       <h2 class="display d-xl" id="final-t">Tu negocio,<br><em>en foco.</em></h2>
     </div>
     <p class="body-lead">Empezamos por entender tu negocio. Después, el plan. Y después, a crecer.</p>
@@ -854,7 +781,6 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
         <ul class="body-3">
           <li><a href="#quienes">Quiénes somos</a></li>
           <li><a href="#que">Qué hacemos</a></li>
-          <li><a href="#como">Cómo lo hacemos</a></li>
           <li><a href="#faq">Preguntas frecuentes</a></li>
         </ul>
       </div>
@@ -908,7 +834,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
       links.forEach(l => l.getAttribute('href') === '#' + en.target.id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['top','quienes','que','como','para-quien','faq','contacto'].forEach(id => { const s = document.getElementById(id); s && secIO.observe(s); });
+  ['top','quienes','que','para-quien','faq','contacto'].forEach(id => { const s = document.getElementById(id); s && secIO.observe(s); });
 
   /* Reveal once */
   const revIO = new IntersectionObserver(entries => entries.forEach(en => {
@@ -971,9 +897,9 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 
   /* Para quién: slider con eco tipográfico + theming */
   const WHO = [
-    { echo: 'Comercios', h: 'Comercios y<br><em>negocios locales.</em>', t: 'Locales, gastronomía, salud, servicios del barrio. Que te encuentren los de la zona y te escriban por WhatsApp.', g: 'Más gente <em>en la puerta.</em>', img: 'trabajos/barista-45.jpg', alt: 'Barista preparando café en su local, de una sesión de Vértice', theme: 'green', short: 'Comercios y negocios locales' },
-    { echo: 'Online', h: 'Tiendas<br><em>online.</em>', t: 'Marcas que venden por web o Instagram y necesitan más ventas con un costo por compra que cierre.', g: 'Más ventas <em>rentables.</em>', img: 'ecommerce.jpg', alt: 'Cliente pagando con tarjeta en un terminal de cobro', theme: 'violet', short: 'Tiendas online' },
-    { echo: 'Profesionales', h: 'Servicios<br><em>profesionales.</em>', t: 'Estudios, consultoras y profesionales independientes. Que la agenda se llene de consultas que valen la pena.', g: 'Clientes <em>de calidad.</em>', img: 'trabajos/evento-charla-45.jpg', alt: 'Oradora presentando frente al público en un evento', theme: 'mint', short: 'Servicios profesionales' },
+    { echo: 'Comercios', h: 'Comercios y<br><em>negocios locales.</em>', t: 'Locales, gastronomía, salud, servicios del barrio. Que te encuentren los de la zona y te escriban por WhatsApp.', g: 'Más gente <em>en la puerta.</em>', img: 'trabajos/barista-45.webp', alt: 'Barista preparando café en su local, de una sesión de Vértice', theme: 'green', short: 'Comercios y negocios locales' },
+    { echo: 'Online', h: 'Tiendas<br><em>online.</em>', t: 'Marcas que venden por web o Instagram y necesitan más ventas con un costo por compra que cierre.', g: 'Más ventas <em>rentables.</em>', img: 'ecommerce.webp', alt: 'Cliente pagando con tarjeta en un terminal de cobro', theme: 'violet', short: 'Tiendas online' },
+    { echo: 'Profesionales', h: 'Servicios<br><em>profesionales.</em>', t: 'Estudios, consultoras y profesionales independientes. Que la agenda se llene de consultas que valen la pena.', g: 'Clientes <em>de calidad.</em>', img: 'trabajos/evento-charla-45.webp', alt: 'Oradora presentando frente al público en un evento', theme: 'mint', short: 'Servicios profesionales' },
   ];
   const who = document.getElementById('para-quien');
   let wi = 0, busy = false;
@@ -1066,7 +992,6 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   });
 })();
 </script>
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <script type="module" src="assets/camara.js"></script>
 </body>
 </html>

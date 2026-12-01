@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vértice · Hacemos foco en que vendas más</title>
+<meta name="description" content="Vértice es una agencia de marketing digital de Las Varillas, Córdoba. Estrategia, redes, publicidad en Meta y Google, branding, foto, video, dron y landings para dueños de negocios que quieren crecer con método.">
+<meta name="theme-color" content="#0A1410">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vértice · Agencia digital para escalar tu negocio">
+<meta property="og:description" content="Ordenamos tu marca, tus redes y tu publicidad para que vendas más, mes a mes, con un plan que se mide.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<link rel="modulepreload" href="assets/camara.js">
+<link rel="modulepreload" href="assets/vendor/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="assets/vendor/RoomEnvironment.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ───────── Tokens ───────── */
+:root{
+  --bg:#0A1410; --bg-2:#0E1B15; --surface:#12211A; --surface-2:#172A21;
+  --line:rgba(214,238,224,.10); --line-2:rgba(214,238,224,.18);
+  --ink:#ECF3EE; --ink-2:#A9BCB1; --ink-3:#71877B;
+  --green:#4BE39A; --green-2:#2FB879; --green-deep:#1B5E40; --green-ink:#05120B;
+  --violet:#8F6BFF; --violet-2:#B9A6FF; --violet-deep:#2A1F55;
+  --danger:#FF8A7A;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --ease-base:cubic-bezier(0.22,1,0.36,1);
+  --s25:2px;--s50:4px;--s75:8px;--s100:12px;--s200:16px;--s300:24px;--s400:32px;--s500:40px;--s600:48px;--s700:64px;--s800:80px;--s900:96px;
+  --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --logo:'Cinzel','Times New Roman',serif;
+  --wrap:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:2px solid var(--violet-2);outline-offset:3px;border-radius:8px}
+
+/* ───────── Type styles (landing-page-design B1) ───────── */
+.heading-1{font-size:clamp(40px,6.2vw,60px);line-height:1.04;font-weight:600;letter-spacing:-0.03em;margin:0}
+.heading-2{font-size:clamp(34px,4.6vw,48px);line-height:1.06;font-weight:600;letter-spacing:-0.025em;margin:0}
+.heading-3{font-size:clamp(28px,3.4vw,36px);line-height:1.12;font-weight:600;letter-spacing:-0.02em;margin:0}
+.heading-5{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.01em;margin:0}
+.heading-6{font-size:20px;line-height:28px;font-weight:600;margin:0}
+.title-2{font-size:18px;line-height:28px;font-weight:500}
+.title-3{font-size:16px;line-height:24px;font-weight:500}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-lead{font-size:18px;line-height:28px;font-weight:400}
+.body-6{font-size:14px;line-height:20px;font-weight:400}
+.caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.caption-2{font-size:14px;line-height:20px;font-weight:400}
+.muted{color:var(--ink-2)}
+.tnum{font-variant-numeric:tabular-nums}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--s300)}
+@media (min-width:768px){.wrap{padding:0 var(--s500)}}
+section{position:relative}
+.section{padding:var(--s900) 0}
+@media (min-width:1024px){.section{padding:128px 0}}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--s75);color:var(--green);margin:0 0 var(--s200)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 4px rgba(143,107,255,.18)}
+.sec-head{max-width:680px;margin-bottom:var(--s700)}
+.sec-head p{margin:var(--s200) 0 0;max-width:60ch}
+
+.skip{position:absolute;left:var(--s200);top:-60px;z-index:100;background:var(--green);color:var(--green-ink);padding:var(--s75) var(--s100);border-radius:8px;font-weight:600;text-decoration:none;transition:transform .2s var(--ease-out)}
+.skip:focus{top:var(--s200)}
+
+/* ───────── Logo (placeholder recreado del wordmark) ───────── */
+.logo{font-family:var(--logo);font-weight:600;letter-spacing:.14em;font-size:18px;line-height:1;text-decoration:none;display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+.logo small{font-size:.42em;letter-spacing:.12em;color:var(--violet-2)}
+
+/* ───────── Buttons ───────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s75);min-height:48px;padding:var(--s100) var(--s300);border-radius:999px;border:1px solid transparent;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform .16s var(--ease-out),background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+.btn:active{transform:scale(0.97)}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .25s var(--ease-out)}
+.btn-primary{background:var(--green);color:var(--green-ink);box-shadow:0 8px 24px -8px rgba(75,227,154,.5)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.02)}
+.btn-sm{min-height:40px;padding:var(--s75) var(--s200);font-size:14px;line-height:20px}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:#6AF0B0}
+  .btn-primary:hover svg{transform:translateX(3px)}
+  .btn-ghost:hover{border-color:rgba(214,238,224,.34);background:rgba(255,255,255,.05)}
+}
+
+/* ───────── Nav ───────── */
+.nav{position:fixed;top:var(--s200);left:50%;transform:translateX(-50%);z-index:50;width:calc(100% - 32px);max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:var(--s200);
+  padding:var(--s75) var(--s75) var(--s75) var(--s300);border-radius:999px;background:rgba(10,20,16,.62);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);transition:background-color .3s ease,border-color .3s ease}
+.nav.scrolled{background:rgba(10,20,16,.82);border-color:var(--line-2)}
+.nav-links{display:none;gap:var(--s50);list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:var(--s75) var(--s100);border-radius:999px;text-decoration:none;font-size:14px;line-height:20px;font-weight:500;color:var(--ink-2);transition:color .2s ease,background-color .2s ease}
+.nav-links a[aria-current="true"]{color:var(--ink);background:rgba(255,255,255,.06)}
+@media (hover:hover) and (pointer:fine){.nav-links a:hover{color:var(--ink)}}
+.nav-cta{display:none}
+.menu-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--ease-out)}
+.menu-btn:active{transform:scale(0.94)}
+.menu-btn span{position:absolute;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .35s var(--ease-base)}
+.menu-btn{position:relative}
+.menu-btn span:first-child{transform:translateY(-4px)}
+.menu-btn span:last-child{transform:translateY(4px)}
+.menu-open .menu-btn span:first-child{transform:rotate(45deg)}
+.menu-open .menu-btn span:last-child{transform:rotate(-45deg)}
+@media (min-width:960px){.nav-links,.nav-cta{display:flex}.menu-btn{display:none}}
+.nav-end{display:flex;align-items:center;gap:var(--s100)}
+.ig-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink);transition:transform .16s var(--ease-out),border-color .2s ease,color .2s ease}
+.ig-btn svg{width:20px;height:20px}
+.ig-btn:active{transform:scale(0.94)}
+@media (hover:hover) and (pointer:fine){.ig-btn:hover{color:var(--green);border-color:rgba(75,227,154,.5)}}
+.foot-ig{display:inline-flex;align-items:center;gap:8px}
+.foot-ig svg{width:18px;height:18px}
+
+.mobile-menu{position:fixed;inset:0;z-index:40;background:rgba(10,20,16,.94);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);padding:112px var(--s300) var(--s500);display:flex;flex-direction:column;justify-content:space-between;
+  opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s linear .3s}
+.menu-open .mobile-menu{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
+.mobile-menu ul{list-style:none;margin:0;padding:0}
+.mobile-menu li{opacity:0;transform:translateY(24px);transition:opacity .4s var(--ease-base),transform .4s var(--ease-base)}
+.menu-open .mobile-menu li{opacity:1;transform:none}
+.menu-open .mobile-menu li:nth-child(2){transition-delay:60ms}
+.menu-open .mobile-menu li:nth-child(3){transition-delay:120ms}
+.menu-open .mobile-menu li:nth-child(4){transition-delay:180ms}
+.menu-open .mobile-menu li:nth-child(5){transition-delay:240ms}
+.mobile-menu ul a{display:flex;align-items:baseline;gap:var(--s200);padding:var(--s200) 0;border-bottom:1px solid var(--line);font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.02em;text-decoration:none}
+.mobile-menu ul a small{font-size:12px;line-height:16px;color:var(--ink-3);font-weight:600;letter-spacing:.08em}
+.mobile-menu .btn{width:100%}
+
+/* ───────── Editorial type (refs: serif + itálica de color) ───────── */
+:root{--serif:'Instrument Serif','Times New Roman',serif;--glow-a:rgba(75,227,154,.20);--glow-b:rgba(143,107,255,.18)}
+body{transition:background-color .9s var(--ease-base)}
+body[data-theme="violet"]{--bg:#0F0A1E;--bg-2:#150F29;--surface:#1B1433;--surface-2:#221A40;--glow-a:rgba(143,107,255,.28);--glow-b:rgba(75,227,154,.12)}
+body[data-theme="mint"]{--bg:#06140F;--bg-2:#0A1C15;--surface:#0E241B;--surface-2:#123023;--glow-a:rgba(75,227,154,.30);--glow-b:rgba(185,166,255,.10)}
+body[data-theme="ink"]{--bg:#070B09;--bg-2:#0C120F;--surface:#111915;--surface-2:#16211B;--glow-a:rgba(75,227,154,.14);--glow-b:rgba(143,107,255,.14)}
+.display{font-family:var(--serif);font-weight:400;letter-spacing:-0.015em;line-height:.98;margin:0}
+.display em{font-style:italic;color:var(--green)}
+.display em.v{color:var(--violet-2)}
+.d-xl{font-size:clamp(50px,6.6vw,112px)}
+.d-lg{font-size:clamp(44px,6.2vw,92px)}
+.d-md{font-size:clamp(36px,4.4vw,64px)}
+.kicker{display:flex;align-items:center;gap:var(--s100);margin:0 0 var(--s300);color:var(--ink-2)}
+.kicker b{color:var(--green);font-weight:600}
+.kicker::before{content:"";width:28px;height:1px;background:var(--line-2)}
+
+/* ───────── 3D layer ───────── */
+#cam3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;display:block}
+.cam-glow{position:fixed;left:0;top:0;z-index:0;width:0;height:0;pointer-events:none;transition:transform .2s linear}
+.cam-glow::before{content:"";position:absolute;left:-42vmax;top:-42vmax;width:84vmax;height:84vmax;border-radius:50%;
+  background:radial-gradient(closest-side,var(--glow-a),transparent 70%),radial-gradient(closest-side at 62% 38%,var(--glow-b),transparent 70%);transition:background .9s ease}
+.cam-hit{position:fixed;left:0;top:0;z-index:3;border-radius:40%;cursor:grab;touch-action:pan-y;display:none}
+.grabbing .cam-hit{cursor:grabbing}
+.cam-hit:focus-visible{outline:2px dashed var(--violet-2);outline-offset:4px}
+main,.foot{position:relative;z-index:2}
+.js #cam3d{opacity:0}
+.loaded.cam-ready #cam3d{opacity:1;transition:opacity 1s var(--ease-out) .25s}
+.nogl #cam3d,.nogl .cam-hit{display:none}
+.cam-fallback{display:none}
+.nogl .cam-fallback{display:block;position:absolute;right:6%;top:50%;width:min(40vw,460px);transform:translateY(-50%);border-radius:24px;opacity:.9;z-index:0}
+
+.flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(60% 60% at 50% 50%,#fff,rgba(236,243,238,.75));opacity:0}
+.flash.go{animation:flash .42s var(--ease-out)}
+@keyframes flash{0%{opacity:.6}100%{opacity:0}}
+
+/* ───────── Chapter rail (refs: puntos de progreso + "Section 01") ───────── */
+.rail{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:20;display:none;flex-direction:column;gap:14px;list-style:none;margin:0;padding:0}
+@media (min-width:1024px){.rail{display:flex}}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--ink-3);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.08em}
+.rail a span{opacity:0;transform:translateX(6px);transition:opacity .25s ease,transform .25s var(--ease-out)}
+.rail a i{width:8px;height:8px;border-radius:50%;border:1px solid var(--ink-3);transition:background-color .3s ease,border-color .3s ease,transform .3s var(--ease-out)}
+.rail a[aria-current="true"]{color:var(--ink)}
+.rail a[aria-current="true"] span{opacity:1;transform:none}
+.rail a[aria-current="true"] i{background:var(--green);border-color:var(--green);transform:scale(1.25)}
+@media (hover:hover) and (pointer:fine){.rail a:hover span{opacity:1;transform:none}}
+
+/* ───────── HUD (ref Maison Lumière: barra técnica fija) ───────── */
+.hudbar{position:fixed;left:20px;bottom:18px;z-index:20;display:none;align-items:center;gap:var(--s200);padding:var(--s75) var(--s200);border-radius:999px;background:rgba(7,11,9,.55);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);transition:opacity .4s ease}
+@media (min-width:1024px){.hudbar{display:flex}}
+.hudbar b{color:var(--green);font-weight:600}
+.hudbar .rec{width:8px;height:8px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 4px rgba(143,107,255,.2)}
+.hudbar .sep{width:1px;height:12px;background:var(--line-2)}
+.hudbar.hide{opacity:0}
+
+/* ───────── Hero ───────── */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 96px;overflow:hidden}
+.hero .giant{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);z-index:-1;font-family:var(--logo);font-weight:600;font-size:clamp(90px,22vw,360px);letter-spacing:.06em;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(214,238,224,.10);pointer-events:none;user-select:none}
+.hero-inner{position:relative;max-width:640px}
+.hero .lead{max-width:470px;margin:var(--s300) 0 0;color:var(--ink-2)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s100);margin-top:var(--s500)}
+.hero-meta{display:flex;gap:var(--s500);margin-top:var(--s600);color:var(--ink-3)}
+.hero-meta b{display:block;color:var(--ink);font-size:14px;line-height:20px;font-weight:600}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:var(--s100);color:var(--ink-3);white-space:nowrap}
+.cue .mouse{width:20px;height:30px;border:2px solid var(--ink-3);border-radius:10px;position:relative}
+.cue .mouse i{position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:var(--green);animation:cue 1.6s var(--ease-out) infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}100%{transform:translateY(9px);opacity:0}}
+@media (max-width:899px){
+  .hero{align-items:flex-start;padding-top:112px}
+  .hero .lead{font-size:16px;line-height:24px}
+  .hero-meta{display:none}
+  .hero .giant{top:72%;font-size:28vw}
+}
+@media (hover:none){.cue .hint-drag{display:none}}
+@media (max-width:899px){.cue{display:none}}
+
+/* ───────── Chapter layout (texto que alterna izq/der, ref Auréa) ───────── */
+.chapter{position:relative;min-height:100vh;display:flex;align-items:center;padding:var(--s900) 0}
+.chapter .col{max-width:520px}
+.chapter.right .col{margin-left:auto}
+.chapter .col > p{color:var(--ink-2);margin:var(--s300) 0 0}
+.marker{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+@media (max-width:899px){
+  .chapter{align-items:flex-end;padding:44vh 0 var(--s800)}
+  .chapter.right .col{margin-left:0}
+}
+.pillars{display:grid;gap:var(--s100);margin-top:var(--s500)}
+.pillar{display:grid;grid-template-columns:auto 1fr;gap:var(--s200);align-items:start;padding:var(--s200) var(--s300);border-radius:16px;background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pillar .n{font-family:var(--serif);font-style:italic;font-size:28px;line-height:28px;color:var(--green)}
+.pillar h3{margin:0}
+.pillar p{margin:var(--s25) 0 0;color:var(--ink-2)}
+
+/* ───────── 02 · Disparos ───────── */
+.seq{position:relative}
+#que{height:560vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.que-head{position:absolute;left:0;right:0;top:120px;text-align:center;z-index:2;padding:0 var(--s300);transition:opacity .2s linear}
+.que-head p{color:var(--ink-2);max-width:46ch;margin:var(--s200) auto 0}
+.shots{position:absolute;inset:0;z-index:4;pointer-events:none}
+.shot{position:absolute;left:0;top:0;margin:0;width:clamp(150px,14.5vw,230px);padding:8px 8px 0;border-radius:14px;background:#EEF3EF;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.08);opacity:0;visibility:hidden;will-change:transform,opacity}
+.shot img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;background:#cfd8d3}
+.shot figcaption{display:flex;align-items:center;gap:8px;padding:8px 4px 10px;color:#0A1410;font-size:13px;line-height:16px;font-weight:600}
+.shot figcaption span{font-size:11px;font-variant-numeric:tabular-nums;color:#1B5E40;background:rgba(75,227,154,.28);padding:2px 6px;border-radius:999px}
+@media (max-width:899px){.shot{width:24vw;max-width:140px;padding:5px 5px 0;border-radius:10px}.shot img{border-radius:6px}.shot figcaption{font-size:11px;padding:6px 2px 7px;gap:4px}.shot figcaption span{display:none}}
+.shot-hud{position:absolute;z-index:5;left:50%;top:96px;transform:translate(-50%,-12px);width:min(560px,calc(100% - 32px));padding:var(--s200) var(--s300);border-radius:20px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line-2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-align:center;opacity:0;transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+.shot-hud.on{opacity:1;transform:translate(-50%,0)}
+.shot-hud .c{color:var(--ink-3)}
+.shot-hud .c b{color:var(--green)}
+.shot-hud .t{font-family:var(--serif);font-size:30px;line-height:34px;margin-top:var(--s50)}
+.shot-hud .d{color:var(--ink-2);margin-top:var(--s50)}
+@media (max-width:899px){.shot-hud{top:84px;padding:var(--s100) var(--s200)}.shot-hud .t{font-size:24px;line-height:28px}}
+.vf{position:absolute;inset:88px 24px 24px;z-index:1;pointer-events:none;opacity:.5}
+.vf i{position:absolute;width:28px;height:28px;border:2px solid var(--green);opacity:.55}
+.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:8px}
+.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:8px}
+.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.shutter .vf i{animation:vfSnap .38s var(--ease-out)}
+@keyframes vfSnap{0%{transform:scale(1)}40%{transform:scale(.82);opacity:1}100%{transform:scale(1)}}
+
+/* ───────── Servicios (detalle) ───────── */
+.svc-grid{display:grid;gap:var(--s200)}
+@media (min-width:768px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+.svc{position:relative;padding:var(--s400) var(--s300);border-radius:24px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .5s var(--ease-base),border-color .3s ease}
+.svc .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:44px;color:var(--green)}
+.svc:nth-child(even) .n{color:var(--violet-2)}
+.svc h3{margin:var(--s200) 0 0}
+.svc p{margin:var(--s100) 0 0;color:var(--ink-2)}
+.svc ul{list-style:none;margin:var(--s300) 0 0;padding:var(--s200) 0 0;border-top:1px solid var(--line);display:grid;gap:var(--s75);color:var(--ink-2);font-size:14px;line-height:20px}
+.svc li{display:flex;gap:var(--s75)}
+.svc li::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:50%;background:var(--green)}
+@media (hover:hover) and (pointer:fine){.svc:hover{transform:translateY(-4px);border-color:var(--line-2)}}
+.svc-note{margin-top:var(--s300);color:var(--ink-3)}
+/* dron: tarjeta destacada a lo ancho */
+.svc-dron{grid-column:1/-1;display:grid;gap:var(--s300);padding:var(--s200);overflow:hidden;border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
+.svc-dron .svc-media{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#13241c}
+.svc-dron .svc-media img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-dron .svc-body{padding:var(--s100) var(--s100) var(--s200)}
+.svc-dron .tag{display:inline-block;margin-left:var(--s100);vertical-align:12px;padding:2px 10px;border-radius:999px;background:rgba(75,227,154,.16);color:var(--green)}
+.svc-dron .btn{margin-top:var(--s300)}
+@media (min-width:768px){.svc-dron{grid-template-columns:1.1fr 1fr;align-items:center;gap:var(--s500)}.svc-dron .svc-media{aspect-ratio:auto;height:100%;min-height:340px}}
+.dron-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto;gap:8px;background:none!important}
+.dron-grid figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#13241c}
+.dron-grid figure.main{grid-column:1/-1;aspect-ratio:16/9}
+.dron-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.dron-grid figcaption{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(10,20,16,.62);color:#ECF3EE;font-size:11px}
+@media (min-width:768px){.svc-dron .svc-media.dron-grid{min-height:0;height:auto}}
+.team{display:grid;grid-template-columns:120px 1fr;gap:var(--s200);align-items:center;margin:var(--s400) 0 0;padding:var(--s100);border-radius:18px;background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.team img{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block}
+.team figcaption{display:flex;flex-direction:column;gap:4px;padding-right:var(--s100)}
+.team figcaption span{color:var(--ink-2)}
+/* rollo de sesiones reales */
+.roll .sec-head{margin-bottom:var(--s500)}
+.roll-track{display:flex;gap:var(--s200);overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s100) max(16px,calc((100vw - 1200px)/2)) var(--s300);scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;-webkit-overflow-scrolling:touch}
+.roll-track:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.roll-item{flex:none;margin:0;height:clamp(300px,44vh,440px);aspect-ratio:9/16;scroll-snap-align:center;position:relative;border-radius:18px;overflow:hidden;background:#1a1530;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.roll-item.wide{aspect-ratio:16/10}
+.roll-item:nth-child(3n+2){transform:translateY(24px)}
+.roll-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease-out)}
+.roll-item figcaption{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(10,20,16,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ECF3EE}
+@media (hover:hover) and (pointer:fine){.roll-item:hover img{transform:scale(1.04)}}
+@media (max-width:640px){.roll-item{height:58vh}.roll-item.wide{aspect-ratio:4/5}.roll-item:nth-child(3n+2){transform:none}}
+
+/* tagline */
+.tagline{padding:var(--s900) 0}
+@media (min-width:1024px){.tagline{padding:160px 0}}
+.tagline p{max-width:980px;margin:0 auto;text-align:center}
+.tagline .w{color:rgba(236,243,238,.22);transition:color .6s var(--ease-base)}
+.tagline .w.on{color:var(--ink)}
+.tagline .w.hl.on{color:var(--green);font-style:italic}
+.tagline .w.vx.on{color:var(--violet-2);font-style:italic}
+
+/* final */
+.final{min-height:100vh;display:flex;align-items:center;text-align:center;padding:var(--s900) 0}
+.final .wrap{position:relative}
+.final p{max-width:46ch;margin:var(--s300) auto var(--s500);color:var(--ink-2)}
+.final .row{display:flex;flex-wrap:wrap;gap:var(--s100);justify-content:center}
+.final .top{margin-bottom:38vh}
+@media (max-width:899px){.final .top{margin-bottom:34vh}}
+
+.section{padding:var(--s900) 0}
+.sec-head{max-width:720px;margin-bottom:var(--s700)}
+.sec-head p{margin:var(--s200) 0 0;color:var(--ink-2);max-width:60ch}
+.js .reveal{opacity:0;transform:translateY(32px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .7s var(--ease-base),transform .7s var(--ease-base);transition-delay:calc(var(--d,0) * 90ms)}
+.js .rise{opacity:0;transform:translateY(16px);filter:blur(2px)}
+.loaded .rise{opacity:1;transform:none;filter:none;transition:opacity .6s var(--ease-out),transform .6s var(--ease-out),filter .6s var(--ease-out);transition-delay:calc(var(--i,0) * 110ms)}
+@media (max-width:640px){br.d{display:none}}
+
+/* flat = reduce-motion o sin WebGL: sin pines, todo visible */
+.flat #que{height:auto}
+.flat .sticky{position:relative;height:auto;overflow:visible;padding:var(--s900) 0}
+.flat .que-head{position:relative;top:auto;margin-bottom:var(--s500)}
+.flat .shots{position:relative;inset:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s200);max-width:var(--wrap);margin:0 auto;padding:0 var(--s300)}
+.flat .shot{position:relative;opacity:1;visibility:visible;transform:none!important;width:auto;max-width:none}
+.flat .shot-hud,.flat .vf,.flat .cue{display:none}
+.flat .final .top{margin-bottom:0}
+.flat #cam3d{position:absolute;height:100vh}
+.flat .cam-glow{position:absolute}
+/* ───────── FAQ ───────── */
+.faq-grid{display:grid;gap:var(--s500)}
+@media (min-width:1024px){.faq-grid{grid-template-columns:360px 1fr;gap:var(--s800)}}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s200);padding:var(--s300) 0;font-size:18px;line-height:28px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{position:relative;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);transition:background-color .25s ease,border-color .25s ease}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease-base)}
+.faq summary .pm::after{transform:rotate(90deg)}
+.faq details[open] .pm{background:var(--green);border-color:var(--green)}
+.faq details[open] .pm::before,.faq details[open] .pm::after{background:var(--green-ink)}
+.faq details[open] .pm::after{transform:rotate(0deg)}
+.faq .ans{padding:0 var(--s600) var(--s300) 0;color:var(--ink-2)}
+.faq .ans p{margin:0;max-width:65ch}
+@media (hover:hover) and (pointer:fine){.faq summary:hover .pm{border-color:rgba(214,238,224,.34)}}
+
+/* ───────── Contacto ───────── */
+.contact{display:grid;gap:var(--s500)}
+@media (min-width:1024px){.contact{grid-template-columns:1fr 1.15fr;gap:var(--s800);align-items:start}}
+.contact-side p{margin:var(--s200) 0 0}
+.direct{display:grid;gap:var(--s100);margin-top:var(--s500)}
+.direct a{display:flex;align-items:center;gap:var(--s200);padding:var(--s200);border-radius:16px;border:1px solid var(--line);text-decoration:none;background:var(--bg-2);transition:border-color .25s ease,background-color .25s ease,transform .16s var(--ease-out)}
+.direct a:active{transform:scale(0.98)}
+.direct .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(75,227,154,.10);color:var(--green);flex:none}
+.direct a:nth-child(2) .ic{background:rgba(143,107,255,.14);color:var(--violet-2)}
+.direct .ic svg{width:20px;height:20px}
+.direct b{display:block;font-weight:600}
+.direct span{display:block;color:var(--ink-3);font-size:14px;line-height:20px}
+@media (hover:hover) and (pointer:fine){.direct a:hover{border-color:var(--line-2);background:var(--surface)}}
+.form{position:relative;border-radius:24px;background:var(--surface);border:1px solid var(--line-2);padding:var(--s400) var(--s300)}
+@media (min-width:768px){.form{padding:var(--s500)}}
+.form-grid{display:grid;gap:var(--s300)}
+@media (min-width:640px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+.field label,.field legend{display:block;font-size:14px;line-height:20px;font-weight:500;margin-bottom:var(--s75)}
+.field label i,.field legend i{font-style:normal;color:var(--ink-3);font-weight:400}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:var(--s100) var(--s200);border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);font-size:16px;line-height:24px;transition:border-color .2s ease,box-shadow .2s ease}
+.field textarea{min-height:104px;resize:vertical}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9BCB1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:44px}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink-3)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(75,227,154,.18)}
+.field.err input,.field.err select{border-color:var(--danger)}
+.field .msg{display:none;margin-top:var(--s75);color:var(--danger);font-size:14px;line-height:20px}
+.field.err .msg{display:block}
+fieldset.field{border:0;margin:0;padding:0;min-width:0}
+.pills{display:flex;flex-wrap:wrap;gap:var(--s75)}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:var(--s75) var(--s200);border-radius:999px;border:1px solid var(--line-2);font-size:14px;line-height:20px;font-weight:500;color:var(--ink-2);cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .16s var(--ease-out);user-select:none}
+.pill span:active{transform:scale(0.97)}
+.pill input:checked+span{background:rgba(143,107,255,.16);border-color:var(--violet);color:var(--ink)}
+.pill input:focus-visible+span{outline:2px solid var(--violet-2);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.pill span:hover{border-color:rgba(214,238,224,.34);color:var(--ink)}}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s200);margin-top:var(--s400)}
+.form-foot .caption-2{color:var(--ink-3);max-width:34ch}
+.form .btn[aria-busy="true"]{opacity:.7;pointer-events:none}
+.success{display:none;text-align:left}
+.form.done .form-inner{display:none}
+.form.done .success{display:block;animation:panelIn .5s var(--ease-out)}
+.success .badge{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(75,227,154,.14);color:var(--green);margin-bottom:var(--s300)}
+.success .badge svg{width:24px;height:24px}
+.success p{margin:var(--s100) 0 0;color:var(--ink-2)}
+.success .row{display:flex;flex-wrap:wrap;gap:var(--s100);margin-top:var(--s400)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ───────── Footer ───────── */
+.foot{border-top:1px solid var(--line);padding:var(--s700) 0 var(--s500)}
+.foot-grid{display:grid;gap:var(--s500)}
+@media (min-width:768px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.foot h3{margin:0 0 var(--s200);color:var(--ink-3)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s100)}
+.foot ul a{text-decoration:none;color:var(--ink-2);transition:color .2s ease}
+@media (hover:hover) and (pointer:fine){.foot ul a:hover{color:var(--ink)}}
+.foot .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s200);margin-top:var(--s700);padding-top:var(--s300);border-top:1px solid var(--line);color:var(--ink-3)}
+.foot .legal a{color:var(--ink-3)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .js .rise,.js .reveal{opacity:1;transform:none;filter:none}
+  .js #cam3d{opacity:1}
+  .tagline .w{color:var(--ink)}
+}
+</style>
+</head>
+<body data-theme="green">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('flat')</script>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="cam3d" aria-hidden="true"></canvas>
+<div class="cam-glow" id="camGlow" aria-hidden="true"></div>
+<div class="cam-hit" id="camHit" tabindex="0" role="button" aria-label="Cámara de Vértice: arrastrá para girarla, tocala o apretá Enter para disparar"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<ol class="rail" aria-label="Capítulos">
+  <li><a href="#top"><span>INICIO</span><i></i></a></li>
+  <li><a href="#quienes"><span>01 QUIÉNES SOMOS</span><i></i></a></li>
+  <li><a href="#que"><span>02 QUÉ HACEMOS</span><i></i></a></li>
+  <li><a href="#contacto"><span>03 CONTACTO</span><i></i></a></li>
+</ol>
+<div class="hudbar" id="hudbar" aria-hidden="true"><span class="rec"></span><b data-h="name">Inicio</b><span class="sep"></span><span data-h="f">f/1.8</span><span data-h="s">1/125</span><span data-h="iso">ISO 100</span></div>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Vértice, inicio" data-logo>VÉRTICE<small>STD.</small></a>
+  <nav aria-label="Principal">
+    <ul class="nav-links">
+      <li><a href="#quienes">Quiénes somos</a></li>
+      <li><a href="#que">Qué hacemos</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+    </ul>
+  </nav>
+  <div class="nav-end">
+    <a class="ig-btn" href="https://www.instagram.com/somos.verticestudio/" target="_blank" rel="noopener" aria-label="Instagram de Vértice (@somos.verticestudio), se abre en una pestaña nueva" title="@somos.verticestudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+  <a class="btn btn-primary btn-sm nav-cta" href="#contacto">Agendá tu diagnóstico</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <ul>
+    <li><a href="#quienes"><small>01</small>Quiénes somos</a></li>
+    <li><a href="#que"><small>02</small>Qué hacemos</a></li>
+    <li><a href="#faq"><small>03</small>Preguntas</a></li>
+    <li><a href="#contacto"><small>04</small>Contacto</a></li>
+  </ul>
+  <a class="btn btn-primary" href="#contacto">Agendá tu diagnóstico</a>
+</div>
+
+<main id="main">
+<!-- ───────── 00 · HERO ───────── -->
+<section class="hero" id="top" data-theme-sec="green" data-hud="Inicio|f/1.8|1/125|ISO 100" aria-label="Inicio">
+  <span class="marker" style="top:50vh" data-cam='{"x":0.235,"y":0.03,"s":1.05,"yaw":-0.62,"pitch":0.18,"roll":-0.04}' data-cam-m='{"x":0.3,"y":0.35,"s":0.78,"yaw":-0.6,"pitch":0.2,"roll":-0.04}'></span>
+  <div class="giant" aria-hidden="true">VÉRTICE</div>
+  <img class="cam-fallback" src="assets/camara.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="kicker caption-3 rise" style="--i:0"><b>Vértice</b> Agencia de marketing digital</p>
+      <h1 class="display d-xl rise" style="--i:1">Hacemos foco<br>en que <em>vendas más.</em></h1>
+      <p class="lead body-lead rise" style="--i:2">Estrategia, contenido y publicidad para dueños de negocios que quieren escalar con un plan claro y números a la vista.</p>
+      <div class="hero-ctas rise" style="--i:3">
+        <a class="btn btn-primary" href="#contacto">Agendá tu diagnóstico
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#que">Ver lo que hacemos</a>
+      </div>
+      <div class="hero-meta caption-2 rise" style="--i:4">
+        <div><b>Las Varillas, Córdoba</b>Base del equipo</div>
+        <div><b>Comercios · e‑commerce · servicios</b>Con quién trabajamos</div>
+      </div>
+    </div>
+  </div>
+  <div class="cue caption-3" aria-hidden="true"><span class="mouse"><i></i></span>Bajá para disparar<span class="hint-drag"> · Arrastrá la cámara para girarla</span></div>
+</section>
+
+<!-- ───────── 01 · QUIÉNES SOMOS ───────── -->
+<section class="chapter right" id="quienes" data-theme-sec="ink" data-hud="01 Quiénes somos|f/2.8|1/200|ISO 200" aria-labelledby="quienes-t">
+  <span class="marker" style="top:50%" data-cam='{"x":-0.27,"y":0.04,"s":0.74,"yaw":2.55,"pitch":0.12,"roll":0.03}' data-cam-m='{"x":0.42,"y":-0.33,"s":0.5,"yaw":2.6,"pitch":0.14,"roll":0}'></span>
+  <div class="wrap">
+    <div class="col">
+      <p class="kicker caption-3 reveal"><b>01</b> Quiénes somos</p>
+      <h2 class="display d-lg reveal" id="quienes-t" style="--d:1">Miramos tu negocio<br class="d"> <em>como dueños.</em></h2>
+      <p class="body-lead reveal" style="--d:2">Vértice nació en Las Varillas, Córdoba, para ayudar a dueños de negocios que trabajan bien pero sienten que podrían vender mucho más. Estrategia, creatividad y publicidad en un solo equipo, para que no tengas que coordinar a cinco proveedores.</p>
+      <figure class="team reveal" style="--d:2"><img src="assets/trabajos/equipo-45.webp" alt="Dos integrantes del equipo de Vértice trabajando en un diseño con la notebook" width="720" height="900" loading="lazy"><figcaption><b>El equipo, en el estudio.</b><span class="body-6">Branding y diseño hechos en casa, con las mismas personas que después miden los resultados.</span></figcaption></figure>
+      <div class="pillars">
+        <div class="pillar reveal" style="--d:1"><span class="n">i.</span><div><h3 class="heading-6">Hablamos claro</h3><p class="body-6">Te explicamos qué hacemos y por qué, sin jerga. Si algo no conviene, te lo decimos.</p></div></div>
+        <div class="pillar reveal" style="--d:2"><span class="n">ii.</span><div><h3 class="heading-6">Medimos todo</h3><p class="body-6">Cada acción tiene un objetivo y un número para seguirlo.</p></div></div>
+        <div class="pillar reveal" style="--d:3"><span class="n">iii.</span><div><h3 class="heading-6">Cuidamos tu inversión</h3><p class="body-6">Primero lo que más rinde, después lo demás.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 02 · QUÉ HACEMOS: seis disparos (sesiones reales) ───────── -->
+<section class="seq" id="que" data-theme-sec="violet" data-hud="02 Qué hacemos|f/4|1/250|ISO 400" aria-labelledby="que-t">
+  <span class="marker" style="top:50vh" data-cam='{"x":0,"y":0.14,"s":0.74,"yaw":0,"pitch":0.06,"roll":0}' data-cam-m='{"x":0,"y":0.12,"s":0.8,"yaw":0,"pitch":0.06,"roll":0}'></span>
+  <span class="marker" style="top:calc(50vh + 55vh)" data-cam='{"x":0,"y":0.03,"s":0.82,"yaw":0,"pitch":0.06,"roll":0}' data-cam-m='{"x":0,"y":-0.07,"s":0.85,"yaw":0,"pitch":0.06,"roll":0}'></span>
+  <span class="marker" style="top:calc(100% - 50vh)" data-cam='{"x":0,"y":0.03,"s":0.78,"yaw":-0.3,"pitch":0.1,"roll":0}' data-cam-m='{"x":0,"y":-0.07,"s":0.8,"yaw":-0.3,"pitch":0.1,"roll":0}'></span>
+  <div class="sticky">
+    <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="que-head" id="queHead">
+      <p class="kicker caption-3" style="justify-content:center"><b>02</b> Qué hacemos</p>
+      <h2 class="display d-lg" id="que-t">Seis disparos.<br><em class="v">Un mismo objetivo.</em></h2>
+      <p class="body-3">Cada foto que sale de la cámara es de una sesión real que hizo el equipo.</p>
+    </div>
+    <div class="shots" id="shots">
+      <figure class="shot" data-title="Sesión de marca · gimnasio" data-desc="Retratos y entrenamiento real para redes y publicidad."><img data-src="assets/trabajos/gym-peso-muerto-s.webp" alt="Entrenador levantando una barra con discos en un gimnasio" width="720" height="900"><figcaption><span>01</span>Gimnasio</figcaption></figure>
+      <figure class="shot" data-title="Cobertura de evento" data-desc="Presentación de una agencia de viajes: sala, oradores y público."><img data-src="assets/trabajos/evento-sala-s.webp" alt="Sala llena durante la presentación de una agencia de viajes" width="720" height="900"><figcaption><span>02</span>Evento</figcaption></figure>
+      <figure class="shot" data-title="Fotografía gastronómica" data-desc="Producto en primer plano para menú, redes y anuncios."><img data-src="assets/trabajos/gastro-05-s.webp" alt="Tabla de bocados de catering en primer plano" width="720" height="900"><figcaption><span>03</span>Gastronomía</figcaption></figure>
+      <figure class="shot" data-title="Turismo y glamping" data-desc="Imágenes que venden la experiencia antes de la reserva."><img data-src="assets/trabajos/glamping-s.webp" alt="Domo de glamping en medio del monte al atardecer" width="720" height="900"><figcaption><span>04</span>Glamping</figcaption></figure>
+      <figure class="shot" data-title="Música en vivo" data-desc="Shows y artistas en blanco y negro, con la energía del escenario."><img data-src="assets/trabajos/musico-guitarra-s.webp" alt="Guitarrista tocando en vivo, en blanco y negro" width="720" height="900"><figcaption><span>05</span>Shows</figcaption></figure>
+      <figure class="shot" data-title="Toma aérea con dron" data-desc="Una ruta entre montañas, vista desde donde nadie más la ve."><img data-src="assets/trabajos/dron-ruta-s.webp" alt="Ruta entre montañas fotografiada con dron" width="720" height="900"><figcaption><span>06</span>Dron</figcaption></figure>
+    </div>
+    <div class="shot-hud" id="shotHud" aria-live="polite">
+      <div class="c caption-3"><b>Disparo <span data-n class="tnum">01</span></b> / 06</div>
+      <div class="t" data-t>Sesión de marca · gimnasio</div>
+      <div class="d caption-2" data-d></div>
+    </div>
+  </div>
+</section>
+
+<!-- Detalle de servicios -->
+<section class="section" id="servicios" data-theme-sec="violet" data-hud="02 Servicios|f/4|1/250|ISO 400" aria-labelledby="serv-t">
+  <span class="marker" style="top:40%" data-cam='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}'></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker caption-3 reveal"><b>02</b> En detalle</p>
+      <h2 class="display d-md reveal" id="serv-t" style="--d:1">Tomá un servicio<br>o armá <em>el plan completo.</em></h2>
+      <p class="body-lead reveal" style="--d:2">En el diagnóstico te decimos por dónde conviene empezar.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal"><span class="n">01</span><h3 class="heading-5">Estrategia de marketing</h3><p class="body-3">Entendemos tu mercado, tu competencia y a tu cliente ideal, y armamos un plan de qué hacer y en qué orden.</p><ul><li>Auditoría de tu presencia digital</li><li>Competencia y cliente ideal</li><li>Plan de marketing y contenidos</li></ul></article>
+      <article class="svc reveal" style="--d:1"><span class="n">02</span><h3 class="heading-5">Gestión de redes</h3><p class="body-3">Planificamos, diseñamos, escribimos y publicamos con la voz de tu marca, pensando en vender.</p><ul><li>Calendario mensual</li><li>Diseño de posteos y copy</li><li>Publicación y reporte mensual</li></ul></article>
+      <article class="svc reveal" style="--d:2"><span class="n">03</span><h3 class="heading-5">Publicidad en Meta y Google</h3><p class="body-3">Campañas para llegar a quien te puede comprar, y un reporte de qué pasó con cada peso.</p><ul><li>Meta Ads (Instagram y Facebook)</li><li>Google Ads (Buscador, Display, YouTube)</li><li>Optimización y reportes</li></ul></article>
+      <article class="svc reveal"><span class="n">04</span><h3 class="heading-5">Branding y diseño</h3><p class="body-3">Una identidad clara para que tu marca se vea igual de profesional en todos lados.</p><ul><li>Logo, paleta y tipografías</li><li>Manual de marca simple</li><li>Piezas para redes, flyers y presentaciones</li></ul></article>
+      <article class="svc reveal" style="--d:1"><span class="n">05</span><h3 class="heading-5">Foto y video</h3><p class="body-3">El contenido que tu marca necesita: producto, equipo, local y videos cortos.</p><ul><li>Fotografía de producto y de marca</li><li>Video para redes y edición</li><li>Cobertura de eventos y gastronomía</li></ul></article>
+      <article class="svc reveal" style="--d:2"><span class="n">06</span><h3 class="heading-5">Landing pages</h3><p class="body-3">Páginas pensadas para convertir visitas en consultas o ventas.</p><ul><li>Diseño y desarrollo a medida</li><li>Integración con WhatsApp</li><li>Píxel y medición de conversiones</li></ul></article>
+      <article class="svc svc-dron reveal">
+        <div class="svc-media dron-grid">
+          <figure class="main"><img src="assets/trabajos/dron-ruta.webp" alt="Ruta entre montañas fotografiada con dron" loading="lazy"><figcaption class="caption-3">Ruta de montaña</figcaption></figure>
+          <figure><img src="assets/trabajos/dron-solar-t.webp" alt="Parque solar visto desde el aire" loading="lazy"><figcaption class="caption-3">Parque solar</figcaption></figure>
+          <figure><img src="assets/trabajos/dron-planta-t.webp" alt="Planta industrial vista desde arriba" loading="lazy"><figcaption class="caption-3">Planta industrial</figcaption></figure>
+          <figure><img src="assets/trabajos/dron-glamping-t.webp" alt="Glamping en el monte visto desde el aire" loading="lazy"><figcaption class="caption-3">Glamping</figcaption></figure>
+        </div>
+        <div class="svc-body"><span class="n">07</span><span class="tag caption-3">Nuevo</span><h3 class="heading-5">Dron: foto y video aéreo</h3><p class="body-3">Tomas desde el aire para mostrar lo que desde el piso no se ve: tu predio, tu obra, tu planta, tu evento o el paisaje que rodea tu negocio. Estas son tomas nuestras.</p><ul><li>Fotografía aérea</li><li>Video aéreo editado para redes y web</li><li>Campos, industria, energía, obras, turismo y eventos</li></ul><a class="btn btn-ghost" href="#contacto">Consultá por una sesión con dron</a></div>
+      </article>
+    </div>
+    <p class="svc-note caption-2">La inversión en publicidad se paga directo a Meta o Google. Branding se cotiza aparte del plan mensual.</p>
+  </div>
+</section>
+
+<!-- Sesiones reales -->
+<section class="section roll" id="sesiones" data-theme-sec="violet" data-hud="02 Sesiones reales|f/2|1/160|ISO 800" aria-labelledby="ses-t">
+  <span class="marker" style="top:50%" data-cam='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":0.95,"y":0.1,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}'></span>
+  <div class="wrap">
+    <div class="sec-head roll-head">
+      <p class="kicker caption-3 reveal"><b>02</b> Sesiones reales</p>
+      <h2 class="display d-md reveal" id="ses-t" style="--d:1">Fotos nuestras,<br><em>no de catálogo.</em></h2>
+      <p class="body-lead reveal" style="--d:2">Gimnasios, gastronomía, música, campo, turismo y eventos. Así trabajamos cuando vamos a tu negocio con la cámara o con el dron.</p>
+    </div>
+  </div>
+  <div class="roll-track" tabindex="0" aria-label="Galería de sesiones, desplazable hacia los costados">
+        <figure class="roll-item"><img src="assets/trabajos/gym-soga.webp" alt="Entrenamiento con soga en el gimnasio" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gastro-01.webp" alt="Bocados de catering sobre una tabla de madera" loading="lazy"><figcaption class="caption-3">Catering</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/evento-charla.webp" alt="Oradora presentando frente al público" loading="lazy"><figcaption class="caption-3">Agencia de viajes</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/musico-guitarra.webp" alt="Guitarrista tocando en vivo, en blanco y negro" loading="lazy"><figcaption class="caption-3">Música en vivo</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/glamping.webp" alt="Domo de glamping en el monte" loading="lazy"><figcaption class="caption-3">Glamping</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/dron-glamping.webp" alt="Glamping visto desde el aire con dron" loading="lazy"><figcaption class="caption-3">Dron</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/barista.webp" alt="Barista preparando café detrás del mostrador" loading="lazy"><figcaption class="caption-3">Cafetería</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/caballos-niebla.webp" alt="Caballos en el campo con niebla" loading="lazy"><figcaption class="caption-3">Campo</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/evento-grupo.webp" alt="Foto grupal con todos los asistentes al evento" loading="lazy"><figcaption class="caption-3">Agencia de viajes</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/musico-voz.webp" alt="Cantante en el escenario, en blanco y negro" loading="lazy"><figcaption class="caption-3">Música en vivo</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gastro-07.webp" alt="Primer plano de bocados con tomate y albahaca" loading="lazy"><figcaption class="caption-3">Catering</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/montana.webp" alt="Cerros y nubes en la montaña" loading="lazy"><figcaption class="caption-3">Paisaje</figcaption></figure>
+        <figure class="roll-item"><img src="assets/trabajos/gym-plancha.webp" alt="Entrenador haciendo plancha sobre el césped sintético" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/dron-solar.webp" alt="Parque solar visto desde el aire" loading="lazy"><figcaption class="caption-3">Dron</figcaption></figure>
+        <figure class="roll-item wide"><img src="assets/trabajos/gym-peso-muerto.webp" alt="Entrenador haciendo peso muerto" loading="lazy"><figcaption class="caption-3">Gimnasio</figcaption></figure>
+  </div>
+</section>
+
+<!-- Tagline -->
+<section class="tagline" data-theme-sec="ink" data-hud="Nuestra idea|f/2.8|1/250|ISO 200" aria-label="Nuestra idea">
+  <span class="marker" style="top:50%" data-cam='{"x":0.95,"y":0.2,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":0.95,"y":0.2,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}'></span>
+  <div class="wrap">
+    <p class="display d-lg" id="tagline">Publicar más no es la meta. La meta es que tu negocio <span data-hl>venda más,</span> mes a mes, con un sistema que puedas <span data-vx>sostener.</span></p>
+  </div>
+</section>
+<!-- ───────── FAQ ───────── -->
+<section class="section" id="faq" data-theme-sec="ink" data-hud="Preguntas|f/2.8|1/250|ISO 200" aria-labelledby="faq-t">
+  <span class="marker" style="top:30%" data-cam='{"x":0.95,"y":0.2,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":0.95,"y":0.2,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}'></span>
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow caption-3 reveal">Preguntas frecuentes</p>
+      <h2 class="display d-md reveal" id="faq-t" style="--d:1">Lo que suelen <em>preguntarnos.</em></h2>
+      <p class="body-3 muted reveal" style="--d:2;margin-top:16px">¿Te quedó otra duda? <a href="#contacto" style="color:var(--green)">Escribinos</a> y te respondemos sin vueltas.</p>
+    </div>
+    <div class="faq reveal" style="--d:1">
+      <details><summary>¿Trabajan con negocios chicos?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p class="body-3">Sí. La mayoría de los negocios con los que trabajamos son pymes y emprendimientos. Armamos el plan según tu etapa y tu presupuesto, no al revés.</p></div></details>
+      <details><summary>¿Cuánto cuesta trabajar con ustedes?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p class="body-3">Depende de qué necesites. Después del diagnóstico te pasamos un presupuesto por escrito, con lo que incluye y lo que no, para que decidas con toda la información.</p></div></details>
+      <details><summary>¿La inversión en publicidad está incluida?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p class="body-3">No. Nuestro trabajo (crear, segmentar, optimizar y reportar las campañas) se cobra aparte, y lo que se invierte en anuncios lo pagás directo a Meta o Google. Así siempre sabés cuánto va a cada lado.</p></div></details>
+      <details><summary>¿Cuándo voy a ver resultados?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p class="body-3">La publicidad empieza a mostrar señales en las primeras semanas. La marca y el contenido construyen a más largo plazo. En el diagnóstico te decimos qué esperar en tu caso, con números realistas.</p></div></details>
+      <details><summary>¿Puedo contratar un solo servicio?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p class="body-3">Sí. Podés empezar solo con redes, solo con pauta o solo con branding. Si vemos que sumar algo te ayudaría, te lo explicamos y vos decidís.</p></div></details>
+      <details><summary>No tengo marca ni redes armadas. ¿Igual puedo empezar?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p class="body-3">Claro. En ese caso el primer escalón es ordenar la base: identidad, perfiles y mensajes. Después vienen el contenido y la publicidad.</p></div></details>
+      <details><summary>¿Cómo me entero de lo que están haciendo?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p class="body-3">Te mandamos un reporte mensual con los números que importan y nos juntamos a revisarlo. Además tenés un canal directo por WhatsApp para el día a día.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── CONTACTO ───────── -->
+<section class="section" id="contacto" data-theme-sec="ink" data-hud="Contacto|f/2.8|1/250|ISO 200" aria-labelledby="contacto-t">
+  <span class="marker" style="top:60%" data-cam='{"x":0.95,"y":0.2,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}' data-cam-m='{"x":0.95,"y":0.2,"s":0.4,"yaw":-1.2,"pitch":0.2,"roll":0}'></span>
+  <div class="wrap contact">
+    <div class="contact-side">
+      <p class="eyebrow caption-3 reveal">Contacto</p>
+      <h2 class="display d-lg reveal" id="contacto-t" style="--d:1">Contanos de<br><em>tu negocio.</em></h2>
+      <p class="body-lead muted reveal" style="--d:2">Completá el formulario y te escribimos para coordinar el diagnóstico. Si preferís, hablanos directo.</p>
+      <div class="direct reveal" style="--d:3">
+        <a href="https://wa.me/5493533405062" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg></span>
+          <span><b>WhatsApp</b><span>+54 9 3533 40-5062</span></span>
+        </a>
+        <a href="mailto:studio.vertice.info@gmail.com">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span><b>Email</b><span>studio.vertice.info@gmail.com</span></span>
+        </a>
+        <a href="https://www.instagram.com/somos.verticestudio/" target="_blank" rel="noopener" aria-label="Instagram @somos.verticestudio, se abre en una pestaña nueva">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
+          <span><b>Instagram</b><span>@somos.verticestudio</span></span>
+        </a>
+      </div>
+    </div>
+
+    <form class="form reveal" id="form" novalidate style="--d:1" aria-labelledby="contacto-t">
+      <div class="form-inner">
+        <div class="form-grid">
+          <div class="field" id="f-nombre">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" autocomplete="name" placeholder="Ej.: Laura Giménez" required aria-describedby="e-nombre">
+            <p class="msg" id="e-nombre">Escribí tu nombre para saber cómo llamarte.</p>
+          </div>
+          <div class="field" id="f-negocio">
+            <label for="negocio">Tu negocio</label>
+            <input id="negocio" name="negocio" autocomplete="organization" placeholder="Ej.: Panadería La Espiga" required aria-describedby="e-negocio">
+            <p class="msg" id="e-negocio">Contanos el nombre de tu negocio.</p>
+          </div>
+          <div class="field" id="f-contacto">
+            <label for="contacto-in">WhatsApp o email</label>
+            <input id="contacto-in" name="contacto" autocomplete="email" inputmode="email" placeholder="3533 40-5062 o vos@negocio.com" required aria-describedby="e-contacto">
+            <p class="msg" id="e-contacto">Necesitamos un WhatsApp (solo números, con característica) o un email válido.</p>
+          </div>
+          <div class="field" id="f-rubro">
+            <label for="rubro">Tipo de negocio</label>
+            <select id="rubro" name="rubro" required aria-describedby="e-rubro">
+              <option value="">Elegí una opción</option>
+              <option>Comercio o negocio local</option>
+              <option>Tienda online</option>
+              <option>Servicio profesional</option>
+              <option>Otro</option>
+            </select>
+            <p class="msg" id="e-rubro">Elegí el tipo de negocio que más se parece al tuyo.</p>
+          </div>
+          <fieldset class="field full" id="f-objetivo">
+            <legend>¿Qué querés lograr? <i>(podés elegir varias)</i></legend>
+            <div class="pills">
+              <label class="pill"><input type="checkbox" name="objetivo" value="Vender más"><span>Vender más</span></label>
+              <label class="pill"><input type="checkbox" name="objetivo" value="Más consultas"><span>Más consultas</span></label>
+              <label class="pill"><input type="checkbox" name="objetivo" value="Ordenar mi marca"><span>Ordenar mi marca</span></label>
+              <label class="pill"><input type="checkbox" name="objetivo" value="Mejorar mis redes"><span>Mejorar mis redes</span></label>
+              <label class="pill"><input type="checkbox" name="objetivo" value="Hacer publicidad"><span>Hacer publicidad</span></label>
+              <label class="pill"><input type="checkbox" name="objetivo" value="No sé por dónde empezar"><span>No sé por dónde empezar</span></label>
+            </div>
+          </fieldset>
+          <div class="field full">
+            <label for="mensaje">Algo más que quieras contarnos <i>(opcional)</i></label>
+            <textarea id="mensaje" name="mensaje" placeholder="Qué vendés, desde cuándo, qué probaste hasta ahora…"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="web">Web</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <div class="form-foot">
+          <p class="caption-2" style="margin:0">Usamos tus datos solo para responderte. <a href="privacidad.html">Política de privacidad</a>.</p>
+          <button class="btn btn-primary" type="submit" id="submitBtn">Pedir mi diagnóstico
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="success" role="status" aria-live="polite" id="success">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3 class="heading-5" id="successTitle">Listo.</h3>
+        <p class="body-3" id="successText">Armamos tu mensaje. Envialo por WhatsApp y te respondemos para coordinar el diagnóstico.</p>
+        <div class="row">
+          <a class="btn btn-primary" id="waLink" href="https://wa.me/5493533405062" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <a class="btn btn-ghost" id="mailLink" href="mailto:studio.vertice.info@gmail.com">Prefiero por email</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="final" id="final" data-theme-sec="green" data-hud="03 El próximo disparo|f/1.8|1/125|ISO 100" aria-labelledby="final-t">
+  <span class="marker" style="top:58%" data-cam='{"x":0,"y":0.06,"s":0.72,"yaw":0,"pitch":0.05,"roll":0}' data-cam-m='{"x":0,"y":0.04,"s":0.8,"yaw":0,"pitch":0.05,"roll":0}'></span>
+  <div class="wrap">
+    <div class="top">
+      <p class="kicker caption-3" style="justify-content:center"><b>03</b> El próximo disparo</p>
+      <h2 class="display d-xl" id="final-t">Tu negocio,<br><em>en foco.</em></h2>
+    </div>
+    <p class="body-lead">Empezamos por entender tu negocio. Después, el plan. Y después, a crecer.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="#contacto">Agendá tu diagnóstico
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="btn btn-ghost" type="button" data-fire>Disparar la cámara</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="font-size:22px" data-logo>VÉRTICE<small>STD.</small></a>
+        <p class="body-3 muted" style="margin:16px 0 0;max-width:36ch">Agencia de marketing digital para dueños de negocios que quieren crecer con método. Las Varillas, Córdoba.</p>
+      </div>
+      <div>
+        <h3 class="caption-3">Sitio</h3>
+        <ul class="body-3">
+          <li><a href="#quienes">Quiénes somos</a></li>
+          <li><a href="#que">Qué hacemos</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="caption-3">Contacto</h3>
+        <ul class="body-3">
+          <li><a href="https://wa.me/5493533405062" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:studio.vertice.info@gmail.com">Email</a></li>
+          <li><a class="foot-ig" href="https://www.instagram.com/somos.verticestudio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@somos.verticestudio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal caption-2">
+      <span>© <span id="year">2026</span> Vértice Studio Creativo</span>
+      <span><a href="privacidad.html">Privacidad</a> · Fotos: Vértice y Unsplash</span>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('loaded')));
+  /* Nav: scrolled state + mobile menu */
+  const nav = document.getElementById('nav');
+  const menuBtn = document.getElementById('menuBtn');
+  const mobile = document.getElementById('mobileMenu');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { nav.classList.toggle('scrolled', scrollY > 24); ticking = false; });
+  }, { passive: true });
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    mobile.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); } });
+  matchMedia('(min-width:960px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* Active section in nav */
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const secIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(l => l.getAttribute('href') === '#' + en.target.id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['top','quienes','que','faq','contacto'].forEach(id => { const s = document.getElementById(id); s && secIO.observe(s); });
+
+  /* Reveal once */
+  const revIO = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); revIO.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => revIO.observe(el));
+
+  /* Tagline: word by word */
+  const tag = document.getElementById('tagline');
+  const words = [];
+  const wrapWords = (node, cls) => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(t); return; }
+          const s = document.createElement('span'); s.className = 'w' + (cls ? ' ' + cls : ''); s.textContent = t; frag.append(s); words.push(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) {
+        wrapWords(n, n.hasAttribute('data-hl') ? 'hl' : n.hasAttribute('data-vx') ? 'vx' : cls);
+      }
+    });
+  };
+  wrapWords(tag);
+  if (reduce) words.forEach(w => w.classList.add('on'));
+  else {
+    let tq = false;
+    const upd = () => {
+      tq = false;
+      const r = tag.getBoundingClientRect();
+      const start = innerHeight * 0.9, end = innerHeight * 0.6 - r.height * 0.5;
+      const p = Math.min(1, Math.max(0, (start - r.top) / Math.max(1, start - end)));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('on', i < n));
+    };
+    addEventListener('scroll', () => { if (!tq) { tq = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  /* Theme per chapter + HUD + rail */
+  const hudbar = document.getElementById('hudbar');
+  const railLinks = [...document.querySelectorAll('.rail a')];
+  const themeIO = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    document.body.dataset.theme = el.dataset.themeSec || 'green';
+    const [name, f, s, iso] = (el.dataset.hud || '').split('|');
+    if (name) {
+      hudbar.querySelector('[data-h="name"]').textContent = name;
+      hudbar.querySelector('[data-h="f"]').textContent = f;
+      hudbar.querySelector('[data-h="s"]').textContent = s;
+      hudbar.querySelector('[data-h="iso"]').textContent = iso;
+    }
+    hudbar.classList.toggle('hide', el.id === 'contacto' || el.id === 'faq');
+    railLinks.forEach(a => a.getAttribute('href') === '#' + el.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('[data-theme-sec]').forEach(s => themeIO.observe(s));
+
+  /* FAQ: one open at a time */
+  const dets = [...document.querySelectorAll('.faq details')];
+  dets.forEach(d => d.addEventListener('toggle', () => { if (d.open) dets.forEach(o => o !== d && (o.open = false)); }));
+
+  /* Form */
+  const form = document.getElementById('form');
+  const btn = document.getElementById('submitBtn');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const phoneOk = v => { const d = v.replace(/[\s()+\-.]/g, ''); return /^\d{8,15}$/.test(d); };
+  const rules = {
+    nombre: v => v.trim().length >= 2,
+    negocio: v => v.trim().length >= 2,
+    'contacto-in': v => emailRe.test(v.trim()) || phoneOk(v.trim()),
+    rubro: v => !!v,
+  };
+  const fieldOf = id => document.getElementById(id).closest('.field');
+  const validate = (id) => {
+    const el = document.getElementById(id);
+    const ok = rules[id](el.value);
+    fieldOf(id).classList.toggle('err', !ok);
+    el.setAttribute('aria-invalid', !ok);
+    return ok;
+  };
+  Object.keys(rules).forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('blur', () => { if (el.value) validate(id); });
+    el.addEventListener('input', () => { if (fieldOf(id).classList.contains('err')) validate(id); });
+    el.addEventListener('change', () => { if (fieldOf(id).classList.contains('err')) validate(id); });
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (form.web.value) return; // honeypot
+    const bad = Object.keys(rules).filter(id => !validate(id));
+    if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    btn.setAttribute('aria-busy', 'true');
+    const data = new FormData(form);
+    const obj = data.getAll('objetivo');
+    const nombre = data.get('nombre').trim();
+    const txt = `Hola Vértice, soy ${nombre} de ${data.get('negocio').trim()} (${data.get('rubro')}).`
+      + (obj.length ? `\nQuiero: ${obj.join(', ')}.` : '')
+      + (data.get('mensaje').trim() ? `\n${data.get('mensaje').trim()}` : '')
+      + `\nMi contacto: ${data.get('contacto').trim()}`;
+    document.getElementById('waLink').href = 'https://wa.me/5493533405062?text=' + encodeURIComponent(txt);
+    document.getElementById('mailLink').href = 'mailto:studio.vertice.info@gmail.com?subject=' + encodeURIComponent('Diagnóstico para ' + data.get('negocio').trim()) + '&body=' + encodeURIComponent(txt);
+    document.getElementById('successTitle').textContent = `Listo, ${nombre.split(' ')[0]}.`;
+    setTimeout(() => {
+      btn.removeAttribute('aria-busy');
+      form.classList.add('done');
+      document.getElementById('successTitle').setAttribute('tabindex', '-1');
+      document.getElementById('successTitle').focus({ preventScroll: true });
+      form.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    }, 250);
+  });
+})();
+</script>
+<script type="module" src="assets/camara.js"></script>
+</body>
+</html>

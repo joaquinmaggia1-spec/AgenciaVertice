@@ -113,6 +113,13 @@ section{position:relative}
 .menu-open .menu-btn span:first-child{transform:rotate(45deg)}
 .menu-open .menu-btn span:last-child{transform:rotate(-45deg)}
 @media (min-width:960px){.nav-links,.nav-cta{display:flex}.menu-btn{display:none}}
+.nav-end{display:flex;align-items:center;gap:var(--s100)}
+.ig-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink);transition:transform .16s var(--ease-out),border-color .2s ease,color .2s ease}
+.ig-btn svg{width:20px;height:20px}
+.ig-btn:active{transform:scale(0.94)}
+@media (hover:hover) and (pointer:fine){.ig-btn:hover{color:var(--green);border-color:rgba(75,227,154,.5)}}
+.foot-ig{display:inline-flex;align-items:center;gap:8px}
+.foot-ig svg{width:18px;height:18px}
 
 .mobile-menu{position:fixed;inset:0;z-index:40;background:rgba(10,20,16,.94);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);padding:112px var(--s300) var(--s500);display:flex;flex-direction:column;justify-content:space-between;
   opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s linear .3s}
@@ -465,8 +472,11 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
       <li><a href="#faq">Preguntas</a></li>
     </ul>
   </nav>
+  <div class="nav-end">
+    <a class="ig-btn" href="https://www.instagram.com/somosvertice/" target="_blank" rel="noopener" aria-label="Instagram de Vértice (@somosvertice), se abre en una pestaña nueva" title="@somosvertice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
   <a class="btn btn-primary btn-sm nav-cta" href="#contacto">Agendá tu diagnóstico</a>
-  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
 </header>
 
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
@@ -681,7 +691,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
           <span><b>Email</b><span>studio.vertice.info@gmail.com</span></span>
         </a>
-        <a href="https://instagram.com/somosvertice" target="_blank" rel="noopener">
+        <a href="https://www.instagram.com/somosvertice/" target="_blank" rel="noopener" aria-label="Instagram @somosvertice, se abre en una pestaña nueva">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
           <span><b>Instagram</b><span>@somosvertice</span></span>
         </a>
@@ -789,7 +799,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
         <ul class="body-3">
           <li><a href="https://wa.me/5493533405062" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="mailto:studio.vertice.info@gmail.com">Email</a></li>
-          <li><a href="https://instagram.com/somosvertice" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="foot-ig" href="https://www.instagram.com/somosvertice/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@somosvertice</a></li>
         </ul>
       </div>
     </div>

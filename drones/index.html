@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/f/pueblo-aereo.webp">
+<link rel="preload" as="image" href="assets/v/avata-poster.webp">
 <style>
 :root{
   --bg:#0a0b0c;--bg-2:#111315;--ink:#f3f1ec;--mute:rgba(243,241,236,.64);--faint:rgba(243,241,236,.36);
@@ -84,8 +84,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
-.hero-bg{position:absolute;inset:-4% -2% -4% -2%;background:url(assets/f/pueblo-aereo.webp) center 60%/cover;will-change:transform;filter:saturate(1.05)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,12,.55) 0%,rgba(10,11,12,.15) 30%,rgba(10,11,12,.35) 62%,var(--bg) 100%)}
+.hero-bg{position:absolute;inset:-4% -2% -4% -2%;width:104%;height:108%;object-fit:cover;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,12,.5) 0%,rgba(10,11,12,.05) 30%,rgba(10,11,12,.3) 62%,var(--bg) 100%)}
 .giant{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);z-index:1;font-size:clamp(84px,22vw,360px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:.8;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.96) 10%,rgba(255,255,255,.12) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 .hero-meta{position:absolute;z-index:2;top:50%;left:var(--gut);right:calc(var(--gut) + 150px);display:flex;justify-content:space-between;color:var(--osd)}
 .hero-copy{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(28px,7vh,72px);display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}
@@ -311,11 +311,11 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
 </header>
 
 <main>
-<section class="hero" id="top" data-shot="assets/f/pueblo-aereo-s.webp"
-  data-drone="0.5,0.47,0.34,0,side,120" data-m="0.5,0.43,0.66,0,side,120">
-  <div class="hero-bg" id="heroBg"></div>
+<section class="hero" id="top" data-shot="assets/v/avata-poster.webp"
+  data-drone="0.5,-0.3,0.2,0,side,130" data-m="0.5,-0.3,0.4,0,side,130">
+  <video class="hero-bg" id="heroBg" src="assets/v/avata-despegue.mp4" poster="assets/v/avata-poster.webp" autoplay muted loop playsinline aria-label="El dron DJI Avata 2 despegando al atardecer"></video>
   <div class="giant" aria-hidden="true">ALTURA</div>
-  <div class="hero-meta mono reveal d1" aria-hidden="true"><span>(B-roll aéreo)</span><span>(Vuelo FPV)</span></div>
+  <div class="hero-meta mono reveal d1" aria-hidden="true"><span>(B-roll aéreo)</span><span>(DJI Avata 2 · FPV)</span></div>
   <div class="hero-copy">
     <h1 class="reveal d2">Tu lugar, contado <em>desde el aire.</em></h1>
     <div class="hero-side">
@@ -333,7 +333,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
     <div class="gal-word" aria-hidden="true">B-ROLL</div>
     <div class="gal-track" id="galTrack">
       <div class="gal-intro"><span class="mono">(01) Ya volamos acá</span><h2>Tomas reales, nada de bancos de imágenes.</h2><p>Pueblos, empresas, loteos y campos de la zona. Todo lo que ves salió de nuestro dron.</p></div>
-      <figure class="shot wide"><img src="assets/f/iglesia-plaza.webp" alt="Iglesia y plaza de un pueblo desde el aire" loading="lazy"><figcaption><b>Centro histórico</b><span>CENITAL · 4:3</span></figcaption></figure>
+      <figure class="shot wide"><img src="assets/f/pueblo-aereo.webp" alt="Un pueblo entero visto desde el aire" loading="lazy"><figcaption><b>El pueblo desde arriba</b><span>CENITAL · 4:3</span></figcaption></figure>
       <figure class="shot tall"><img src="assets/f/playa-s.webp" alt="Costa con gente y casas al atardecer" loading="lazy"><figcaption><b>Costa al atardecer</b><span>VERTICAL 9:16</span></figcaption></figure>
       <figure class="shot wide"><img src="assets/f/loteo.webp" alt="Loteo con casas y calles nuevas" loading="lazy"><figcaption><b>Loteo y barrio</b><span>FPV · BAJO</span></figcaption></figure>
       <figure class="shot wide"><img src="assets/f/campo.webp" alt="Entrada de campo con portón" loading="lazy"><figcaption><b>Establecimiento rural</b><span>REVELADO</span></figcaption></figure>
@@ -442,7 +442,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
 </main>
 <footer>
   <span>© ALTURA · nombre provisorio</span>
-  <span>Fotos: material propio del cliente</span>
+  <span>Fotos y video: material propio del cliente</span>
   <span>Diseño: Vértice Studio Creativo</span>
 </footer>
 
@@ -528,7 +528,7 @@ function measure(){
 }
 let galMax=0;
 function kfPos(a){
-  if(a.follow){const r=a.follow.getBoundingClientRect(); const sz=a.size*vw; return{x:r.left+r.width/2,y:r.top+r.height/2-(a.land?sz*.14:sz*.55)}}
+  if(a.follow){const r=a.follow.getBoundingClientRect(); const sz=a.size*vw; return{x:r.left+r.width/2,y:r.top+r.height/2-(a.land?sz*.2:sz*.55)}}
   return{x:a.x*vw,y:a.y*vh};
 }
 function target(){
@@ -616,8 +616,8 @@ new ResizeObserver(()=>measure()).observe(document.body);
 /* ---------------- OSD / state ---------------- */
 const oAlt=$('#oAlt'), oVel=$('#oVel'), oBat=$('#oBat'), oMode=$('#oMode'), oTc=$('#oTc'), oShots=$('#oShots'), hint=$('#hint'), padShadow=$('#padShadow');
 const t0=performance.now(); let shots=0;
-let pos={x:vw/2,y:vh*1.25}, vel={x:0,y:0}, cur={size:.34*vw,yaw:0,top:0}, altShown=0, rotor=0, pointer={x:-999,y:-999,in:false}, dodge={x:0,y:0}, hovering=false;
-let resize3d=null, hintShown=false;
+let pos={x:vw/2,y:-vh*.35}, vel={x:0,y:0}, cur={size:.34*vw,yaw:0,top:0}, altShown=0, rotor=0, pointer={x:-999,y:-999,in:false}, dodge={x:0,y:0}, hovering=false;
+let resize3d=null, hintShown=false, hintAt=0;
 function fmtTc(ms){const s=Math.floor(ms/1000);return[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':')}
 addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.in=true},{passive:true});
 document.addEventListener('pointerleave',()=>{pointer.in=false});
@@ -644,7 +644,7 @@ function snap(){
 let kick=0;
 
 /* ---------------- 3D drone ---------------- */
-let THREE, drone=null, renderer, scene, camera, props=[], leds=[], camPivot, viewG, headG, bankG, bladeMat, discMat, Hw=1, MW=3.0;
+let THREE, drone=null, renderer, scene, camera, props=[], leds=[], camPivot, viewG, headG, bankG, bladeMat, discMat, Hw=1, MW=3.4;
 try{
   THREE=await import('three');
   const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');
@@ -665,8 +665,8 @@ try{
   resize3d();
 
   // materials
-  const shell=new THREE.MeshStandardMaterial({color:0x2a2d32,metalness:.35,roughness:.42});
-  const shellL=new THREE.MeshStandardMaterial({color:0x6d727b,metalness:.45,roughness:.32});
+  const shell=new THREE.MeshStandardMaterial({color:0x6c7075,metalness:.25,roughness:.52});
+  const shellL=new THREE.MeshStandardMaterial({color:0x93979c,metalness:.3,roughness:.45});
   const dark=new THREE.MeshStandardMaterial({color:0x141619,metalness:.25,roughness:.55,side:THREE.DoubleSide});
   const acc=new THREE.MeshStandardMaterial({color:0xff5b1f,metalness:.2,roughness:.35,emissive:0xff3a00,emissiveIntensity:.25});
   const glass=new THREE.MeshPhysicalMaterial({color:0x06121f,metalness:0,roughness:.04,clearcoat:1,clearcoatRoughness:.03,emissive:0x0d3560,emissiveIntensity:.55});
@@ -682,40 +682,47 @@ try{
   const discGeo=new THREE.CircleGeometry(.56,48); discGeo.rotateX(-Math.PI/2);
 
   const model=new THREE.Group();
-  // central body
-  const body=new THREE.Mesh(new RoundedBoxGeometry(.78,.44,1.5,6,.17),shell); body.position.y=.12; model.add(body);
-  const bat=new THREE.Mesh(new RoundedBoxGeometry(.62,.22,.9,5,.09),shellL); bat.position.set(0,.42,-.22); model.add(bat);
-  const stripe=new THREE.Mesh(new RoundedBoxGeometry(.64,.035,.92,2,.015),acc); stripe.position.set(0,.31,-.22); model.add(stripe);
-  // underside plate joining ducts
-  const plate=new THREE.Mesh(new RoundedBoxGeometry(1.95,.07,1.75,4,.03),dark); plate.position.y=-.1; model.add(plate);
-  // ducts
-  const DX=.86, DZ=.78, R=.6;
-  [[DX,DZ],[-DX,DZ],[DX,-DZ],[-DX,-DZ]].forEach(([x,z],i)=>{
-    const duct=new THREE.Mesh(new THREE.CylinderGeometry(R,R*.96,.3,56,1,true),dark); duct.position.set(x,0,z); model.add(duct);
-    const lip=new THREE.Mesh(new THREE.TorusGeometry(R,.045,12,56),shell); lip.rotation.x=Math.PI/2; lip.position.set(x,.15,z); model.add(lip);
-    const lipA=new THREE.Mesh(new THREE.TorusGeometry(R*.98,.022,8,56),acc); lipA.rotation.x=Math.PI/2; lipA.position.set(x,-.15,z); model.add(lipA);
-    // struts
-    for(const a of[0,Math.PI/2,Math.PI,Math.PI*1.5]){const s=new THREE.Mesh(new THREE.BoxGeometry(R*.95,.04,.05),dark); s.position.set(x+Math.cos(a)*R*.47,-.1,z+Math.sin(a)*R*.47); s.rotation.y=-a; model.add(s)}
-    const motor=new THREE.Mesh(new THREE.CylinderGeometry(.13,.14,.16,28),shellL); motor.position.set(x,-.02,z); model.add(motor);
-    const pg=new THREE.Group(); pg.position.set(x,.07,z);
-    for(let k=0;k<3;k++){const b=new THREE.Mesh(bladeGeo,bladeMat); b.rotation.y=k*Math.PI*2/3; b.rotation.z=.1; pg.add(b)}
-    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,.06,16),acc); pg.add(hub);
-    model.add(pg);
-    const disc=new THREE.Mesh(discGeo,discMat); disc.position.set(x,.08,z); model.add(disc);
+  const shellD=new THREE.MeshStandardMaterial({color:0x2b2e32,metalness:.25,roughness:.55});
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z), UP=V(0,1,0);
+  function tube(p,q,r=.036,mat=shellL){const v=q.clone().sub(p);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,v.length(),12),mat);m.position.copy(p).add(q).multiplyScalar(.5);m.quaternion.setFromUnitVectors(UP,v.normalize());model.add(m);return m}
+  function joint(p,r=.05){const j=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),shellL);j.position.copy(p);model.add(j)}
+  // body + dark battery (DJI Avata 2 look: grey shell, roll cage on top, orange camera ring)
+  const body=new THREE.Mesh(new RoundedBoxGeometry(.82,.48,1.6,6,.16),shell); body.position.y=.02; model.add(body);
+  const belly=new THREE.Mesh(new RoundedBoxGeometry(.6,.14,1.2,4,.06),shellD); belly.position.y=-.25; model.add(belly);
+  const bat=new THREE.Mesh(new RoundedBoxGeometry(.62,.22,1.06,5,.08),shellD); bat.position.set(0,.33,-.12); model.add(bat);
+  const logo=new THREE.Mesh(new RoundedBoxGeometry(.2,.02,.2,2,.01),shell); logo.position.set(0,.45,.1); model.add(logo);
+  // roll cage
+  for(const s of[-1,1]){
+    const p0=V(s*.43,.18,.8),p1=V(s*.4,.58,.48),p2=V(s*.4,.58,-.6),p3=V(s*.43,.18,-.8),pm=V(s*.42,.22,-.06);
+    tube(p0,p1);tube(p1,p2);tube(p2,p3);tube(p1,pm);tube(pm,p2);[p0,p1,p2,p3,pm].forEach(p=>joint(p));
+  }
+  tube(V(-.4,.58,.48),V(.4,.58,.48)); tube(V(-.4,.58,-.6),V(.4,.58,-.6));
+  // arms, motors, props, legs
+  const MOT=[[1.08,.02,.66],[-1.08,.02,.66],[1.02,.06,-.76],[-1.02,.06,-.76]];
+  MOT.forEach(([x,y,z],i)=>{
+    const from=V(Math.sign(x)*.36,0,Math.sign(z)*.42), to=V(x,y-.03,z);
+    const arm=new THREE.Mesh(new RoundedBoxGeometry(.13,.1,from.distanceTo(to),3,.04),shell); arm.position.copy(from).add(to).multiplyScalar(.5); arm.lookAt(to); model.add(arm);
+    const motor=new THREE.Mesh(new THREE.CylinderGeometry(.11,.12,.18,28),shellL); motor.position.set(x,y+.04,z); model.add(motor);
+    const band=new THREE.Mesh(new THREE.CylinderGeometry(.122,.122,.035,28),shellD); band.position.set(x,y,z); model.add(band);
+    const pg=new THREE.Group(); pg.position.set(x,y+.15,z);
+    for(let k=0;k<2;k++){const b=new THREE.Mesh(bladeGeo,bladeMat); b.scale.set(1.12,1,1.1); b.rotation.y=k*Math.PI; b.rotation.z=.08; pg.add(b)}
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.06,16),shellD); pg.add(hub); model.add(pg);
+    const disc=new THREE.Mesh(discGeo,discMat); disc.scale.setScalar(1.1); disc.position.set(x,y+.16,z); model.add(disc);
     props.push({g:pg,dir:(i===0||i===3)?1:-1});
-    const led=new THREE.Mesh(new THREE.SphereGeometry(.04,12,12),new THREE.MeshBasicMaterial({color:z>0?0xff3322:0x33ff88}));
-    led.position.set(x+(x>0?R*.72:-R*.72),-.08,z+(z>0?R*.72:-R*.72)); model.add(led); leds.push({m:led,rear:z<0});
+    // landing leg: slim, slightly splayed
+    const l0=V(x*.97,y-.08,z), l1=V(x*1.08,y-.5,z*1.04); tube(l0,l1,.028,shellD);
+    const foot=new THREE.Mesh(new THREE.SphereGeometry(.04,10,8),shellD); foot.position.copy(l1); model.add(foot);
+    const led=new THREE.Mesh(new THREE.SphereGeometry(.035,12,12),new THREE.MeshBasicMaterial({color:z>0?0xff7a1a:0xff5500}));
+    led.position.set(x,y-.02,z+(z>0?.13:-.13)); model.add(led); leds.push({m:led,rear:z<0});
   });
-  // camera pod
-  camPivot=new THREE.Group(); camPivot.position.set(0,.08,.86); model.add(camPivot);
-  const pod=new THREE.Mesh(new RoundedBoxGeometry(.44,.36,.3,5,.1),shell); camPivot.add(pod);
-  const ring=new THREE.Mesh(new THREE.CylinderGeometry(.13,.14,.06,32),acc); ring.rotation.x=Math.PI/2; ring.position.z=.16; camPivot.add(ring);
-  const lens=new THREE.Mesh(new THREE.SphereGeometry(.105,32,16,0,Math.PI*2,0,Math.PI/2),glass); lens.rotation.x=Math.PI/2; lens.position.z=.18; camPivot.add(lens);
-  const tally=new THREE.Mesh(new THREE.SphereGeometry(.025,10,10),new THREE.MeshBasicMaterial({color:0xff2a1a})); tally.position.set(.16,.12,.15); camPivot.add(tally); leds.push({m:tally,tally:true});
-  camPivot.rotation.x=-.18;
-  // antennas
-  for(const s of[-1,1]){const an=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.34,8),dark); an.position.set(s*.22,.42,-.72); an.rotation.x=-.6; an.rotation.z=s*.35; model.add(an)}
-
+  // camera with orange square ring
+  camPivot=new THREE.Group(); camPivot.position.set(0,0,.88); model.add(camPivot);
+  const pod=new THREE.Mesh(new RoundedBoxGeometry(.44,.4,.26,5,.08),shellL); camPivot.add(pod);
+  const ring=new THREE.Mesh(new RoundedBoxGeometry(.28,.28,.05,4,.06),acc); ring.position.z=.13; camPivot.add(ring);
+  const ringIn=new THREE.Mesh(new RoundedBoxGeometry(.22,.22,.06,4,.05),shellD); ringIn.position.z=.14; camPivot.add(ringIn);
+  const lens=new THREE.Mesh(new THREE.SphereGeometry(.085,32,16,0,Math.PI*2,0,Math.PI/2),glass); lens.rotation.x=Math.PI/2; lens.position.z=.16; camPivot.add(lens);
+  const tally=new THREE.Mesh(new THREE.SphereGeometry(.022,10,10),new THREE.MeshBasicMaterial({color:0xff2a1a})); tally.position.set(.17,.15,.13); camPivot.add(tally); leds.push({m:tally,tally:true});
+  camPivot.rotation.x=-.12;
   bankG=new THREE.Group(); bankG.add(model);
   headG=new THREE.Group(); headG.add(bankG);
   viewG=new THREE.Group(); viewG.add(headG);
@@ -758,11 +765,11 @@ function frameLoop(now){
     setTxt(oVel,sp.toFixed(1));
     setTxt(oBat,String(Math.round(100-sy/maxScroll*64)));
     setTxt(oTc,fmtTc(now-t0));
-    const mode= el<startDelay+1.4&&!RM?'DESPEGUE': landed?'EN TIERRA': T.land?'ATERRIZANDO': Math.hypot(dodge.x,dodge.y)>cur.size*.08?'OBSTÁCULO': sp>6?'EN VUELO':'HOVER';
+    const mode= sy<vh*.25?'DESPEGUE': landed?'EN TIERRA': T.land?'ATERRIZANDO': Math.hypot(dodge.x,dodge.y)>cur.size*.08?'OBSTÁCULO': sp>6?'EN VUELO':'HOVER';
     setTxt(oMode,mode); oMode.classList.toggle('warn',mode==='OBSTÁCULO');
     document.body.style.cursor=hovering?'pointer':'';
-    if(!hintShown&&el>3.2&&!RM){ if(sy<vh*.3&&el<9)hint.classList.add('on'); else {hint.classList.remove('on');hintShown=true} }
-    if(hint.classList.contains('on')){hint.style.transform=`translate(${pos.x}px,${pos.y-cur.size*.36-34}px) translateX(-50%)`}
+    if(!hintShown&&!RM&&sy>vh*.55){ if(!hintAt)hintAt=el; if(el-hintAt<5)hint.classList.add('on'); else {hint.classList.remove('on');hintShown=true} }
+    if(hint.classList.contains('on')){hint.style.transform=`translate(${pos.x}px,${pos.y+cur.size*.4+8}px) translateX(-50%)`}
     // pad shadow
     if(padShadow){const pr=padShadow.getBoundingClientRect(); const d=Math.hypot(pr.left+pr.width/2-pos.x,pr.top+pr.height/2-pos.y); padShadow.style.opacity=clamp(1-d/300,0,.9).toFixed(2)}
     // 3D

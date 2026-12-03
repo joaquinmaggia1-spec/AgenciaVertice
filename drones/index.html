@@ -180,13 +180,15 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 @media (hover:hover) and (pointer:fine){.more-btn:hover{background:rgba(255,255,255,.06)}}
 .ph-item:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.ph-item:hover img,.ph-item:hover video{transform:scale(1.04)}}
-.proof{margin-top:12px;border-radius:16px;border:1px solid var(--line);background:var(--bg-2);padding:24px 28px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
-.proof .mono{color:var(--acc)}
-.proof .q{font-size:clamp(18px,1.6vw,24px);letter-spacing:-.02em}
-.proof-n{display:flex;gap:28px;align-items:center}
-.proof .who{color:var(--mute);font-size:14px}
-.proof-n b{display:block;font-size:22px;font-weight:600}
-.proof-n span{color:var(--mute);font-size:12px}
+.proof{margin-top:28px}
+.proof-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.proof-h .mono{color:var(--acc)}
+.proof .ex{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-2);border:1px dashed rgba(255,91,31,.6);border-radius:999px;padding:4px 10px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tcard{margin:0;border-radius:16px;border:1px solid var(--line);background:var(--bg-2);padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.tcard blockquote{margin:0;font-size:clamp(16px,1.25vw,19px);line-height:1.45;letter-spacing:-.01em}
+.tcard figcaption{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.tcard figcaption span{color:var(--mute);font-size:13px}
 .lb{position:fixed;inset:0;z-index:90;background:rgba(6,7,8,.94);display:grid;grid-template-columns:64px 1fr 64px;align-items:center;padding:56px 16px 24px}
 .lb[hidden]{display:none}
 .lb-fig{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;max-height:100%}
@@ -288,7 +290,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw;gap:8px}
   .ph-item.big,.ph-item.wide{grid-column:span 2}
   .ph-item .cap b{font-size:12px}
-  .proof{grid-template-columns:1fr;gap:14px}
+  .tgrid{grid-template-columns:1fr}
   .lb{grid-template-columns:40px 1fr 40px;padding:56px 4px 16px}.lb-nav{width:36px;height:36px}
   .shot{height:52vh}
   .steps{grid-template-columns:1fr 1fr;gap:24px 12px}
@@ -393,7 +395,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
       <button class="ph-item wide" data-more data-cat="pueblos" data-full="assets/v/iglesia-falda.mp4" aria-label="Ver: Órbita a la iglesia de La Falda"><video data-src="assets/v/iglesia-falda.mp4" poster="assets/v/iglesia-falda-poster.webp" muted loop playsinline preload="none" aria-label="Órbita a la iglesia de La Falda"></video><i class="play">▶</i><span class="cap"><b>Órbita a la iglesia de La Falda</b><em>Pueblos · video</em></span></button>
   </div>
   <button class="more-btn" id="moreBtn">Ver todo el material <span id="moreN"></span></button>
-  <div class="proof"><span class="mono">Lo que dicen</span><p class="q">“<span class="ph">{{testimonio de un cliente}}</span>”</p><div class="proof-n"><p class="who"><span class="ph">{{nombre · lugar}}</span></p><div><b><span class="ph">{{n}}</span></b><span>vuelos</span></div><div><b><span class="ph">{{n}}</span></b><span>localidades</span></div></div></div>
+  <div class="proof"><div class="proof-h"><span class="mono">Lo que dicen</span><span class="ex">Testimonios de ejemplo</span></div><div class="tgrid"><figure class="tcard"><blockquote>“El video del festival lo subimos el mismo fin de semana y fue lo más visto de la página. Se ve el predio lleno, que era justo lo que queríamos mostrar.”</blockquote><figcaption><b>Organización de festival</b><span>Villa María</span></figcaption></figure><figure class="tcard"><blockquote>“Con la toma desde arriba el loteo se entiende de un vistazo: calles, lotes y lo que hay alrededor. Los interesados preguntan con el video ya visto.”</blockquote><figcaption><b>Inmobiliaria</b><span>Las Varillas</span></figcaption></figure><figure class="tcard"><blockquote>“Le pedimos el recorrido del desfile, lo coordinamos juntos y a la semana teníamos el material listo para redes. Prolijo y sin vueltas.”</blockquote><figcaption><b>Área de comunicación municipal</b><span>Provincia de Córdoba</span></figcaption></figure></div></div>
 </section>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Toma ampliada">
   <button class="lb-x" id="lbX" aria-label="Cerrar">✕</button>

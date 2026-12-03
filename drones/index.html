@@ -99,7 +99,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 .ready .reveal.d1{transition-delay:.9s}.ready .reveal.d2{transition-delay:1.02s}.ready .reveal.d3{transition-delay:1.14s}.ready .reveal.d4{transition-delay:1.26s}
 
 /* ---------- manifesto ---------- */
-.prob{position:relative;height:420vh}
+.prob{position:relative;height:240vh}
 .prob-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
 .prob-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .prob-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,12,.78) 0%,rgba(10,11,12,.35) 45%,rgba(10,11,12,0) 70%),linear-gradient(180deg,var(--bg) 0%,rgba(10,11,12,0) 22%,rgba(10,11,12,0) 70%,var(--bg) 100%)}
@@ -107,8 +107,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 .prob-top .mono:first-child{color:var(--acc)}
 .prob-tc{color:var(--osd)}
 .prob-lines{position:absolute;left:var(--gut);bottom:16vh;width:min(640px,86vw);height:40vh}
-.pl{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out),filter .5s var(--ease-out)}
-.pl.on{opacity:1;transform:none;filter:none}
+.pl{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(16px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.pl.on{opacity:1;transform:none}
 .pl b{display:block;font-size:clamp(36px,4.6vw,76px);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin-bottom:14px;text-wrap:balance}
 .pl span{display:block;color:var(--mute);font-size:clamp(15px,1.2vw,18px);max-width:44ch}
 .pl.final b{color:var(--acc)}
@@ -128,7 +128,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 .proof-n b{display:block;font-size:28px;font-weight:600;margin-bottom:4px}
 .proof-n span{color:var(--mute);font-size:13px}
 /* ---------- services dial ---------- */
-.svc{position:relative;height:calc(100vh + 6 * 65vh)}
+.svc{position:relative;height:calc(100vh + 6 * 36vh)}
 .svc-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
 .svc-head{position:absolute;left:var(--gut);top:96px;z-index:2}
 .svc-head h2{font-size:clamp(30px,3.4vw,54px);margin-top:10px}
@@ -143,7 +143,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 .dial-item.on .dot{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 6px rgba(255,91,31,.18)}
 .svc-panel{position:absolute;right:var(--gut);top:92px;bottom:40px;width:min(52vw,900px)}
 .svc-frame{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#000}
-.svc-frame .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .6s var(--ease-out),transform 7s linear}
+.svc-frame .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .35s var(--ease-out),transform 5s linear}
 .svc-frame .m.on{opacity:1;transform:scale(1)}
 .svc-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.82) 100%);pointer-events:none}
 .svc-frame .osdf{position:absolute;inset:12px;z-index:2;border:1px solid rgba(233,255,225,.25);border-radius:12px;pointer-events:none}
@@ -511,9 +511,10 @@ setSvc(0);
 /* ---------------- manifesto words ---------------- */
 const probVid=$('#probVid'), probLines=$$('.pl'), probSteps=$$('#probSteps i'), probTc=$('#probTc'); let probP=0, probShown=-1;
 function scrubLoop(){
-  if(probVid.readyState>=1&&probVid.duration){
+  const pr=man.getBoundingClientRect();
+  if(pr.top<vh&&pr.bottom>0&&!probVid.seeking&&probVid.readyState>=1&&probVid.duration){
     const t=probP*(probVid.duration-.05);
-    if(Math.abs(t-probShown)>.03){ probShown=t; try{probVid.currentTime=t}catch(e){} probTc.textContent='00:'+String(Math.floor(t)).padStart(2,'0') }
+    if(Math.abs(t-probShown)>.04){ probShown=t; try{probVid.currentTime=t}catch(e){} probTc.textContent='00:'+String(Math.floor(t)).padStart(2,'0') }
   }
   requestAnimationFrame(scrubLoop);
 }
@@ -540,7 +541,7 @@ function measure(){
     return kf;
   }).sort((a,b)=>a.s-b.s);
   const g=$('#trabajos'), tr=$('#galTrack'); galMax=Math.max(0,tr.scrollWidth-vw);
-  g.style.height=(galMax+vh*1.25)+'px';
+  g.style.height=(galMax*.55+vh*1.1)+'px';
   maxScroll=Math.max(1,document.documentElement.scrollHeight-vh);
   anchors.forEach(a=>{ if(a.el.id==='galEnd'){const r=a.el.getBoundingClientRect(); a.s=clamp(r.top+scrollY-vh,0,maxScroll)} a.s=clamp(a.s,0,maxScroll)});
   anchors.sort((a,b)=>a.s-b.s);
@@ -632,7 +633,7 @@ $('#form').addEventListener('submit',e=>{
 measure(); onScrollDom();
 addEventListener('resize',()=>{measure();onScrollDom();resize3d&&resize3d()});
 addEventListener('load',()=>{measure();onScrollDom()});
-new ResizeObserver(()=>measure()).observe(document.body);
+let mq=0; new ResizeObserver(()=>{if(!mq)mq=requestAnimationFrame(()=>{mq=0;measure()})}).observe(document.body);
 
 /* ---------------- OSD / state ---------------- */
 const oAlt=$('#oAlt'), oVel=$('#oVel'), oBat=$('#oBat'), oMode=$('#oMode'), oTc=$('#oTc'), oShots=$('#oShots'), hint=$('#hint'), padShadow=$('#padShadow');
@@ -672,7 +673,7 @@ try{
   const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
   const canvas=$('#drone');
   renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.5));
   renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
   scene=new THREE.Scene();
   const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(renderer),.04).texture;
@@ -769,7 +770,7 @@ function frameLoop(now){
     const bob=RM||T.land?0:Math.sin(el*1.6)*cur.size*.025;
     let tx=T.x+dodge.x, ty=T.y+dodge.y+bob;
     if(el<startDelay+.35&&!RM){tx=pos.x;ty=pos.y} // spool rotors before takeoff
-    const w=RM?18:(el<2.6?3.2:5.2);
+    const w=RM?18:8;
     vel.x+=((tx-pos.x)*w*w-2*w*vel.x)*dt; vel.y+=((ty-pos.y)*w*w-2*w*vel.y)*dt;
     pos.x+=vel.x*dt; pos.y+=vel.y*dt;
     const ks=1-Math.exp(-dt*4);
@@ -809,7 +810,7 @@ function frameLoop(now){
       props.forEach(p=>p.g.rotation.y+=p.dir*spd*dt);
       bladeMat.opacity=1-rotor*.78; discMat.opacity=rotor*.9;
       leds.forEach(l=>{l.m.visible=l.tally?(Math.floor(el*2)%2===0):l.rear?(Math.floor(el*1.4)%2===0||rotor<.1):true});
-      renderer.render(scene,camera);
+      if(pos.y>-cur.size*.8)renderer.render(scene,camera);
     }
   }
   requestAnimationFrame(frameLoop);

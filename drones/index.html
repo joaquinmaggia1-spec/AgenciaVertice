@@ -120,13 +120,6 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 .pains li{border-top:1px solid var(--line);padding-top:16px}
 .pains b{display:block;font-size:18px;font-weight:600;margin-bottom:6px}
 .pains span{color:var(--mute);font-size:15px}
-.proof{flex:0 0 min(420px,78vw);height:58vh;border-radius:18px;border:1px solid var(--line);background:var(--bg-2);padding:28px;display:flex;flex-direction:column}
-.proof .mono{color:var(--acc)}
-.proof .q{font-size:clamp(20px,1.8vw,28px);line-height:1.25;letter-spacing:-.02em;margin:18px 0 12px}
-.proof .who{color:var(--mute);font-size:14px}
-.proof-n{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:18px}
-.proof-n b{display:block;font-size:28px;font-weight:600;margin-bottom:4px}
-.proof-n span{color:var(--mute);font-size:13px}
 /* ---------- services dial ---------- */
 .svc{position:relative;height:calc(100vh + 6 * 36vh)}
 .svc-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
@@ -161,39 +154,53 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 .dial{left:15vw}.dial-item{width:13vw}
 
 /* ---------- gallery ---------- */
-.gal{position:relative;height:300vh}
-.gal-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
-.gal-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(90px,24vw,420px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(243,241,236,.1);white-space:nowrap;pointer-events:none}
-.gal-track{display:flex;gap:2.4vw;padding:0 var(--gut);align-items:center;will-change:transform;position:relative}
-.gal-intro{flex:0 0 30vw;padding-right:2vw}
-.gal-intro .mono{color:var(--acc)}
-.gal-intro h2{font-size:clamp(36px,4.6vw,76px);margin:12px 0 16px}
-.gal-intro p{color:var(--mute);max-width:34ch}
-.shot{position:relative;flex:0 0 auto;height:58vh;border-radius:18px;overflow:hidden;background:#000}
-.shot img{height:100%;width:auto;max-width:none;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease-out)}
-.shot.wide{aspect-ratio:16/9}.shot.tall{aspect-ratio:3/4}
-.shot.wide img,.shot.tall img{width:100%}
-.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.65));display:flex;justify-content:space-between;align-items:end;gap:12px}
-.shot figcaption b{font-size:16px;font-weight:600}
-.shot figcaption span{font-family:var(--mono);font-size:10px;color:var(--osd)}
-.shot::before{content:"";position:absolute;inset:10px;z-index:1;border:1px solid rgba(233,255,225,.22);border-radius:10px;pointer-events:none}
-@media (hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.02)}}
-
+.port{position:relative;padding:16vh var(--gut) 12vh}
+.port-head{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end;margin-bottom:28px}
+.port-head .mono{color:var(--acc)}
+.port-head h2{font-size:clamp(36px,4.6vw,76px);margin-top:12px;text-wrap:balance}
+.port-head p{color:var(--mute);max-width:40ch;justify-self:end}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{padding:9px 15px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mute);transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.filters button:active{transform:scale(.97)}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(170px,17vw,270px);grid-auto-flow:dense;gap:12px}
+.ph-item{position:relative;overflow:hidden;border-radius:16px;background:var(--bg-2);cursor:zoom-in;text-align:left;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.ph-item.big{grid-column:span 2;grid-row:span 2}.ph-item.wide{grid-column:span 2}.ph-item.tall{grid-row:span 2}
+.ph-item img,.ph-item video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.ph-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7));pointer-events:none}
+.ph-item .cap{position:absolute;z-index:1;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:2px}
+.ph-item .cap b{font-size:14px;font-weight:600;line-height:1.25}
+.ph-item .cap em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--osd)}
+.ph-item .play{position:absolute;z-index:1;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;font-style:normal;font-size:11px}
+.ph-item[hidden]{display:none!important}
+.ph-item:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.ph-item:hover img,.ph-item:hover video{transform:scale(1.04)}}
+.proof{margin-top:12px;border-radius:16px;border:1px solid var(--line);background:var(--bg-2);padding:24px 28px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.proof .mono{color:var(--acc)}
+.proof .q{font-size:clamp(18px,1.6vw,24px);letter-spacing:-.02em}
+.proof-n{display:flex;gap:28px;align-items:center}
+.proof .who{color:var(--mute);font-size:14px}
+.proof-n b{display:block;font-size:22px;font-weight:600}
+.proof-n span{color:var(--mute);font-size:12px}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(6,7,8,.94);display:grid;grid-template-columns:64px 1fr 64px;align-items:center;padding:56px 16px 24px}
+.lb[hidden]{display:none}
+.lb-fig{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;max-height:100%}
+.lb-media{display:flex;justify-content:center;max-height:calc(100vh - 140px);max-width:100%}
+.lb-media img,.lb-media video{max-height:calc(100vh - 140px);max-width:100%;object-fit:contain;border-radius:12px}
+.lb figcaption{color:var(--mute);font-size:14px}
+.lb-x{position:absolute;right:20px;top:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:16px}
+.lb-nav{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);font-size:18px;justify-self:center}
 /* ---------- process ---------- */
-.proc{position:relative;padding:18vh var(--gut) 14vh}
-.proc-head{max-width:720px;margin-bottom:10vh}
+.proc{position:relative;padding:14vh var(--gut) 10vh}
+.proc-head{max-width:720px;margin-bottom:6vh}
 .proc-head .mono{color:var(--acc)}
 .proc-head h2{font-size:clamp(34px,4.4vw,72px);margin-top:12px}
-.proc-path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.steps{position:relative;display:grid;gap:16vh}
-.step{position:relative;width:min(440px,80%);}
-.step:nth-child(even){justify-self:end}
-.step .pin{position:absolute;top:-38px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
-.step:nth-child(even) .pin{left:auto;right:0}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{border-top:2px solid var(--line);padding-top:20px;transition:border-color .3s ease}
 .step .n{font-family:var(--mono);font-size:12px;color:var(--acc)}
-.step h3{font-size:clamp(24px,2.4vw,36px);margin:8px 0 10px}
-.step p{color:var(--mute)}
-
+.step h3{font-size:clamp(22px,1.9vw,30px);margin:10px 0 8px}
+.step p{color:var(--mute);max-width:32ch}
+@media (hover:hover) and (pointer:fine){.step:hover{border-color:var(--acc)}}
 /* ---------- pilot ---------- */
 .pilot{position:relative;padding:18vh 0 4vh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
 .pilot-pics{position:relative;aspect-ratio:4/5;max-height:80vh}
@@ -272,10 +279,14 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
   .svc-chips{display:flex;gap:6px;flex-wrap:wrap;position:absolute;z-index:3;left:20px;top:46px}
   .svc-chips span{font-family:var(--mono);font-size:10px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--faint);transition:background-color .2s ease,color .2s ease}
   .svc-chips span.on{background:var(--acc);color:#120700;border-color:var(--acc)}
-  .gal-intro{flex-basis:78vw}
+  .port-head{grid-template-columns:1fr}.port-head p{justify-self:start}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw;gap:8px}
+  .ph-item.big,.ph-item.wide{grid-column:span 2}
+  .ph-item .cap b{font-size:12px}
+  .proof{grid-template-columns:1fr;gap:14px}
+  .lb{grid-template-columns:40px 1fr 40px;padding:56px 4px 16px}.lb-nav{width:36px;height:36px}
   .shot{height:52vh}
-  .steps{gap:12vh}
-  .step{width:84%}
+  .steps{grid-template-columns:1fr 1fr;gap:24px 12px}
   .pilot,.faq,.contact{grid-template-columns:1fr}
   .contact{grid-template-areas:"txt" "form" "pad";row-gap:24px}
   .pilot-pics{max-height:none;aspect-ratio:4/4.4}
@@ -335,23 +346,40 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
     </div>
   </div>
 </section>
-<section class="gal" id="trabajos" data-shot="assets/f/sierras-s.webp"
-  data-drone="0.12,0.17,0.11,25,side,105" data-m="0.2,0.14,0.28,25,side,105">
-  <div class="gal-sticky">
-    <div class="gal-word" aria-hidden="true">B-ROLL</div>
-    <div class="gal-track" id="galTrack">
-      <div class="gal-intro"><span class="mono">(01) Ya volamos acá</span><h2>Tomas reales, nada de bancos de imágenes.</h2><p>Pueblos, empresas, loteos y campos de la zona. Todo lo que ves salió de nuestro dron.</p></div>
-      <figure class="shot wide"><img src="assets/f/pueblo-aereo.webp" alt="Un pueblo entero visto desde el aire" loading="lazy"><figcaption><b>El pueblo desde arriba</b><span>CENITAL · 4:3</span></figcaption></figure>
-      <figure class="shot tall"><img src="assets/f/playa-s.webp" alt="Costa con gente y casas al atardecer" loading="lazy"><figcaption><b>Costa al atardecer</b><span>VERTICAL 9:16</span></figcaption></figure>
-      <figure class="shot wide"><img src="assets/f/loteo.webp" alt="Loteo con casas y calles nuevas" loading="lazy"><figcaption><b>Loteo y barrio</b><span>FPV · BAJO</span></figcaption></figure>
-      <figure class="shot wide"><img src="assets/f/campo.webp" alt="Entrada de campo con portón" loading="lazy"><figcaption><b>Establecimiento rural</b><span>REVELADO</span></figcaption></figure>
-      <figure class="shot wide"><img src="assets/f/camping-2.webp" alt="Predio de camping visto desde arriba" loading="lazy"><figcaption><b>Predio y eventos</b><span>PANORÁMICA</span></figcaption></figure>
-      <div class="proof"><span class="mono">Lo que dicen</span><p class="q">“<span class="ph">{{testimonio de un cliente}}</span>”</p><p class="who"><span class="ph">{{nombre · lugar}}</span></p><div class="proof-n"><div><b><span class="ph">{{n}}</span></b><span>vuelos realizados</span></div><div><b><span class="ph">{{n}}</span></b><span>localidades</span></div></div></div>
-      <figure class="shot wide"><img src="assets/f/sierras.webp" alt="Sierras con vegetación y cielo" loading="lazy"><figcaption><b>Paisaje</b><span>ÓRBITA</span></figcaption></figure>
-    </div>
+<section class="port" id="trabajos" data-shot="assets/f/pueblo-aereo-s.webp"
+  data-drone="0.88,0.18,0.11,-25,side,105" data-m="0.84,0.1,0.26,-25,side,105">
+  <div class="port-head">
+    <div><span class="mono">(01) Ya volamos acá</span><h2>Tomas reales para cada rubro.</h2></div>
+    <p>Fotos y videos de nuestros vuelos en Córdoba. Elegí un rubro y tocá una toma para verla grande.</p>
   </div>
-  <div id="galEnd" style="position:absolute;bottom:0;height:1px;width:1px" data-drone="0.88,0.17,0.11,-25,side,80" data-m="0.8,0.14,0.28,-25,side,80" data-at="1"></div>
+  <div class="filters" role="tablist" aria-label="Filtrar por rubro">
+    <button class="on" data-f="all">Todo</button><button data-f="pueblos">Pueblos y turismo</button><button data-f="eventos">Eventos</button><button data-f="inmo">Inmobiliarias y empresas</button><button data-f="industria">Industria y campo</button><button data-f="video">Video FPV</button>
+  </div>
+  <div class="grid" id="grid">
+      <button class="ph-item big" data-cat="pueblos" data-full="assets/f/pueblo-aereo.webp" aria-label="Ver: El pueblo desde arriba"><img src="assets/f/pueblo-aereo-s.webp" alt="El pueblo desde arriba" loading="lazy" decoding="async"><span class="cap"><b>El pueblo desde arriba</b><em>Pueblos y turismo</em></span></button>
+      <button class="ph-item tall" data-cat="eventos" data-full="assets/f/playa.webp" aria-label="Ver: Costa con gente al atardecer"><img src="assets/f/playa-s.webp" alt="Costa con gente al atardecer" loading="lazy" decoding="async"><span class="cap"><b>Costa con gente al atardecer</b><em>Eventos</em></span></button>
+      <button class="ph-item " data-cat="inmo" data-full="assets/f/loteo.webp" aria-label="Ver: Loteo con calles y casas nuevas"><img src="assets/f/loteo-s.webp" alt="Loteo con calles y casas nuevas" loading="lazy" decoding="async"><span class="cap"><b>Loteo con calles y casas nuevas</b><em>Inmobiliarias</em></span></button>
+      <button class="ph-item " data-cat="industria" data-full="assets/f/industria.webp" aria-label="Ver: Planta y cantera desde el aire"><img src="assets/f/industria-s.webp" alt="Planta y cantera desde el aire" loading="lazy" decoding="async"><span class="cap"><b>Planta y cantera desde el aire</b><em>Industria</em></span></button>
+      <button class="ph-item wide" data-cat="video" data-full="assets/v/glorieta.mp4" aria-label="Ver: Pasada FPV dentro de una glorieta"><video data-src="assets/v/glorieta.mp4" poster="assets/v/glorieta-poster.webp" muted loop playsinline preload="none" aria-label="Pasada FPV dentro de una glorieta"></video><i class="play">▶</i><span class="cap"><b>Pasada FPV dentro de una glorieta</b><em>Video FPV</em></span></button>
+      <button class="ph-item " data-cat="pueblos" data-full="assets/f/iglesia-plaza.webp" aria-label="Ver: Iglesia y plaza central"><img src="assets/f/iglesia-plaza-s.webp" alt="Iglesia y plaza central" loading="lazy" decoding="async"><span class="cap"><b>Iglesia y plaza central</b><em>Pueblos y turismo</em></span></button>
+      <button class="ph-item " data-cat="industria" data-full="assets/f/solar.webp" aria-label="Ver: Parque solar en pasada baja"><img src="assets/f/solar-s.webp" alt="Parque solar en pasada baja" loading="lazy" decoding="async"><span class="cap"><b>Parque solar en pasada baja</b><em>Industria</em></span></button>
+      <button class="ph-item wide" data-cat="eventos" data-full="assets/f/camping.webp" aria-label="Ver: Predio de camping y eventos"><img src="assets/f/camping-s.webp" alt="Predio de camping y eventos" loading="lazy" decoding="async"><span class="cap"><b>Predio de camping y eventos</b><em>Eventos</em></span></button>
+      <button class="ph-item " data-cat="inmo" data-full="assets/f/edificio.webp" aria-label="Ver: Fachada de institución"><img src="assets/f/edificio-s.webp" alt="Fachada de institución" loading="lazy" decoding="async"><span class="cap"><b>Fachada de institución</b><em>Empresas</em></span></button>
+      <button class="ph-item " data-cat="pueblos" data-full="assets/f/bandera.webp" aria-label="Ver: Mural de la bandera, cenital"><img src="assets/f/bandera-s.webp" alt="Mural de la bandera, cenital" loading="lazy" decoding="async"><span class="cap"><b>Mural de la bandera, cenital</b><em>Pueblos y turismo</em></span></button>
+      <button class="ph-item " data-cat="video" data-full="assets/v/torre.mp4" aria-label="Ver: Órbita a la torre con cascada"><video data-src="assets/v/torre.mp4" poster="assets/v/torre-poster.webp" muted loop playsinline preload="none" aria-label="Órbita a la torre con cascada"></video><i class="play">▶</i><span class="cap"><b>Órbita a la torre con cascada</b><em>Video FPV</em></span></button>
+      <button class="ph-item wide" data-cat="industria" data-full="assets/f/campo.webp" aria-label="Ver: Entrada de establecimiento rural"><img src="assets/f/campo-s.webp" alt="Entrada de establecimiento rural" loading="lazy" decoding="async"><span class="cap"><b>Entrada de establecimiento rural</b><em>Campo</em></span></button>
+      <button class="ph-item " data-cat="eventos" data-full="assets/f/camping-2.webp" aria-label="Ver: Predio visto en panorámica"><img src="assets/f/camping-2-s.webp" alt="Predio visto en panorámica" loading="lazy" decoding="async"><span class="cap"><b>Predio visto en panorámica</b><em>Eventos</em></span></button>
+      <button class="ph-item " data-cat="pueblos" data-full="assets/f/plaza.webp" aria-label="Ver: Plaza en cenital"><img src="assets/f/plaza-s.webp" alt="Plaza en cenital" loading="lazy" decoding="async"><span class="cap"><b>Plaza en cenital</b><em>Pueblos y turismo</em></span></button>
+      <button class="ph-item wide" data-cat="pueblos" data-full="assets/f/sierras.webp" aria-label="Ver: Sierras de Córdoba"><img src="assets/f/sierras-s.webp" alt="Sierras de Córdoba" loading="lazy" decoding="async"><span class="cap"><b>Sierras de Córdoba</b><em>Paisaje</em></span></button>
+  </div>
+  <div class="proof"><span class="mono">Lo que dicen</span><p class="q">“<span class="ph">{{testimonio de un cliente}}</span>”</p><div class="proof-n"><p class="who"><span class="ph">{{nombre · lugar}}</span></p><div><b><span class="ph">{{n}}</span></b><span>vuelos</span></div><div><b><span class="ph">{{n}}</span></b><span>localidades</span></div></div></div>
 </section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Toma ampliada">
+  <button class="lb-x" id="lbX" aria-label="Cerrar">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Anterior">←</button>
+  <figure class="lb-fig"><div class="lb-media" id="lbMedia"></div><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav next" id="lbNext" aria-label="Siguiente">→</button>
+</div>
 <section class="prob" id="problema" data-shot="assets/v/cupula-poster.webp"
   data-drone="0.86,0.2,0.12,-30,side,80" data-m="0.82,0.11,0.28,-25,side,80">
   <div class="prob-sticky">
@@ -382,15 +410,15 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
     </div>
   </div>
 </section>
-<section class="proc" id="como-funciona" data-shot="assets/f/loteo-s.webp">
-  <svg class="proc-path" id="procSvg" aria-hidden="true"></svg>
-  <div class="proc-head"><span class="mono">(04) Cómo funciona</span><h2>Un plan de vuelo para cada toma.</h2></div>
-  <div class="steps">
-    <div class="step" data-follow=".pin" data-drone="0,0,0.1,30,side,40" data-m="0,0,0.24,30,side,40" data-at="0.55"><i class="pin"></i><span class="n">01</span><h3>Brief y locación</h3><p>Nos contás qué querés mostrar. Elegimos la hora de luz y desde dónde despegar.</p></div>
-    <div class="step" data-follow=".pin" data-drone="0,0,0.1,-30,side,34" data-m="0,0,0.24,-30,side,34" data-at="0.55"><i class="pin"></i><span class="n">02</span><h3>Plan de vuelo y permisos</h3><p>Revisamos la zona, el clima y la normativa vigente antes de levantar el dron.</p></div>
-    <div class="step" data-follow=".pin" data-drone="0,0,0.1,30,side,28" data-m="0,0,0.24,30,side,28" data-at="0.55"><i class="pin"></i><span class="n">03</span><h3>Vuelo y rodaje</h3><p>Tomas cenitales, revelados, órbitas y pasadas FPV entre estructuras, con un guion de tomas.</p></div>
-    <div class="step" data-follow=".pin" data-drone="0,0,0.1,-30,side,22" data-m="0,0,0.24,-30,side,22" data-at="0.55"><i class="pin"></i><span class="n">04</span><h3>Edición y entrega</h3><p>Color, cortes verticales para reels y versiones horizontales listas para publicar.</p></div>
-  </div>
+<section class="proc" id="como-funciona" data-shot="assets/f/loteo-s.webp"
+  data-drone="0.88,0.2,0.11,-30,side,40" data-m="0.84,0.1,0.26,-30,side,40">
+  <div class="proc-head"><span class="mono">(04) Cómo funciona</span><h2>Simple, en cuatro pasos.</h2></div>
+  <ol class="steps">
+    <li class="step"><span class="n">01</span><h3>Nos contás la idea</h3><p>Qué querés mostrar, dónde y para qué lo vas a usar.</p></li>
+    <li class="step"><span class="n">02</span><h3>Planificamos</h3><p>Elegimos la hora de luz y revisamos clima, zona y permisos.</p></li>
+    <li class="step"><span class="n">03</span><h3>Volamos</h3><p>Tomas cenitales, órbitas y pasadas FPV con DJI Avata y Phantom 4 Pro.</p></li>
+    <li class="step"><span class="n">04</span><h3>Te entregamos</h3><p>Material editado en vertical y horizontal, en 7 días.</p></li>
+  </ol>
 <div class="pilot" id="piloto" data-shot="assets/f/piloto-s.webp"
   data-drone="0.86,0.2,0.14,-35,side,16" data-m="0.82,0.12,0.3,-35,side,16">
   <div class="pilot-pics">
@@ -534,14 +562,11 @@ function measure(){
   anchors=$$('[data-drone]').map(el=>{
     const r=el.getBoundingClientRect(), top=r.top+scrollY, at=+(el.dataset.at||0);
     let s=el.dataset.at? top - vh + r.height*0 + vh*(1-at) : top;
-    if(el.id==='galEnd') s=top-vh;
     const kf=parseKF(mobile&&el.dataset.m?el.dataset.m:el.dataset.drone);
     kf.follow=el.dataset.follow? (el.dataset.follow.startsWith('#')?$(el.dataset.follow):$(el.dataset.follow,el)) : null;
     kf.land=!!el.dataset.land; kf.el=el; kf.s=clamp(s,0,maxScroll);
     return kf;
   }).sort((a,b)=>a.s-b.s);
-  const g=$('#trabajos'), tr=$('#galTrack'); galMax=Math.max(0,tr.scrollWidth-vw);
-  g.style.height=(galMax*.55+vh*1.1)+'px';
   maxScroll=Math.max(1,document.documentElement.scrollHeight-vh);
   anchors.forEach(a=>{ if(a.el.id==='galEnd'){const r=a.el.getBoundingClientRect(); a.s=clamp(r.top+scrollY-vh,0,maxScroll)} a.s=clamp(a.s,0,maxScroll)});
   anchors.sort((a,b)=>a.s-b.s);
@@ -569,7 +594,7 @@ function target(){
 }
 
 /* ---------------- scroll-driven DOM ---------------- */
-const heroBg=$('#heroBg'), svc=$('#beneficios'), gal=$('#trabajos'), galTrack=$('#galTrack'), man=$('#problema');
+const heroBg=$('#heroBg'), svc=$('#beneficios'), man=$('#problema');
 function onScrollDom(){
   sy=scrollY;
   if(sy<vh*1.2){heroBg.style.transform=`translate3d(0,${sy*.25}px,0) scale(${1+sy/vh*.12})`}
@@ -598,30 +623,32 @@ function onScrollDom(){
     svcYaw=90+p*360;
     $('#svcBar').style.transform=`scaleX(${p})`;
   }
-  // gallery
-  const gr=gal.getBoundingClientRect();
-  if(gr.top<vh&&gr.bottom>0){const p=clamp(-gr.top/(gr.height-vh),0,1); galTrack.style.transform=`translate3d(${-p*galMax}px,0,0)`}
   drawPathProgress();
 }
 addEventListener('scroll',onScrollDom,{passive:true});
 
-/* ---------------- process path ---------------- */
-const procSvg=$('#procSvg'), proc=$('#como-funciona'); let pathLen=0, pathEl=null;
-function drawPath(){
-  const pr=proc.getBoundingClientRect(); const pts=$$('.step .pin',proc).map(p=>{const r=p.getBoundingClientRect();return[r.left+r.width/2-pr.left,r.top+r.height/2-pr.top]});
-  if(pts.length<2)return;
-  let d=`M ${pts[0][0]} ${pts[0][1]-120}`; let prev=[pts[0][0],pts[0][1]-120];
-  pts.forEach(p=>{const my=(prev[1]+p[1])/2; d+=` C ${prev[0]} ${my}, ${p[0]} ${my}, ${p[0]} ${p[1]}`; prev=p});
-  procSvg.setAttribute('viewBox',`0 0 ${pr.width} ${pr.height}`);
-  procSvg.innerHTML=`<defs><mask id="pm"><path id="pmask" d="${d}" fill="none" stroke="#fff" stroke-width="4"/></mask></defs>
-  <path d="${d}" fill="none" stroke="rgba(243,241,236,.12)" stroke-width="1.5" stroke-dasharray="4 8"/>
-  <path d="${d}" fill="none" stroke="#ff5b1f" stroke-width="2" stroke-dasharray="4 8" mask="url(#pm)"/>`;
-  pathEl=$('#pmask',procSvg); pathLen=pathEl.getTotalLength(); pathEl.style.strokeDasharray=pathLen; drawPathProgress();
+/* ---------------- portfolio ---------------- */
+function drawPath(){} function drawPathProgress(){}
+const items=$$('.ph-item'), lb=$('#lb'), lbMedia=$('#lbMedia'), lbCap=$('#lbCap'); let lbI=0;
+$$('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f; items.forEach(it=>it.hidden=!(f==='all'||it.dataset.cat===f));
+  requestAnimationFrame(measure);
+}));
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){if(!v.src)v.src=v.dataset.src; v.play().catch(()=>{})} else v.pause()}),{rootMargin:'100px'});
+$$('.ph-item video').forEach(v=>vio.observe(v));
+function visibleItems(){return items.filter(i=>!i.hidden)}
+function openLb(it){
+  const vis=visibleItems(); lbI=vis.indexOf(it); const full=it.dataset.full, alt=it.getAttribute('aria-label').replace('Ver: ','');
+  lbMedia.innerHTML=full.endsWith('.mp4')?`<video src="${full}" autoplay muted loop playsinline controls></video>`:`<img src="${full}" alt="${alt}">`;
+  lbCap.textContent=alt+' · '+it.querySelector('em').textContent; lb.hidden=false; document.body.style.overflow='hidden'; $('#lbX').focus();
 }
-function drawPathProgress(){
-  if(!pathEl)return; const r=proc.getBoundingClientRect();
-  const p=clamp((vh*.55-r.top)/r.height,0,1); pathEl.style.strokeDashoffset=pathLen*(1-p);
-}
+function closeLb(){lb.hidden=true; lbMedia.innerHTML=''; document.body.style.overflow=''}
+function stepLb(d){const vis=visibleItems(); openLb(vis[(lbI+d+vis.length)%vis.length])}
+items.forEach(it=>it.addEventListener('click',e=>{e.stopPropagation();openLb(it)}));
+$('#lbX').addEventListener('click',closeLb); $('#lbPrev').addEventListener('click',()=>stepLb(-1)); $('#lbNext').addEventListener('click',()=>stepLb(1));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(lb.hidden)return; if(e.key==='Escape')closeLb(); if(e.key==='ArrowRight')stepLb(1); if(e.key==='ArrowLeft')stepLb(-1)});
 
 /* ---------------- form ---------------- */
 $('#form').addEventListener('submit',e=>{

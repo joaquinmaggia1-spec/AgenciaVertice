@@ -10,4 +10,4 @@ Estructura: Hero · Social proof (trabajos) · Problem · Benefits (dial) · How
 
 - Fotos: material propio del cliente, en `assets/f/` (WebP, `-s` = versión chica).
 - Marcadores `{{...}}` = datos a completar (nombre, equipo, plazos, zona, testimonio, número de WhatsApp).
-- El nombre "ALTURA" es provisorio.
+- Marca: Cénit Films (tipografía del logo a definir).

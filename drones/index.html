@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Altura FPV · Tomas aéreas</title>
+<title>Cénit Films · Tomas aéreas FPV</title>
 <meta name="description" content="B-roll aéreo y vuelos FPV para pueblos, empresas, loteos, campo y eventos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +69,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 .nav{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px var(--gut);background:linear-gradient(rgba(10,11,12,.7),transparent)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:118%;letter-spacing:-.02em;font-size:19px}
 .logo svg{width:28px;height:28px}
+.logo-sub{font-weight:400;font-stretch:125%;letter-spacing:.08em;font-size:.72em;opacity:.8}
 .nav nav{display:flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(10px)}
 .nav nav a{padding:7px 14px;border-radius:999px;font-size:13px;color:var(--mute);transition:color .2s ease,background-color .2s ease}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .16s var(--ease-out),background-color .2s ease,color .2s ease}
@@ -86,7 +87,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
 .hero-bg{position:absolute;inset:-4% -2% -4% -2%;width:104%;height:108%;object-fit:cover;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,12,.5) 0%,rgba(10,11,12,.05) 30%,rgba(10,11,12,.3) 62%,var(--bg) 100%)}
-.giant{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);z-index:1;font-size:clamp(84px,22vw,360px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:.8;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.96) 10%,rgba(255,255,255,.12) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.giant{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);z-index:1;font-size:clamp(84px,22vw,360px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:.95;padding-top:.08em;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.96) 10%,rgba(255,255,255,.12) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 .hero-meta{position:absolute;z-index:2;top:50%;left:var(--gut);right:calc(var(--gut) + 150px);display:flex;justify-content:space-between;color:var(--osd)}
 .hero-copy{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(28px,7vh,72px);display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}
 .hero h1{font-size:clamp(40px,5.6vw,92px);font-weight:600;max-width:12ch}
@@ -325,9 +326,9 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
 <div class="toast" id="toast" role="status" aria-live="polite"><img id="toastImg" alt=""><div><b id="toastT">Foto guardada</b><span id="toastS">IMG_0001.JPG</span></div></div>
 
 <header class="nav">
-  <a class="logo" href="#top" aria-label="Altura FPV, inicio">
+  <a class="logo" href="#top" aria-label="Cénit Films, inicio">
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="5"/><circle cx="24" cy="8" r="5"/><circle cx="8" cy="24" r="5"/><circle cx="24" cy="24" r="5"/><rect x="12" y="11" width="8" height="10" rx="2.5" fill="#ff5b1f" stroke="none"/></svg>
-    ALTURA
+    <span>CÉNIT <span class="logo-sub">FILMS</span></span>
   </a>
   <nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#beneficios">Beneficios</a><a href="#como-funciona">Cómo funciona</a><a href="#faq">FAQ</a></nav>
   <a class="btn btn-acc" href="#contacto">Cotizá tu vuelo</a>
@@ -337,7 +338,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
 <section class="hero" id="top" data-shot="assets/v/avata-poster.webp"
   data-drone="0.5,-0.3,0.2,0,side,130" data-m="0.5,-0.3,0.4,0,side,130">
   <video class="hero-bg" id="heroBg" src="assets/v/avata-despegue.mp4" poster="assets/v/avata-poster.webp" autoplay muted loop playsinline aria-label="El dron DJI Avata 2 despegando al atardecer"></video>
-  <div class="giant" aria-hidden="true">ALTURA</div>
+  <div class="giant" aria-hidden="true">CÉNIT</div>
   <div class="hero-meta mono reveal d1" aria-hidden="true"><span>(B-roll aéreo)</span><span>(Provincia de Córdoba · FPV)</span></div>
   <div class="hero-copy">
     <h1 class="reveal d2">Tu lugar, contado <em>desde el aire.</em></h1>
@@ -499,7 +500,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
 </section>
 </main>
 <footer>
-  <span>© ALTURA · nombre provisorio</span>
+  <span>© Cénit Films</span>
   <span>Fotos y video: material propio del cliente</span>
   <span>Diseño: Vértice Studio Creativo</span>
 </footer>

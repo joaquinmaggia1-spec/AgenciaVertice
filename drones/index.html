@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altura FPV · Tomas aéreas</title>
+<meta name="description" content="B-roll aéreo y vuelos FPV para pueblos, empresas, loteos, campo y eventos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/f/pueblo-aereo.webp">
+<style>
+:root{
+  --bg:#0a0b0c;--bg-2:#111315;--ink:#f3f1ec;--mute:rgba(243,241,236,.64);--faint:rgba(243,241,236,.36);
+  --line:rgba(243,241,236,.13);--acc:#ff5b1f;--acc-2:#ffa27a;--osd:#e9ffe1;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
+  --f:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --gut:clamp(16px,4vw,56px);color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0b0c;--ink:#f3f1ec}}
+:root[data-theme="dark"]{--bg:#0a0b0c;--ink:#f3f1ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ph{font-family:var(--mono);font-size:.82em;border:1px dashed rgba(255,91,31,.7);color:var(--acc-2);padding:.05em .4em;border-radius:6px;white-space:nowrap}
+.acc{color:var(--acc)}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1}
+
+/* ---------- canvas + OSD ---------- */
+#drone{position:fixed;inset:0;width:100vw;height:100vh;z-index:40;pointer-events:none}
+.osd{position:fixed;inset:0;z-index:45;pointer-events:none;font-family:var(--mono);color:var(--osd);text-shadow:0 1px 2px rgba(0,0,0,.6);font-size:11px;letter-spacing:.06em}
+.osd .c{position:absolute;width:26px;height:26px;border:1.5px solid rgba(233,255,225,.55)}
+.osd .c:nth-child(1){left:14px;top:76px;border-right:0;border-bottom:0}
+.osd .c:nth-child(2){right:14px;top:76px;border-left:0;border-bottom:0}
+.osd .c:nth-child(3){left:14px;bottom:14px;border-right:0;border-top:0}
+.osd .c:nth-child(4){right:14px;bottom:14px;border-left:0;border-top:0}
+.osd-rec{position:absolute;left:52px;top:84px;display:flex;gap:8px;align-items:center}
+.osd-rec b{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.osd-alt{position:absolute;right:30px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px}
+.tape{position:relative;width:34px;height:240px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.tape-in{position:absolute;left:0;right:0;top:0;will-change:transform}
+.tape-in i{position:absolute;right:0;height:1px;background:rgba(233,255,225,.6);width:8px}
+.tape-in i.l{width:16px}
+.tape-in span{position:absolute;right:20px;transform:translateY(-50%);font-size:9px;opacity:.7}
+.alt-read{border:1.5px solid rgba(233,255,225,.7);padding:6px 8px;min-width:78px;text-align:right;background:rgba(0,0,0,.22)}
+.alt-read small{display:block;font-size:9px;opacity:.7}
+.alt-read strong{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.osd-bot{position:absolute;left:52px;right:52px;bottom:22px;display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+.osd-bot span{white-space:nowrap}
+#oMode{color:#fff;background:rgba(0,0,0,.3);padding:2px 6px}
+#oMode.warn{background:var(--acc);color:#111;text-shadow:none}
+.osd-hint{position:absolute;left:0;top:0;transform:translate(-50%,0);background:rgba(10,11,12,.78);border:1px solid var(--line);color:var(--ink);padding:7px 11px;border-radius:999px;font-size:11px;white-space:nowrap;opacity:0;transition:opacity .4s var(--ease-out);text-shadow:none;backdrop-filter:blur(8px)}
+.osd-hint.on{opacity:1}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:70;pointer-events:none}
+.flash.go{animation:flash .45s var(--ease-out)}
+@keyframes flash{0%{opacity:.75}100%{opacity:0}}
+.toast{position:fixed;left:50%;bottom:58px;z-index:71;display:flex;gap:12px;align-items:center;background:rgba(14,15,17,.92);border:1px solid var(--line);padding:8px 14px 8px 8px;border-radius:14px;transform:translate(-50%,16px);opacity:0;transition:transform .35s var(--ease-out),opacity .35s var(--ease-out);pointer-events:none;backdrop-filter:blur(10px)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast img{width:64px;height:44px;object-fit:cover;border-radius:8px}
+.toast b{display:block;font-size:13px;font-weight:600}
+.toast span{font-family:var(--mono);font-size:10px;color:var(--mute)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px var(--gut);background:linear-gradient(rgba(10,11,12,.7),transparent)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:118%;letter-spacing:-.02em;font-size:19px}
+.logo svg{width:28px;height:28px}
+.nav nav{display:flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(10px)}
+.nav nav a{padding:7px 14px;border-radius:999px;font-size:13px;color:var(--mute);transition:color .2s ease,background-color .2s ease}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .16s var(--ease-out),background-color .2s ease,color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-acc{background:var(--acc);color:#120700}
+.btn-ghost{border:1px solid rgba(243,241,236,.32);color:var(--ink)}
+.btn .ar{width:22px;height:22px;border-radius:50%;background:#120700;color:var(--acc);display:grid;place-items:center;font-size:12px}
+@media (hover:hover) and (pointer:fine){
+  .nav nav a:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+  .btn-acc:hover{background:#ff7340}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.hero-bg{position:absolute;inset:-4% -2% -4% -2%;background:url(assets/f/pueblo-aereo.webp) center 60%/cover;will-change:transform;filter:saturate(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,12,.55) 0%,rgba(10,11,12,.15) 30%,rgba(10,11,12,.35) 62%,var(--bg) 100%)}
+.giant{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);z-index:1;font-size:clamp(84px,22vw,360px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:.8;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.96) 10%,rgba(255,255,255,.12) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.hero-meta{position:absolute;z-index:2;top:50%;left:var(--gut);right:calc(var(--gut) + 150px);display:flex;justify-content:space-between;color:var(--osd)}
+.hero-copy{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(28px,7vh,72px);display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}
+.hero h1{font-size:clamp(40px,5.6vw,92px);font-weight:600;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero-side{justify-self:end;max-width:380px}
+.hero-side p{color:var(--mute);margin-bottom:20px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out),filter .7s var(--ease-out)}
+.ready .reveal{opacity:1;transform:none;filter:none}
+.ready .reveal.d1{transition-delay:.9s}.ready .reveal.d2{transition-delay:1.02s}.ready .reveal.d3{transition-delay:1.14s}.ready .reveal.d4{transition-delay:1.26s}
+
+/* ---------- manifesto ---------- */
+.manifesto{position:relative;padding:28vh var(--gut) 30vh}
+.manifesto .mono{color:var(--acc);margin-bottom:28px;display:block}
+.big{font-size:clamp(32px,5vw,80px);font-weight:500;letter-spacing:-.035em;line-height:1.04;max-width:17ch}
+.big .w{opacity:.14;transition:opacity .25s linear}
+.big .w.on{opacity:1}
+.float{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);will-change:transform}
+.float img{width:100%;height:100%;object-fit:cover}
+.float::after{content:attr(data-l);position:absolute;left:8px;bottom:6px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--osd);text-shadow:0 1px 2px #000}
+.f1{width:min(240px,30vw);aspect-ratio:16/10;right:20%;top:24%;rotate:4deg}
+.f2{width:min(190px,26vw);aspect-ratio:3/4;right:6%;top:52%;rotate:-5deg}
+.f3{width:min(220px,30vw);aspect-ratio:16/10;left:46%;bottom:12%;rotate:-2deg}
+
+.pains{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:9vh;max-width:980px}
+.pains li{border-top:1px solid var(--line);padding-top:16px}
+.pains b{display:block;font-size:18px;font-weight:600;margin-bottom:6px}
+.pains span{color:var(--mute);font-size:15px}
+.proof{flex:0 0 min(420px,78vw);height:58vh;border-radius:18px;border:1px solid var(--line);background:var(--bg-2);padding:28px;display:flex;flex-direction:column}
+.proof .mono{color:var(--acc)}
+.proof .q{font-size:clamp(20px,1.8vw,28px);line-height:1.25;letter-spacing:-.02em;margin:18px 0 12px}
+.proof .who{color:var(--mute);font-size:14px}
+.proof-n{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:18px}
+.proof-n b{display:block;font-size:28px;font-weight:600;margin-bottom:4px}
+.proof-n span{color:var(--mute);font-size:13px}
+/* ---------- services dial ---------- */
+.svc{position:relative;height:calc(100vh + 6 * 65vh)}
+.svc-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.svc-head{position:absolute;left:var(--gut);top:96px;z-index:2}
+.svc-head h2{font-size:clamp(30px,3.4vw,54px);margin-top:10px}
+.svc-head .mono{color:var(--acc)}
+.dial{position:absolute;left:22vw;top:52%;width:0;height:0}
+.dial svg{position:absolute;left:0;top:0;overflow:visible}
+.dial-item{position:absolute;left:0;top:0;width:15vw;transform-origin:0 50%;font-size:14px;color:var(--mute);will-change:transform,opacity}
+.dial-item b{display:block;font-family:var(--mono);font-size:10px;color:var(--faint);font-weight:400;margin-bottom:2px}
+.dial-item.on{color:var(--ink)}
+.dial-item.on b{color:var(--acc)}
+.dial-item .dot{position:absolute;left:-26px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:1.5px solid var(--faint);background:var(--bg)}
+.dial-item.on .dot{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 6px rgba(255,91,31,.18)}
+.svc-panel{position:absolute;right:var(--gut);top:50%;transform:translateY(-46%);width:min(36vw,560px)}
+.svc-frame{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#000}
+.svc-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .5s var(--ease-out),transform 1.2s var(--ease-out)}
+.svc-frame img.on{opacity:1;transform:scale(1)}
+.svc-frame .osdf{position:absolute;inset:10px;border:1px solid rgba(233,255,225,.25);border-radius:10px;pointer-events:none}
+.svc-frame .tag{position:absolute;left:18px;top:16px;font-family:var(--mono);font-size:10px;color:var(--osd);letter-spacing:.08em;text-shadow:0 1px 2px #000}
+.svc-frame .tag b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3b30;margin-right:6px;vertical-align:1px}
+.svc-text{position:relative;min-height:128px;margin-top:22px}
+.svc-text div{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.svc-text div.on{opacity:1;transform:none}
+.svc-text h3{font-size:clamp(24px,2.2vw,34px);margin-bottom:8px}
+.svc-text p{color:var(--mute);max-width:44ch}
+.svc-count{display:flex;align-items:center;gap:12px;margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+.svc-bar{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.svc-bar i{position:absolute;inset:0;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+.svc-chips{display:none}
+
+/* ---------- gallery ---------- */
+.gal{position:relative;height:300vh}
+.gal-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.gal-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(90px,24vw,420px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(243,241,236,.1);white-space:nowrap;pointer-events:none}
+.gal-track{display:flex;gap:2.4vw;padding:0 var(--gut);align-items:center;will-change:transform;position:relative}
+.gal-intro{flex:0 0 30vw;padding-right:2vw}
+.gal-intro .mono{color:var(--acc)}
+.gal-intro h2{font-size:clamp(36px,4.6vw,76px);margin:12px 0 16px}
+.gal-intro p{color:var(--mute);max-width:34ch}
+.shot{position:relative;flex:0 0 auto;height:58vh;border-radius:18px;overflow:hidden;background:#000}
+.shot img{height:100%;width:auto;max-width:none;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease-out)}
+.shot.wide{aspect-ratio:16/9}.shot.tall{aspect-ratio:3/4}
+.shot.wide img,.shot.tall img{width:100%}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.65));display:flex;justify-content:space-between;align-items:end;gap:12px}
+.shot figcaption b{font-size:16px;font-weight:600}
+.shot figcaption span{font-family:var(--mono);font-size:10px;color:var(--osd)}
+.shot::before{content:"";position:absolute;inset:10px;z-index:1;border:1px solid rgba(233,255,225,.22);border-radius:10px;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.02)}}
+
+/* ---------- process ---------- */
+.proc{position:relative;padding:18vh var(--gut) 14vh}
+.proc-head{max-width:720px;margin-bottom:10vh}
+.proc-head .mono{color:var(--acc)}
+.proc-head h2{font-size:clamp(34px,4.4vw,72px);margin-top:12px}
+.proc-path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.steps{position:relative;display:grid;gap:16vh}
+.step{position:relative;width:min(440px,80%);}
+.step:nth-child(even){justify-self:end}
+.step .pin{position:absolute;top:-38px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.step:nth-child(even) .pin{left:auto;right:0}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--acc)}
+.step h3{font-size:clamp(24px,2.4vw,36px);margin:8px 0 10px}
+.step p{color:var(--mute)}
+
+/* ---------- pilot ---------- */
+.pilot{position:relative;padding:18vh 0 4vh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.pilot-pics{position:relative;aspect-ratio:4/5;max-height:80vh}
+.pilot-pics figure{position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.pilot-pics figure img{width:100%;height:100%;object-fit:cover}
+.pp1{left:0;top:0;width:72%;height:82%}
+.pp2{right:0;bottom:0;width:46%;height:52%;border:6px solid var(--bg)}
+.pilot .mono{color:var(--acc)}
+.pilot h2{font-size:clamp(34px,4.2vw,68px);margin:12px 0 18px}
+.pilot p.lead{color:var(--mute);max-width:46ch;margin-bottom:28px}
+.spec{border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.spec dd{text-align:right}
+
+/* ---------- faq ---------- */
+.faq{padding:12vh var(--gut) 16vh;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+.faq .mono{color:var(--acc)}
+.faq h2{font-size:clamp(34px,4vw,64px);margin-top:12px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:clamp(17px,1.4vw,21px);font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;transition:transform .25s var(--ease-out)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 40px 22px 0;max-width:60ch}
+
+/* ---------- contact ---------- */
+.contact{position:relative;min-height:100vh;padding:20vh var(--gut) 8vh;overflow:hidden;display:grid;grid-template-columns:1fr minmax(300px,440px);grid-template-areas:"txt form" "pad form";column-gap:clamp(24px,5vw,80px);row-gap:0;align-items:center}
+.contact-bg{position:absolute;inset:0;background:url(assets/f/sierras.webp) center/cover;opacity:.38}
+.contact::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bg),rgba(10,11,12,.45) 40%,rgba(10,11,12,.85))}
+.contact>*:not(.contact-bg){position:relative;z-index:2}
+.contact-txt{grid-area:txt;align-self:end}.contact .form{grid-area:form}.contact .pad{grid-area:pad;align-self:start}
+.contact h2{font-size:clamp(52px,7.4vw,124px);font-weight:800;font-stretch:115%;letter-spacing:-.05em;line-height:.88}
+.contact .lead{color:var(--mute);max-width:40ch;margin:20px 0 0}
+.pad{position:relative;width:clamp(150px,16vw,230px);aspect-ratio:1;margin-top:8vh;margin-left:clamp(0px,8vw,120px)}
+.pad .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,91,31,.7);animation:spin 24s linear infinite}
+.pad .core{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(255,91,31,.22),rgba(255,91,31,.04) 70%);border:1px solid rgba(255,91,31,.4);display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:clamp(40px,4vw,64px);color:rgba(255,91,31,.85)}
+.pad .shadow{position:absolute;left:50%;top:50%;width:60%;height:60%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(rgba(0,0,0,.75),transparent 70%);opacity:0}
+.pad small{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;color:var(--faint)}
+@keyframes spin{to{rotate:360deg}}
+.form{background:rgba(17,19,21,.78);border:1px solid var(--line);border-radius:22px;padding:28px;backdrop-filter:blur(14px)}
+.form h3{font-size:22px;margin-bottom:4px}
+.form>p{color:var(--mute);font-size:14px;margin-bottom:20px}
+.form label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:14px 0 8px}
+.form input,.form textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit;font-size:15px;outline:none;transition:border-color .2s ease}
+.form input:focus,.form textarea:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 13px;border:1px solid var(--line);border-radius:999px;font-size:13px;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.chips input:checked+span{background:var(--acc);border-color:var(--acc);color:#120700}
+.chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.form .btn{width:100%;justify-content:center;margin-top:22px}
+footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--faint);font-size:13px}
+
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+  .nav nav{display:none}
+  .nav .btn{padding:10px 14px;font-size:13px}
+  .osd .c,.osd-bot .hide-m{display:none}
+  .osd-rec{left:16px;top:70px}
+  .osd-alt{right:10px;top:auto;bottom:16px;transform:none}
+  .tape{display:none}
+  .alt-read{min-width:64px;padding:4px 6px}.alt-read strong{font-size:14px}
+  .osd-bot{left:16px;right:96px;bottom:18px;font-size:10px}
+  .giant{top:31%}
+  .hero-meta{top:auto;bottom:52%;font-size:9px}
+  .hero-copy{grid-template-columns:1fr;gap:18px;bottom:64px}
+  .hero-side{justify-self:start}
+  .manifesto{padding:20vh var(--gut) 34vh}
+  .pains{grid-template-columns:1fr;gap:16px}
+  .f1{right:4%;top:auto;bottom:16%;width:44vw}.f2{display:none}.f3{left:6%;bottom:4%;width:38vw}
+  .dial{display:none}
+  .svc-head{top:84px;right:40vw}
+  .svc-panel{left:var(--gut);right:var(--gut);width:auto;top:auto;bottom:40px;transform:none}
+  .svc-chips{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .svc-chips span{font-family:var(--mono);font-size:10px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--faint);transition:background-color .2s ease,color .2s ease}
+  .svc-chips span.on{background:var(--acc);color:#120700;border-color:var(--acc)}
+  .gal-intro{flex-basis:78vw}
+  .shot{height:52vh}
+  .steps{gap:12vh}
+  .step{width:84%}
+  .pilot,.faq,.contact{grid-template-columns:1fr}
+  .contact{grid-template-areas:"txt" "form" "pad";row-gap:24px}
+  .pilot-pics{max-height:none;aspect-ratio:4/4.4}
+  .pad{margin:6vh auto 4vh}
+  footer{padding-bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{transition:none;opacity:1;transform:none;filter:none}
+  .pad .ring,.osd-rec b{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="drone" aria-hidden="true"></canvas>
+
+<div class="osd" aria-hidden="true">
+  <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+  <div class="osd-rec"><b></b><span>REC</span><span id="oTc">00:00:00</span></div>
+  <div class="osd-alt">
+    <div class="tape"><div class="tape-in" id="tape"></div></div>
+    <div class="alt-read"><small>ALT</small><strong id="oAlt">0</strong> <small style="display:inline">m</small></div>
+  </div>
+  <div class="osd-bot">
+    <span id="oMode">PRE-VUELO</span>
+    <span class="hide-m">VEL <b id="oVel">0.0</b> km/h</span>
+    <span>BAT <b id="oBat">100</b>%</span>
+    <span class="hide-m">FOTOS <b id="oShots">0</b></span>
+  </div>
+  <div class="osd-hint" id="hint">Tocá el dron para sacar una foto</div>
+</div>
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><img id="toastImg" alt=""><div><b id="toastT">Foto guardada</b><span id="toastS">IMG_0001.JPG</span></div></div>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Altura FPV, inicio">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="5"/><circle cx="24" cy="8" r="5"/><circle cx="8" cy="24" r="5"/><circle cx="24" cy="24" r="5"/><rect x="12" y="11" width="8" height="10" rx="2.5" fill="#ff5b1f" stroke="none"/></svg>
+    ALTURA
+  </a>
+  <nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#beneficios">Beneficios</a><a href="#como-funciona">Cómo funciona</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-acc" href="#contacto">Cotizá tu vuelo</a>
+</header>
+
+<main>
+<section class="hero" id="top" data-shot="assets/f/pueblo-aereo-s.webp"
+  data-drone="0.5,0.47,0.34,0,side,120" data-m="0.5,0.43,0.66,0,side,120">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="giant" aria-hidden="true">ALTURA</div>
+  <div class="hero-meta mono reveal d1" aria-hidden="true"><span>(B-roll aéreo)</span><span>(Vuelo FPV)</span></div>
+  <div class="hero-copy">
+    <h1 class="reveal d2">Tu lugar, contado <em>desde el aire.</em></h1>
+    <div class="hero-side">
+      <p class="reveal d3">Tomas aéreas y vuelos FPV para pueblos, empresas, loteos, campo y eventos. Filmamos desde donde nadie llega y lo entregamos listo para publicar.</p>
+      <div class="hero-ctas reveal d4">
+        <a class="btn btn-acc" href="#contacto">Cotizá tu vuelo <span class="ar">↗</span></a>
+        <a class="btn btn-ghost" href="#trabajos">Ver tomas</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="gal" id="trabajos" data-shot="assets/f/sierras-s.webp"
+  data-drone="0.12,0.17,0.11,25,side,105" data-m="0.2,0.14,0.28,25,side,105">
+  <div class="gal-sticky">
+    <div class="gal-word" aria-hidden="true">B-ROLL</div>
+    <div class="gal-track" id="galTrack">
+      <div class="gal-intro"><span class="mono">(01) Ya volamos acá</span><h2>Tomas reales, nada de bancos de imágenes.</h2><p>Pueblos, empresas, loteos y campos de la zona. Todo lo que ves salió de nuestro dron.</p></div>
+      <figure class="shot wide"><img src="assets/f/iglesia-plaza.webp" alt="Iglesia y plaza de un pueblo desde el aire" loading="lazy"><figcaption><b>Centro histórico</b><span>CENITAL · 4:3</span></figcaption></figure>
+      <figure class="shot tall"><img src="assets/f/playa-s.webp" alt="Costa con gente y casas al atardecer" loading="lazy"><figcaption><b>Costa al atardecer</b><span>VERTICAL 9:16</span></figcaption></figure>
+      <figure class="shot wide"><img src="assets/f/loteo.webp" alt="Loteo con casas y calles nuevas" loading="lazy"><figcaption><b>Loteo y barrio</b><span>FPV · BAJO</span></figcaption></figure>
+      <figure class="shot wide"><img src="assets/f/campo.webp" alt="Entrada de campo con portón" loading="lazy"><figcaption><b>Establecimiento rural</b><span>REVELADO</span></figcaption></figure>
+      <figure class="shot wide"><img src="assets/f/camping-2.webp" alt="Predio de camping visto desde arriba" loading="lazy"><figcaption><b>Predio y eventos</b><span>PANORÁMICA</span></figcaption></figure>
+      <div class="proof"><span class="mono">Lo que dicen</span><p class="q">“<span class="ph">{{testimonio de un cliente}}</span>”</p><p class="who"><span class="ph">{{nombre · lugar}}</span></p><div class="proof-n"><div><b><span class="ph">{{n}}</span></b><span>vuelos realizados</span></div><div><b><span class="ph">{{n}}</span></b><span>localidades</span></div></div></div>
+      <figure class="shot wide"><img src="assets/f/sierras.webp" alt="Sierras con vegetación y cielo" loading="lazy"><figcaption><b>Paisaje</b><span>ÓRBITA</span></figcaption></figure>
+    </div>
+  </div>
+  <div id="galEnd" style="position:absolute;bottom:0;height:1px;width:1px" data-drone="0.88,0.17,0.11,-25,side,80" data-m="0.8,0.14,0.28,-25,side,80" data-at="1"></div>
+</section>
+<section class="manifesto" id="problema" data-shot="assets/f/bandera-s.webp"
+  data-drone="0.84,0.3,0.15,-30,side,80" data-m="0.78,0.15,0.36,-25,side,80">
+  <span class="mono">(02) El problema</span>
+  <p class="big" id="big">Desde el piso, tu lugar se ve chico. La gente pasa de largo en el feed y nadie entiende la escala de lo que construiste.</p>
+  <ul class="pains">
+    <li><b>Fotos planas</b><span>El celular no muestra el predio, los accesos ni el entorno.</span></li>
+    <li><b>Contenido que se repite</b><span>Las mismas tomas de siempre no frenan el scroll.</span></li>
+    <li><b>Videos sin movimiento</b><span>Un plano fijo no transmite cómo se vive el lugar.</span></li>
+  </ul>
+  <figure class="float f1" data-speed="0.18" data-l="PLAZA · FPV"><img src="assets/f/plaza-s.webp" alt="Plaza vista desde el aire" loading="lazy"></figure>
+  <figure class="float f2" data-speed="0.32" data-l="COSTA"><img src="assets/f/playa-s.webp" alt="Playa con gente al atardecer" loading="lazy"></figure>
+  <figure class="float f3" data-speed="0.1" data-l="MURAL · CENITAL"><img src="assets/f/bandera-s.webp" alt="Bandera argentina pintada en una plaza, vista cenital" loading="lazy"></figure>
+</section>
+<section class="svc" id="beneficios" data-shot="assets/f/iglesia-plaza-s.webp"
+  data-drone="0.22,0.52,0.2,dial,top,62" data-m="0.82,0.17,0.32,dial,top,62">
+  <div class="svc-sticky">
+    <div class="svc-head"><span class="mono">(03) Beneficios</span><h2>Lo que gana<br>tu marca</h2></div>
+    <div class="dial" id="dial">
+      <svg id="dialSvg" width="1" height="1"></svg>
+    </div>
+    <div class="svc-panel">
+      <div class="svc-chips" id="chips"></div>
+      <div class="svc-frame" id="frame"><div class="osdf"></div><div class="tag"><b></b><span id="frameTag">CAM 01</span></div></div>
+      <div class="svc-text" id="svcText"></div>
+      <div class="svc-count"><span id="svcN">01</span><div class="svc-bar"><i id="svcBar"></i></div><span>06</span></div>
+    </div>
+  </div>
+</section>
+<section class="proc" id="como-funciona" data-shot="assets/f/loteo-s.webp">
+  <svg class="proc-path" id="procSvg" aria-hidden="true"></svg>
+  <div class="proc-head"><span class="mono">(04) Cómo funciona</span><h2>Un plan de vuelo para cada toma.</h2></div>
+  <div class="steps">
+    <div class="step" data-follow=".pin" data-drone="0,0,0.1,30,side,40" data-m="0,0,0.24,30,side,40" data-at="0.55"><i class="pin"></i><span class="n">01</span><h3>Brief y locación</h3><p>Nos contás qué querés mostrar. Elegimos la hora de luz y desde dónde despegar.</p></div>
+    <div class="step" data-follow=".pin" data-drone="0,0,0.1,-30,side,34" data-m="0,0,0.24,-30,side,34" data-at="0.55"><i class="pin"></i><span class="n">02</span><h3>Plan de vuelo y permisos</h3><p>Revisamos la zona, el clima y la normativa vigente antes de levantar el dron.</p></div>
+    <div class="step" data-follow=".pin" data-drone="0,0,0.1,30,side,28" data-m="0,0,0.24,30,side,28" data-at="0.55"><i class="pin"></i><span class="n">03</span><h3>Vuelo y rodaje</h3><p>Tomas cenitales, revelados, órbitas y pasadas FPV entre estructuras, con un guion de tomas.</p></div>
+    <div class="step" data-follow=".pin" data-drone="0,0,0.1,-30,side,22" data-m="0,0,0.24,-30,side,22" data-at="0.55"><i class="pin"></i><span class="n">04</span><h3>Edición y entrega</h3><p>Color, cortes verticales para reels y versiones horizontales listas para publicar.</p></div>
+  </div>
+<div class="pilot" id="piloto" data-shot="assets/f/piloto-s.webp"
+  data-drone="0.86,0.2,0.14,-35,side,16" data-m="0.82,0.12,0.3,-35,side,16">
+  <div class="pilot-pics">
+    <figure class="pp1"><img src="assets/f/piloto.webp" alt="El piloto con antiparras FPV y el dron" loading="lazy"></figure>
+    <figure class="pp2"><img src="assets/f/dron-mano-s.webp" alt="Dron FPV sostenido en la mano sobre el pasto" loading="lazy"></figure>
+  </div>
+  <div>
+    <span class="mono">Quién vuela</span>
+    <h2>Del otro lado de las antiparras.</h2>
+    <p class="lead">Volamos en FPV: vemos lo que ve el dron en tiempo real. Eso permite pasar cerca de las cosas, entrar y salir de espacios y lograr movimientos que un dron común no hace.</p>
+    <dl class="spec">
+      <div><dt>Piloto</dt><dd><span class="ph">{{nombre}}</span></dd></div>
+      <div><dt>Equipo</dt><dd><span class="ph">{{modelo de dron}}</span></dd></div>
+      <div><dt>Formatos</dt><dd>Horizontal 16:9 · Vertical 9:16</dd></div>
+      <div><dt>Entrega</dt><dd><span class="ph">{{plazo}}</span></dd></div>
+      <div><dt>Zona</dt><dd><span class="ph">{{ciudad}}</span> y alrededores</dd></div>
+    </dl>
+  </div>
+</div>
+</section>
+<section class="faq" id="faq" data-shot="assets/f/solar-s.webp"
+  data-drone="0.1,0.55,0.11,30,side,10" data-m="0.84,0.1,0.26,30,side,10">
+  <div><span class="mono">(05) Preguntas</span><h2>Antes de despegar</h2></div>
+  <div>
+    <details><summary>¿Qué pasa si llueve o hay mucho viento?<i>+</i></summary><p>Miramos el pronóstico antes del vuelo. Si no se puede volar de forma segura, acordamos otra fecha.</p></details>
+    <details><summary>¿Me entregan fotos, video o las dos cosas?<i>+</i></summary><p>Lo definimos en el brief. Podés pedir fotos, clips sueltos de B-roll o un video editado.</p></details>
+    <details><summary>¿Sirve para redes?<i>+</i></summary><p>Sí. Entregamos cortes verticales para reels e historias y versiones horizontales para web o YouTube.</p></details>
+    <details><summary>¿Vuelan cerca de gente o adentro de lugares?<i>+</i></summary><p>El dron FPV con protectores permite tomas más cercanas que un dron común. Cada caso lo evaluamos según el lugar y la normativa.</p></details>
+    <details><summary>¿Hasta dónde viajan?<i>+</i></summary><p>Trabajamos en <span class="ph">{{zona}}</span>. Para otras localidades, consultanos.</p></details>
+  </div>
+</section>
+<section class="contact" id="contacto" data-shot="assets/f/sierras-s.webp">
+  <div class="contact-bg"></div>
+  <div class="contact-txt">
+    <span class="mono acc">(06) Empezá hoy</span>
+    <h2>¿Despegamos?</h2>
+    <p class="lead">Contanos qué querés filmar y dónde. Te respondemos con una propuesta de tomas y presupuesto.</p>
+  </div>
+    <div class="pad" id="pad" data-follow="#pad" data-drone="0,0,0.15,0,side,0" data-m="0,0,0.4,0,side,0" data-at="0.5" data-land="1">
+      <div class="shadow" id="padShadow"></div><div class="ring"></div><div class="core">H</div><small class="mono">Zona de aterrizaje</small>
+    </div>
+  <form class="form" id="form">
+    <h3>Pedí tu vuelo</h3>
+    <p>Te abrimos WhatsApp con el mensaje armado.</p>
+    <label for="fName">Nombre</label><input id="fName" name="nombre" autocomplete="name" placeholder="Tu nombre" required>
+    <label>Tipo de proyecto</label>
+    <div class="chips">
+      <label><input type="radio" name="tipo" value="Pueblo / municipio" checked><span>Pueblo / municipio</span></label>
+      <label><input type="radio" name="tipo" value="Empresa"><span>Empresa</span></label>
+      <label><input type="radio" name="tipo" value="Loteo / inmobiliaria"><span>Loteo</span></label>
+      <label><input type="radio" name="tipo" value="Campo / energía"><span>Campo</span></label>
+      <label><input type="radio" name="tipo" value="Evento"><span>Evento</span></label>
+    </div>
+    <label for="fPlace">¿Dónde?</label><input id="fPlace" name="lugar" placeholder="Localidad o dirección">
+    <label for="fMsg">Mensaje</label><textarea id="fMsg" name="msg" rows="3" placeholder="Qué querés mostrar, fecha tentativa…"></textarea>
+    <button class="btn btn-acc" type="submit">Enviar por WhatsApp <span class="ar">↗</span></button>
+  </form>
+</section>
+</main>
+<footer>
+  <span>© ALTURA · nombre provisorio</span>
+  <span>Fotos: material propio del cliente</span>
+  <span>Diseño: Vértice Studio Creativo</span>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let vw=innerWidth, vh=innerHeight, mobile=vw<=760, sy=scrollY;
+requestAnimationFrame(()=>document.documentElement.classList.add('ready'));
+
+/* ---------------- services data ---------------- */
+const SVC=[
+  ['Mostrás la escala real','loteo','Calles, accesos, verde y entorno en una sola toma. La gente entiende el lugar antes de visitarlo.'],
+  ['Frenás el scroll','iglesia-plaza','Un ángulo que nadie ve todos los días hace que tu publicación se destaque en el feed.'],
+  ['Movimiento que emociona','edificio','El FPV pasa cerca, entra y sale de espacios: tomas fluidas que un dron común no logra.'],
+  ['Registro que vale después','industria','Obras, plantas y predios documentados para mostrar el avance a clientes o inversores.'],
+  ['Una toma, muchos usos','solar','Del mismo vuelo salen fotos, clips para reels y material para web o presentaciones.'],
+  ['Listo para publicar','camping','Recibís el material editado, en vertical y horizontal, sin tener que hacer nada más.'],
+];
+const frame=$('#frame'), svcText=$('#svcText'), chips=$('#chips'), dialSvg=$('#dialSvg'), dial=$('#dial');
+SVC.forEach(([t,img,d],i)=>{
+  const im=new Image(); im.src=`assets/f/${img}.webp`; im.alt=t; im.loading='lazy'; im.decoding='async'; frame.insertBefore(im,frame.firstChild);
+  const tx=document.createElement('div'); tx.innerHTML=`<h3>${t}</h3><p>${d}</p>`; svcText.appendChild(tx);
+  const c=document.createElement('span'); c.textContent=String(i+1).padStart(2,'0'); chips.appendChild(c);
+  const it=document.createElement('div'); it.className='dial-item'; it.innerHTML=`<i class="dot"></i><b>${String(i+1).padStart(2,'0')}</b>${t}`; dial.appendChild(it);
+});
+const frameImgs=$$('img',frame).reverse(), svcTexts=[...svcText.children], chipEls=[...chips.children], dialItems=$$('.dial-item',dial);
+const STEP=22; let svcYaw=90, svcIdx=-1;
+function dialRadius(){return Math.min(vh*.34,vw*.17)}
+function drawDialSvg(){
+  const R=dialRadius(); let s='';
+  s+=`<circle cx="0" cy="0" r="${R}" fill="none" stroke="rgba(243,241,236,.16)" stroke-dasharray="2 8"/>`;
+  s+=`<circle cx="0" cy="0" r="${R*.62}" fill="none" stroke="rgba(243,241,236,.08)"/>`;
+  s+=`<g id="ticks">`;
+  for(let a=0;a<360;a+=6){const r1=R+10,r2=R+(a%30?16:24),c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);s+=`<line x1="${c*r1}" y1="${n*r1}" x2="${c*r2}" y2="${n*r2}" stroke="rgba(243,241,236,${a%30?.15:.35})"/>`}
+  s+=`</g><path d="M ${R} 0 L ${R+34} -6 L ${R+34} 6 Z" fill="#ff5b1f"/>`;
+  dialSvg.innerHTML=s;
+}
+drawDialSvg();
+function setSvc(i){
+  if(i===svcIdx)return; svcIdx=i;
+  frameImgs.forEach((im,k)=>im.classList.toggle('on',k===i));
+  svcTexts.forEach((t,k)=>t.classList.toggle('on',k===i));
+  chipEls.forEach((t,k)=>t.classList.toggle('on',k===i));
+  $('#svcN').textContent=String(i+1).padStart(2,'0'); $('#frameTag').textContent=`CAM 0${i+1} · BENEFICIO`;
+}
+setSvc(0);
+
+/* ---------------- manifesto words ---------------- */
+const big=$('#big'); big.innerHTML=big.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+const words=$$('.w',big);
+
+/* ---------------- OSD altimeter tape ---------------- */
+const tape=$('#tape'); const PXM=3; let th='';
+for(let m=0;m<=160;m+=5){const y=(160-m)*PXM; th+=`<i class="${m%20?'':'l'}" style="top:${y}px"></i>${m%20?'':`<span style="top:${y}px">${m}</span>`}`}
+tape.innerHTML=th; tape.style.height=160*PXM+'px';
+
+/* ---------------- anchors ---------------- */
+let anchors=[], maxScroll=1;
+function parseKF(str){const p=str.split(',');return{x:+p[0],y:+p[1],size:+p[2],yaw:p[3]==='dial'?'dial':+p[3],mode:p[4],alt:+p[5]}}
+function measure(){
+  vw=innerWidth; vh=innerHeight; mobile=vw<=760;
+  maxScroll=Math.max(1,document.documentElement.scrollHeight-vh);
+  anchors=$$('[data-drone]').map(el=>{
+    const r=el.getBoundingClientRect(), top=r.top+scrollY, at=+(el.dataset.at||0);
+    let s=el.dataset.at? top - vh + r.height*0 + vh*(1-at) : top;
+    if(el.id==='galEnd') s=top-vh;
+    const kf=parseKF(mobile&&el.dataset.m?el.dataset.m:el.dataset.drone);
+    kf.follow=el.dataset.follow? (el.dataset.follow.startsWith('#')?$(el.dataset.follow):$(el.dataset.follow,el)) : null;
+    kf.land=!!el.dataset.land; kf.el=el; kf.s=clamp(s,0,maxScroll);
+    return kf;
+  }).sort((a,b)=>a.s-b.s);
+  const g=$('#trabajos'), tr=$('#galTrack'); galMax=Math.max(0,tr.scrollWidth-vw);
+  g.style.height=(galMax+vh*1.25)+'px';
+  maxScroll=Math.max(1,document.documentElement.scrollHeight-vh);
+  anchors.forEach(a=>{ if(a.el.id==='galEnd'){const r=a.el.getBoundingClientRect(); a.s=clamp(r.top+scrollY-vh,0,maxScroll)} a.s=clamp(a.s,0,maxScroll)});
+  anchors.sort((a,b)=>a.s-b.s);
+  drawDialSvg(); drawPath();
+}
+let galMax=0;
+function kfPos(a){
+  if(a.follow){const r=a.follow.getBoundingClientRect(); const sz=a.size*vw; return{x:r.left+r.width/2,y:r.top+r.height/2-(a.land?sz*.14:sz*.55)}}
+  return{x:a.x*vw,y:a.y*vh};
+}
+function target(){
+  const n=anchors.length; if(!n)return null;
+  let i=0; while(i<n-1&&anchors[i+1].s<=sy)i++;
+  const A=anchors[i], B=anchors[Math.min(n-1,i+1)];
+  let t=0;
+  if(B!==A){
+    const end=B.s-vh*.04, start=Math.max(A.s,B.s-vh*.8);
+    t=clamp((sy-start)/Math.max(1,end-start),0,1);
+    if(sy>=B.s)t=1;
+  }
+  const e=ease(t), pa=kfPos(A), pb=kfPos(B);
+  const ya=A.yaw==='dial'?svcYaw:A.yaw, yb=B.yaw==='dial'?svcYaw:B.yaw;
+  return{x:lerp(pa.x,pb.x,e),y:lerp(pa.y,pb.y,e),size:lerp(A.size,B.size,e)*(mobile?vw:vw),yaw:lerp(ya,yb,e),
+    top:lerp(A.mode==='top'?1:0,B.mode==='top'?1:0,e),alt:lerp(A.alt,B.alt,e),land:(B.land&&t>.97)||(A.land&&t===0&&i===n-1)};
+}
+
+/* ---------------- scroll-driven DOM ---------------- */
+const heroBg=$('#heroBg'), floats=$$('.float'), svc=$('#beneficios'), gal=$('#trabajos'), galTrack=$('#galTrack'), man=$('#problema');
+function onScrollDom(){
+  sy=scrollY;
+  if(sy<vh*1.2){heroBg.style.transform=`translate3d(0,${sy*.25}px,0) scale(${1+sy/vh*.12})`}
+  // manifesto
+  const mr=man.getBoundingClientRect();
+  if(mr.bottom>0&&mr.top<vh){
+    const p=clamp((vh*.85-mr.top)/(mr.height*.62),0,1), k=Math.floor(p*words.length);
+    words.forEach((w,j)=>w.classList.toggle('on',j<k));
+    floats.forEach(f=>f.style.transform=`translate3d(0,${(mr.top)*-(+f.dataset.speed)}px,0)`);
+  }
+  // services
+  const r=svc.getBoundingClientRect(), span=r.height-vh;
+  if(r.top<vh&&r.bottom>0){
+    const p=clamp(-r.top/span,0,1), f=p*(SVC.length-1+.999);
+    const idx=clamp(Math.floor(f+.5*0),0,SVC.length-1);
+    setSvc(Math.min(SVC.length-1,Math.floor(p*SVC.length)));
+    const rot=-p*(SVC.length-1)*STEP; const R=dialRadius();
+    dialItems.forEach((it,k)=>{
+      const a=(k*STEP+rot)*Math.PI/180, x=Math.cos(a)*R+40, y=Math.sin(a)*R;
+      const d=Math.abs(k*STEP+rot); it.style.transform=`translate3d(${x}px,${y-10}px,0)`; it.style.opacity=clamp(1-d/80,0,1);
+      it.classList.toggle('on',k===svcIdx);
+    });
+    const tk=$('#ticks'); if(tk)tk.setAttribute('transform',`rotate(${rot*1.5})`);
+    svcYaw=90+rot*-1*1.0 - (p*(SVC.length-1)*STEP) ; // drone heading turns with the dial
+    svcYaw=90+p*360;
+    $('#svcBar').style.transform=`scaleX(${p})`;
+  }
+  // gallery
+  const gr=gal.getBoundingClientRect();
+  if(gr.top<vh&&gr.bottom>0){const p=clamp(-gr.top/(gr.height-vh),0,1); galTrack.style.transform=`translate3d(${-p*galMax}px,0,0)`}
+  drawPathProgress();
+}
+addEventListener('scroll',onScrollDom,{passive:true});
+
+/* ---------------- process path ---------------- */
+const procSvg=$('#procSvg'), proc=$('#como-funciona'); let pathLen=0, pathEl=null;
+function drawPath(){
+  const pr=proc.getBoundingClientRect(); const pts=$$('.step .pin',proc).map(p=>{const r=p.getBoundingClientRect();return[r.left+r.width/2-pr.left,r.top+r.height/2-pr.top]});
+  if(pts.length<2)return;
+  let d=`M ${pts[0][0]} ${pts[0][1]-120}`; let prev=[pts[0][0],pts[0][1]-120];
+  pts.forEach(p=>{const my=(prev[1]+p[1])/2; d+=` C ${prev[0]} ${my}, ${p[0]} ${my}, ${p[0]} ${p[1]}`; prev=p});
+  procSvg.setAttribute('viewBox',`0 0 ${pr.width} ${pr.height}`);
+  procSvg.innerHTML=`<defs><mask id="pm"><path id="pmask" d="${d}" fill="none" stroke="#fff" stroke-width="4"/></mask></defs>
+  <path d="${d}" fill="none" stroke="rgba(243,241,236,.12)" stroke-width="1.5" stroke-dasharray="4 8"/>
+  <path d="${d}" fill="none" stroke="#ff5b1f" stroke-width="2" stroke-dasharray="4 8" mask="url(#pm)"/>`;
+  pathEl=$('#pmask',procSvg); pathLen=pathEl.getTotalLength(); pathEl.style.strokeDasharray=pathLen; drawPathProgress();
+}
+function drawPathProgress(){
+  if(!pathEl)return; const r=proc.getBoundingClientRect();
+  const p=clamp((vh*.55-r.top)/r.height,0,1); pathEl.style.strokeDashoffset=pathLen*(1-p);
+}
+
+/* ---------------- form ---------------- */
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault(); const f=new FormData(e.target);
+  const txt=`Hola! Soy ${f.get('nombre')}. Quiero cotizar un vuelo (${f.get('tipo')}) en ${f.get('lugar')||'-'}. ${f.get('msg')||''}`;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+});
+
+measure(); onScrollDom();
+addEventListener('resize',()=>{measure();onScrollDom();resize3d&&resize3d()});
+addEventListener('load',()=>{measure();onScrollDom()});
+new ResizeObserver(()=>measure()).observe(document.body);
+
+/* ---------------- OSD / state ---------------- */
+const oAlt=$('#oAlt'), oVel=$('#oVel'), oBat=$('#oBat'), oMode=$('#oMode'), oTc=$('#oTc'), oShots=$('#oShots'), hint=$('#hint'), padShadow=$('#padShadow');
+const t0=performance.now(); let shots=0;
+let pos={x:vw/2,y:vh*1.25}, vel={x:0,y:0}, cur={size:.34*vw,yaw:0,top:0}, altShown=0, rotor=0, pointer={x:-999,y:-999,in:false}, dodge={x:0,y:0}, hovering=false;
+let resize3d=null, hintShown=false;
+function fmtTc(ms){const s=Math.floor(ms/1000);return[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':')}
+addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.in=true},{passive:true});
+document.addEventListener('pointerleave',()=>{pointer.in=false});
+function droneHit(x,y){return Math.hypot(x-pos.x,y-pos.y)<cur.size*.42}
+addEventListener('click',e=>{
+  if(!droneHit(e.clientX,e.clientY))return;
+  if(e.target.closest('a,button,input,textarea,label,summary'))return;
+  snap();
+});
+function currentShot(){
+  const secs=$$('[data-shot]'); let best=secs[0];
+  for(const s of secs){const r=s.getBoundingClientRect(); if(r.top<vh*.5&&r.bottom>vh*.5)best=s}
+  return best.dataset.shot;
+}
+let toastT;
+function snap(){
+  shots++; oShots.textContent=shots;
+  const fl=$('#flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+  $('#toastImg').src=currentShot(); $('#toastS').textContent=`IMG_${String(shots).padStart(4,'0')}.JPG`;
+  $('#toastT').textContent=shots===1?'¡Primera foto!':'Foto guardada';
+  const t=$('#toast'); t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),1800);
+  hint.classList.remove('on'); hintShown=true; kick=1;
+}
+let kick=0;
+
+/* ---------------- 3D drone ---------------- */
+let THREE, drone=null, renderer, scene, camera, props=[], leds=[], camPivot, viewG, headG, bankG, bladeMat, discMat, Hw=1, MW=3.0;
+try{
+  THREE=await import('three');
+  const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const canvas=$('#drone');
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.75));
+  renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(renderer),.04).texture;
+  camera=new THREE.PerspectiveCamera(28,vw/vh,.1,100); camera.position.set(0,0,14);
+  Hw=2*14*Math.tan(14*Math.PI/180);
+  const key=new THREE.DirectionalLight(0xffffff,2.4); key.position.set(3,6,5); scene.add(key);
+  const rim=new THREE.DirectionalLight(0xff7a3a,3); rim.position.set(-5,2,-4); scene.add(rim);
+  const rim2=new THREE.DirectionalLight(0x9ec5ff,1.4); rim2.position.set(5,-1,-3); scene.add(rim2);
+  scene.add(new THREE.HemisphereLight(0xdfe8ff,0x1a1410,.7));
+  resize3d=()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()};
+  resize3d();
+
+  // materials
+  const shell=new THREE.MeshStandardMaterial({color:0x2a2d32,metalness:.35,roughness:.42});
+  const shellL=new THREE.MeshStandardMaterial({color:0x6d727b,metalness:.45,roughness:.32});
+  const dark=new THREE.MeshStandardMaterial({color:0x141619,metalness:.25,roughness:.55,side:THREE.DoubleSide});
+  const acc=new THREE.MeshStandardMaterial({color:0xff5b1f,metalness:.2,roughness:.35,emissive:0xff3a00,emissiveIntensity:.25});
+  const glass=new THREE.MeshPhysicalMaterial({color:0x06121f,metalness:0,roughness:.04,clearcoat:1,clearcoatRoughness:.03,emissive:0x0d3560,emissiveIntensity:.55});
+  bladeMat=new THREE.MeshStandardMaterial({color:0x1b1d20,metalness:.1,roughness:.5,transparent:true,side:THREE.DoubleSide});
+  const cv=document.createElement('canvas'); cv.width=cv.height=128; const cx=cv.getContext('2d');
+  const gr=cx.createRadialGradient(64,64,6,64,64,64); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.25,'rgba(200,205,215,.10)'); gr.addColorStop(.82,'rgba(220,225,235,.32)'); gr.addColorStop(.96,'rgba(255,255,255,.12)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  cx.fillStyle=gr; cx.fillRect(0,0,128,128);
+  discMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,side:THREE.DoubleSide,opacity:0});
+
+  // blade geometry (3-blade cinewhoop prop)
+  const bs=new THREE.Shape(); bs.moveTo(0,-.05); bs.quadraticCurveTo(.3,-.1,.52,-.04); bs.quadraticCurveTo(.56,0,.52,.03); bs.quadraticCurveTo(.3,.07,0,.05); bs.lineTo(0,-.05);
+  const bladeGeo=new THREE.ExtrudeGeometry(bs,{depth:.014,bevelEnabled:false,curveSegments:8}); bladeGeo.rotateX(-Math.PI/2);
+  const discGeo=new THREE.CircleGeometry(.56,48); discGeo.rotateX(-Math.PI/2);
+
+  const model=new THREE.Group();
+  // central body
+  const body=new THREE.Mesh(new RoundedBoxGeometry(.78,.44,1.5,6,.17),shell); body.position.y=.12; model.add(body);
+  const bat=new THREE.Mesh(new RoundedBoxGeometry(.62,.22,.9,5,.09),shellL); bat.position.set(0,.42,-.22); model.add(bat);
+  const stripe=new THREE.Mesh(new RoundedBoxGeometry(.64,.035,.92,2,.015),acc); stripe.position.set(0,.31,-.22); model.add(stripe);
+  // underside plate joining ducts
+  const plate=new THREE.Mesh(new RoundedBoxGeometry(1.95,.07,1.75,4,.03),dark); plate.position.y=-.1; model.add(plate);
+  // ducts
+  const DX=.86, DZ=.78, R=.6;
+  [[DX,DZ],[-DX,DZ],[DX,-DZ],[-DX,-DZ]].forEach(([x,z],i)=>{
+    const duct=new THREE.Mesh(new THREE.CylinderGeometry(R,R*.96,.3,56,1,true),dark); duct.position.set(x,0,z); model.add(duct);
+    const lip=new THREE.Mesh(new THREE.TorusGeometry(R,.045,12,56),shell); lip.rotation.x=Math.PI/2; lip.position.set(x,.15,z); model.add(lip);
+    const lipA=new THREE.Mesh(new THREE.TorusGeometry(R*.98,.022,8,56),acc); lipA.rotation.x=Math.PI/2; lipA.position.set(x,-.15,z); model.add(lipA);
+    // struts
+    for(const a of[0,Math.PI/2,Math.PI,Math.PI*1.5]){const s=new THREE.Mesh(new THREE.BoxGeometry(R*.95,.04,.05),dark); s.position.set(x+Math.cos(a)*R*.47,-.1,z+Math.sin(a)*R*.47); s.rotation.y=-a; model.add(s)}
+    const motor=new THREE.Mesh(new THREE.CylinderGeometry(.13,.14,.16,28),shellL); motor.position.set(x,-.02,z); model.add(motor);
+    const pg=new THREE.Group(); pg.position.set(x,.07,z);
+    for(let k=0;k<3;k++){const b=new THREE.Mesh(bladeGeo,bladeMat); b.rotation.y=k*Math.PI*2/3; b.rotation.z=.1; pg.add(b)}
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,.06,16),acc); pg.add(hub);
+    model.add(pg);
+    const disc=new THREE.Mesh(discGeo,discMat); disc.position.set(x,.08,z); model.add(disc);
+    props.push({g:pg,dir:(i===0||i===3)?1:-1});
+    const led=new THREE.Mesh(new THREE.SphereGeometry(.04,12,12),new THREE.MeshBasicMaterial({color:z>0?0xff3322:0x33ff88}));
+    led.position.set(x+(x>0?R*.72:-R*.72),-.08,z+(z>0?R*.72:-R*.72)); model.add(led); leds.push({m:led,rear:z<0});
+  });
+  // camera pod
+  camPivot=new THREE.Group(); camPivot.position.set(0,.08,.86); model.add(camPivot);
+  const pod=new THREE.Mesh(new RoundedBoxGeometry(.44,.36,.3,5,.1),shell); camPivot.add(pod);
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(.13,.14,.06,32),acc); ring.rotation.x=Math.PI/2; ring.position.z=.16; camPivot.add(ring);
+  const lens=new THREE.Mesh(new THREE.SphereGeometry(.105,32,16,0,Math.PI*2,0,Math.PI/2),glass); lens.rotation.x=Math.PI/2; lens.position.z=.18; camPivot.add(lens);
+  const tally=new THREE.Mesh(new THREE.SphereGeometry(.025,10,10),new THREE.MeshBasicMaterial({color:0xff2a1a})); tally.position.set(.16,.12,.15); camPivot.add(tally); leds.push({m:tally,tally:true});
+  camPivot.rotation.x=-.18;
+  // antennas
+  for(const s of[-1,1]){const an=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.34,8),dark); an.position.set(s*.22,.42,-.72); an.rotation.x=-.6; an.rotation.z=s*.35; model.add(an)}
+
+  bankG=new THREE.Group(); bankG.add(model);
+  headG=new THREE.Group(); headG.add(bankG);
+  viewG=new THREE.Group(); viewG.add(headG);
+  drone=new THREE.Group(); drone.add(viewG); scene.add(drone);
+}catch(err){console.warn('3D desactivado',err)}
+
+/* ---------------- loop ---------------- */
+let last=performance.now(), lastTxt={};
+function setTxt(el,v){if(lastTxt[el.id]!==v){lastTxt[el.id]=v;el.textContent=v}}
+const startDelay=RM?0:.5;
+function frameLoop(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  const T=target(); const el=(now-t0)/1000;
+  if(T){
+    // pointer: dodge + hover
+    let dx=0,dy=0; hovering=false;
+    if(pointer.in){
+      const ddx=pos.x-pointer.x, ddy=pos.y-pointer.y, d=Math.hypot(ddx,ddy), R=cur.size*.55;
+      hovering=d<cur.size*.42;
+      if(d<R*1.6&&d>1&&!T.land){const k=(1-d/(R*1.6)); dx=ddx/d*k*R*.55; dy=ddy/d*k*R*.55}
+    }
+    const kd=1-Math.exp(-dt*6); dodge.x+=(dx-dodge.x)*kd; dodge.y+=(dy-dodge.y)*kd;
+    const bob=RM||T.land?0:Math.sin(el*1.6)*cur.size*.025;
+    let tx=T.x+dodge.x, ty=T.y+dodge.y+bob;
+    if(el<startDelay+.35&&!RM){tx=pos.x;ty=pos.y} // spool rotors before takeoff
+    const w=RM?18:(el<2.6?3.2:5.2);
+    vel.x+=((tx-pos.x)*w*w-2*w*vel.x)*dt; vel.y+=((ty-pos.y)*w*w-2*w*vel.y)*dt;
+    pos.x+=vel.x*dt; pos.y+=vel.y*dt;
+    const ks=1-Math.exp(-dt*4);
+    cur.size+=(T.size-cur.size)*ks; cur.yaw+=(T.yaw-cur.yaw)*ks; cur.top+=(T.top-cur.top)*(1-Math.exp(-dt*3));
+    const landed=T.land&&Math.hypot(tx-pos.x,ty-pos.y)<6;
+    rotor+=((landed?0:1)-rotor)*(1-Math.exp(-dt*(landed?1.2:2.4)));
+    // OSD
+    const altT=landed?0:Math.max(0,T.alt+(.5-pos.y/vh)*24);
+    const altTarget=el<startDelay+.35?0:altT;
+    altShown+=(altTarget-altShown)*(1-Math.exp(-dt*2.5));
+    setTxt(oAlt,String(Math.round(altShown)));
+    tape.style.transform=`translate3d(0,${120-(160-altShown)*PXM}px,0)`;
+    const sp=Math.hypot(vel.x,vel.y)/vw*60;
+    setTxt(oVel,sp.toFixed(1));
+    setTxt(oBat,String(Math.round(100-sy/maxScroll*64)));
+    setTxt(oTc,fmtTc(now-t0));
+    const mode= el<startDelay+1.4&&!RM?'DESPEGUE': landed?'EN TIERRA': T.land?'ATERRIZANDO': Math.hypot(dodge.x,dodge.y)>cur.size*.08?'OBSTÁCULO': sp>6?'EN VUELO':'HOVER';
+    setTxt(oMode,mode); oMode.classList.toggle('warn',mode==='OBSTÁCULO');
+    document.body.style.cursor=hovering?'pointer':'';
+    if(!hintShown&&el>3.2&&!RM){ if(sy<vh*.3&&el<9)hint.classList.add('on'); else {hint.classList.remove('on');hintShown=true} }
+    if(hint.classList.contains('on')){hint.style.transform=`translate(${pos.x}px,${pos.y-cur.size*.36-34}px) translateX(-50%)`}
+    // pad shadow
+    if(padShadow){const pr=padShadow.getBoundingClientRect(); const d=Math.hypot(pr.left+pr.width/2-pos.x,pr.top+pr.height/2-pos.y); padShadow.style.opacity=clamp(1-d/300,0,.9).toFixed(2)}
+    // 3D
+    if(drone){
+      const s=cur.size/(MW*vh/Hw);
+      drone.position.set((pos.x/vw-.5)*Hw*camera.aspect,-(pos.y/vh-.5)*Hw,0);
+      drone.scale.setScalar(s);
+      viewG.rotation.x=lerp(.34,1.5,cur.top);
+      const look=pointer.in?(pointer.x/vw-.5)*.5:0;
+      headG.rotation.y=cur.yaw*Math.PI/180+look*(1-cur.top);
+      kick*=Math.exp(-dt*5);
+      bankG.rotation.z=clamp(-vel.x/2200,-.45,.45)*(landed?0:1)+Math.sin(el*1.1)*.02*rotor;
+      bankG.rotation.x=clamp(vel.y/3200,-.3,.3)+kick*.25;
+      camPivot.rotation.x=-.18+(pointer.in?(pointer.y/vh-.5)*.4:0)*(1-cur.top);
+      const spd=rotor*(RM?8:46);
+      props.forEach(p=>p.g.rotation.y+=p.dir*spd*dt);
+      bladeMat.opacity=1-rotor*.78; discMat.opacity=rotor*.9;
+      leds.forEach(l=>{l.m.visible=l.tally?(Math.floor(el*2)%2===0):l.rear?(Math.floor(el*1.4)%2===0||rotor<.1):true});
+      renderer.render(scene,camera);
+    }
+  }
+  requestAnimationFrame(frameLoop);
+}
+requestAnimationFrame(frameLoop);
+</script>
+</body>
+</html>

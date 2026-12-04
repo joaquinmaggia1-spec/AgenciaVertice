@@ -1,0 +1,13 @@
+{
+  "name": "agenciavertice",
+  "private": true,
+  "description": "Landings estáticas de Vértice. GSAP + ScrollTrigger + Lenis como stack de animación por defecto.",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "dev": "npx --yes serve -l 3000 ."
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30"
+  }
+}

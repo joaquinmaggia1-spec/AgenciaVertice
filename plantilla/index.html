@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plantilla · GSAP + Lenis · Vértice</title>
+  <meta name="robots" content="noindex">
+  <!-- Base de animación: copiar este <head> y los <script> del final en cada landing nueva -->
+  <link rel="stylesheet" href="../vendor/lenis/lenis.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Noto+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --carbon: #1C1C1C; --crema: #F2EFE9; --piedra: #A9A6A1; --lima: #B9C77A;
+      --serif: 'Noto Serif Display', Georgia, serif; --sans: 'Montserrat', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: var(--sans); background: var(--carbon); color: var(--crema); line-height: 1.6; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; line-height: 1.04; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.8rem, 9vw, 7.5rem); }
+    h2 { font-size: clamp(2rem, 5vw, 4rem); }
+    .label { font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .3em; color: var(--piedra); }
+    section { padding: 18vh 6vw; }
+    .hero { min-height: 100svh; display: grid; align-content: center; gap: 2rem; background: linear-gradient(180deg, #232321, #141413); }
+    .bar { width: 72px; height: 4px; background: var(--lima); }
+    .claro { background: var(--crema); color: var(--carbon); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-top: 4rem; }
+    .card { border: 1px solid #D6D1C8; border-radius: 2px; padding: 2rem; }
+    .card b { font-family: var(--serif); font-size: 3rem; font-weight: 400; display: block; }
+    .foto { height: 70vh; overflow: hidden; position: relative; }
+    .foto div { position: absolute; inset: -15% 0; background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&q=70') center/cover; filter: grayscale(1); }
+    /* Sección horizontal fijada con ScrollTrigger (pin + scrub) */
+    .horizontal { padding: 0; overflow: hidden; }
+    .pista { display: flex; gap: 4vw; padding: 0 6vw; height: 100svh; align-items: center; width: max-content; }
+    .panel { width: 60vw; max-width: 720px; aspect-ratio: 4/3; background: #232321; border-radius: 2px; display: grid; place-items: center; }
+    .panel h2 { color: var(--lima); }
+    .btn { display: inline-block; padding: 1rem 2rem; border-radius: 999px; background: var(--lima); color: var(--carbon); text-decoration: none; text-transform: uppercase; letter-spacing: .18em; font-size: .8rem; font-weight: 600; transition: transform 160ms cubic-bezier(0.23,1,0.32,1); }
+    .btn:active { transform: scale(0.97); }
+    nav { position: fixed; top: 1.5rem; right: 6vw; z-index: 10; display: flex; gap: 1.5rem; }
+    nav a { color: inherit; text-decoration: none; mix-blend-mode: difference; }
+  </style>
+</head>
+<body>
+  <nav class="label"><a href="#ejemplos">Ejemplos</a><a href="#contacto">Contacto</a></nav>
+
+  <section class="hero">
+    <p class="label" data-reveal>Plantilla de movimiento</p>
+    <h1 data-split>Scroll suave y animación con GSAP + Lenis</h1>
+    <div class="bar" data-reveal="left" data-reveal-delay="0.3"></div>
+  </section>
+
+  <section class="claro" id="ejemplos">
+    <p class="label">data-reveal</p>
+    <h2 data-split>Cada bloque aparece al entrar</h2>
+    <div class="grid">
+      <div class="card" data-reveal><b>01</b>data-reveal (sube)</div>
+      <div class="card" data-reveal data-reveal-delay="0.1"><b>02</b>con data-reveal-delay</div>
+      <div class="card" data-reveal="scale" data-reveal-delay="0.2"><b>03</b>data-reveal="scale"</div>
+    </div>
+  </section>
+
+  <div class="foto"><div data-parallax="0.3"></div></div>
+
+  <section class="horizontal">
+    <div class="pista">
+      <div class="panel"><h2>Pin</h2></div>
+      <div class="panel"><h2>Scrub</h2></div>
+      <div class="panel"><h2>Horizontal</h2></div>
+    </div>
+  </section>
+
+  <section class="claro" id="contacto">
+    <h2 data-split="chars">Hablemos</h2>
+    <p style="margin:2rem 0" data-reveal>Los enlaces con #ancla se desplazan suave gracias a Lenis.</p>
+    <a class="btn" href="#top" onclick="Vertice.lenis ? Vertice.lenis.scrollTo(0) : scrollTo(0,0); return false;">Volver arriba</a>
+  </section>
+
+  <!-- Base de animación (orden importa) -->
+  <script src="../vendor/gsap/gsap.min.js"></script>
+  <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="../vendor/gsap/SplitText.min.js"></script>
+  <script src="../vendor/lenis/lenis.min.js"></script>
+  <script src="../kit/motion.js"></script>
+
+  <!-- Animaciones propias de esta landing -->
+  <script>
+    const { gsap, ScrollTrigger, reducedMotion } = window.Vertice;
+    if (!reducedMotion) {
+      const pista = document.querySelector('.pista');
+      gsap.to(pista, {
+        x: () => -(pista.scrollWidth - innerWidth),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.horizontal', pin: true, scrub: 1,
+          end: () => '+=' + (pista.scrollWidth - innerWidth),
+          invalidateOnRefresh: true
+        }
+      });
+    }
+  </script>
+</body>
+</html>

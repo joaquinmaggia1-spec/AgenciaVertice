@@ -10,4 +10,4 @@ Estructura: Hero · Social proof (trabajos) · Problem · Benefits (dial) · How
 
 - Fotos: material propio del cliente, en `assets/f/` (WebP, `-s` = versión chica).
 - Marcadores `{{...}}` = datos a completar (nombre, equipo, plazos, zona, testimonio, número de WhatsApp).
-- Marca: Cénit Films, logo y título en Michroma (Google Fonts).
+- Marca: CENIT · Servicios de dron, según su manual de identidad v1.0 (logo dibujado en SVG, Azul #1E4BFF, Grafito #0B0D12, Niebla #E6E6E3, Señal #D7FF3A; Archivo condensada/expandida, Instrument Serif, IBM Plex Mono).

@@ -102,22 +102,6 @@ h3{font-weight:600;font-stretch:125%;letter-spacing:-.01em;line-height:1.1}
 .ready .reveal.d1{transition-delay:.9s}.ready .reveal.d2{transition-delay:1.02s}.ready .reveal.d3{transition-delay:1.14s}.ready .reveal.d4{transition-delay:1.26s}
 
 /* ---------- manifesto ---------- */
-.prob{position:relative;height:240vh}
-.prob-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
-.prob-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.prob-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,12,.78) 0%,rgba(10,11,12,.35) 45%,rgba(10,11,12,0) 70%),linear-gradient(180deg,var(--bg) 0%,rgba(10,11,12,0) 22%,rgba(10,11,12,0) 70%,var(--bg) 100%)}
-.prob-top{position:absolute;left:var(--gut);right:var(--gut);top:118px;display:flex;justify-content:space-between;gap:16px}
-.prob-top .mono:first-child{color:var(--sig)}
-.prob-tc{color:var(--osd)}
-.prob-lines{position:absolute;left:var(--gut);bottom:16vh;width:min(640px,86vw);height:40vh}
-.pl{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(16px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
-.pl.on{opacity:1;transform:none}
-.pl b{display:block;font-size:clamp(40px,5.2vw,86px);font-weight:800;font-stretch:62%;text-transform:uppercase;letter-spacing:-.005em;line-height:.94;margin-bottom:14px;text-wrap:balance}
-.pl span{display:block;color:var(--mute);font-size:clamp(15px,1.2vw,18px);max-width:44ch}
-.pl.final b{color:var(--sig)}
-.prob-steps{position:absolute;left:var(--gut);bottom:9vh;display:flex;gap:8px}
-.prob-steps i{width:42px;height:3px;border-radius:2px;background:rgba(243,241,236,.2);position:relative;overflow:hidden}
-.prob-steps i::after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 
 .pains{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:9vh;max-width:980px}
 .pains li{border-top:1px solid var(--line);padding-top:16px}
@@ -174,8 +158,7 @@ h3{font-weight:600;font-stretch:125%;letter-spacing:-.01em;line-height:1.1}
 .ph-item .cap{position:absolute;z-index:1;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:2px}
 .ph-item .cap b{font-size:14px;font-weight:600;line-height:1.25}
 .ph-item .cap em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--osd)}
-.ph-item .play{position:absolute;z-index:1;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;font-style:normal;font-size:11px}
-.ph-item[hidden]{display:none!important}
+.ph-item .ph-item[hidden]{display:none!important}
 .more-btn{display:block;margin:22px auto 0;padding:13px 22px;border-radius:999px;border:1px solid var(--line);font-size:15px;color:var(--ink);transition:background-color .2s ease,transform .16s var(--ease-out)}
 .more-btn:active{transform:scale(.97)}
 .more-btn[hidden]{display:none}
@@ -279,10 +262,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
   .hero-meta{top:auto;bottom:52%;font-size:9px}
   .hero-copy{grid-template-columns:1fr;gap:18px;bottom:64px}
   .hero-side{justify-self:start}
-  .prob-top{top:96px;flex-direction:column;gap:6px}
-  .prob-shade{background:linear-gradient(180deg,var(--bg) 0%,rgba(10,11,12,.1) 25%,rgba(10,11,12,.55) 60%,var(--bg) 100%)}
-  .prob-lines{bottom:14vh}
-  .dial{display:none}
+        .dial{display:none}
   .svc-head{top:84px;right:40vw}
   .svc-panel{left:var(--gut);right:var(--gut);width:auto;top:184px;bottom:28px}
   .svc-text{left:20px;right:20px;bottom:56px}.svc-count{left:20px;right:20px;bottom:22px}
@@ -411,25 +391,10 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
   <figure class="lb-fig"><div class="lb-media" id="lbMedia"></div><figcaption id="lbCap"></figcaption></figure>
   <button class="lb-nav next" id="lbNext" aria-label="Siguiente">→</button>
 </div>
-<section class="prob" id="problema" data-shot="assets/v/cupula-poster.webp"
-  data-drone="0.86,0.2,0.12,-30,side,80" data-m="0.82,0.11,0.28,-25,side,80">
-  <div class="prob-sticky">
-    <video class="prob-vid" id="probVid" src="assets/v/cupula-scrub.mp4" poster="assets/v/cupula-poster.webp" muted playsinline preload="auto" aria-label="Vuelo FPV que sube desde el techo de una cúpula y revela todo el parque"></video>
-    <div class="prob-shade"></div>
-    <div class="prob-top"><span class="mono">(02) El problema</span><span class="mono prob-tc">CÚPULA DEL MOLINO · FPV · <b id="probTc">00:00</b></span></div>
-    <div class="prob-lines" id="probLines">
-      <p class="pl"><b>Desde el piso, se ve un pedazo.</b><span>Con el celular mostrás un techo, una pared, un detalle. Nunca el lugar completo.</span></p>
-      <p class="pl"><b>Las mismas fotos de siempre.</b><span>Si tu contenido se parece al de todos, el feed pasa de largo.</span></p>
-      <p class="pl"><b>Un plano fijo no cuenta nada.</b><span>Sin movimiento no se entiende cómo se vive el espacio.</span></p>
-      <p class="pl final"><b>Desde el aire, se entiende.</b><span>Un solo vuelo muestra el detalle, la escala y el entorno. Seguí bajando.</span></p>
-    </div>
-    <div class="prob-steps" id="probSteps"><i></i><i></i><i></i><i></i></div>
-  </div>
-</section>
 <section class="svc" id="beneficios" data-shot="assets/f/iglesia-plaza-s.webp"
   data-drone="0.15,0.52,0.17,dial,top,62" data-m="0.82,0.17,0.32,dial,top,62">
   <div class="svc-sticky">
-    <div class="svc-head"><span class="mono">(03) Beneficios</span><h2>Lo que gana<br>tu marca</h2></div>
+    <div class="svc-head"><span class="mono">(02) Beneficios</span><h2>Lo que gana<br>tu marca</h2></div>
     <div class="dial" id="dial">
       <svg id="dialSvg" width="1" height="1"></svg>
     </div>
@@ -443,7 +408,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
 </section>
 <section class="proc" id="como-funciona" data-shot="assets/f/loteo-s.webp"
   data-drone="0.88,0.2,0.11,-30,side,40" data-m="0.84,0.1,0.26,-30,side,40">
-  <div class="proc-head"><span class="mono">(04) Cómo funciona</span><h2>Simple, en cuatro pasos.</h2></div>
+  <div class="proc-head"><span class="mono">(03) Cómo funciona</span><h2>Simple, en cuatro pasos.</h2></div>
   <ol class="steps">
     <li class="step"><span class="n">01</span><h3>Nos contás la idea</h3><p>Qué querés mostrar, dónde y para qué lo vas a usar.</p></li>
     <li class="step"><span class="n">02</span><h3>Planificamos</h3><p>Elegimos la hora de luz y revisamos clima, zona y permisos.</p></li>
@@ -472,7 +437,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
 </section>
 <section class="faq" id="faq" data-shot="assets/f/solar-s.webp"
   data-drone="0.1,0.55,0.11,30,side,10" data-m="0.84,0.1,0.26,30,side,10">
-  <div><span class="mono">(05) Preguntas</span><h2>Antes de despegar</h2></div>
+  <div><span class="mono">(04) Preguntas</span><h2>Antes de despegar</h2></div>
   <div>
     <details><summary>¿Qué pasa si llueve o hay mucho viento?<i>+</i></summary><p>Miramos el pronóstico antes del vuelo. Si no se puede volar de forma segura, acordamos otra fecha.</p></details>
     <details><summary>¿Me entregan fotos, video o las dos cosas?<i>+</i></summary><p>Lo definimos en el brief. Podés pedir fotos, clips sueltos de B-roll o un video editado.</p></details>
@@ -484,7 +449,7 @@ footer{position:relative;z-index:2;padding:40px var(--gut) 80px;border-top:1px s
 <section class="contact" id="contacto" data-shot="assets/f/sierras-s.webp">
   <div class="contact-bg"></div>
   <div class="contact-txt">
-    <span class="mono" style="color:#fff">(06) Empezá hoy</span>
+    <span class="mono" style="color:#fff">(05) Empezá hoy</span>
     <h2>¿Despegamos?</h2>
     <p class="lead">Contanos qué querés filmar y dónde. Te respondemos con una propuesta de tomas y presupuesto.</p>
   </div>
@@ -567,18 +532,6 @@ function setSvc(i){
 }
 setSvc(0);
 
-/* ---------------- manifesto words ---------------- */
-const probVid=$('#probVid'), probLines=$$('.pl'), probSteps=$$('#probSteps i'), probTc=$('#probTc'); let probP=0, probShown=-1;
-function scrubLoop(){
-  const pr=man.getBoundingClientRect();
-  if(pr.top<vh&&pr.bottom>0&&!probVid.seeking&&probVid.readyState>=1&&probVid.duration){
-    const t=probP*(probVid.duration-.05);
-    if(Math.abs(t-probShown)>.04){ probShown=t; try{probVid.currentTime=t}catch(e){} probTc.textContent='00:'+String(Math.floor(t)).padStart(2,'0') }
-  }
-  requestAnimationFrame(scrubLoop);
-}
-requestAnimationFrame(scrubLoop);
-
 /* ---------------- OSD altimeter tape ---------------- */
 const tape=$('#tape'); const PXM=3; let th='';
 for(let m=0;m<=160;m+=5){const y=(160-m)*PXM; th+=`<i class="${m%20?'':'l'}" style="top:${y}px"></i>${m%20?'':`<span style="top:${y}px">${m}</span>`}`}
@@ -625,18 +578,10 @@ function target(){
 }
 
 /* ---------------- scroll-driven DOM ---------------- */
-const heroBg=$('#heroBg'), svc=$('#beneficios'), man=$('#problema');
+const heroBg=$('#heroBg'), svc=$('#beneficios');
 function onScrollDom(){
   sy=scrollY;
   if(sy<vh*1.2){heroBg.style.transform=`translate3d(0,${sy*.25}px,0) scale(${1+sy/vh*.12})`}
-  // problem: scrub the FPV clip with the scroll
-  const mr=man.getBoundingClientRect();
-  if(mr.top<vh&&mr.bottom>0){
-    const p=clamp(-mr.top/(mr.height-vh),0,1); probP=p;
-    const k=Math.min(3,Math.floor(p*4));
-    probLines.forEach((l,j)=>l.classList.toggle('on',j===k));
-    probSteps.forEach((st,j)=>st.style.setProperty('--p',clamp(p*4-j,0,1).toFixed(3)));
-  }
   // services
   const r=svc.getBoundingClientRect(), span=r.height-vh;
   if(r.top<vh&&r.bottom>0){

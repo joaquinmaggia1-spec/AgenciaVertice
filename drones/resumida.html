@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CENIT resumida · 3 pantallas</title>
+<meta name="claude:search" content="Croquis de una landing resumida para un servicio de tomas con dron FPV, armada en solo tres pantallas de scroll. Video del dron en el inicio, grilla de trabajos reales filtrable por rubro con beneficios, y cierre azul con pasos, preguntas frecuentes y pedido por WhatsApp. Estética oscura de telemetría de dron.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, de piloto; poco texto, mucha toma.
+   IDEA: tres "waypoints" de un vuelo: despegue, recorrido, aterrizaje.
+   PICTURE: el video real del Avata, luego la grilla de tomas del cliente.
+   COLOUR and TYPE: manual CENIT: Grafito, Azul, Niebla, Señal solo como acento; Archivo condensada + Plex Mono.
+   LAYOUT: 3 bloques de 100vh con snap; en celular crecen lo que necesiten. */
+:root{--azul:#1E4BFF;--graf:#0B0D12;--niebla:#E6E6E3;--sig:#D7FF3A;--ink:#ECECEA;--mute:rgba(236,236,234,.66);--line:rgba(236,236,234,.16);
+  --f:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--serif:"Instrument Serif",Georgia,serif;--gut:clamp(16px,3.4vw,48px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--graf);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+a{color:inherit}
+h1,h2{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:-.01em;text-wrap:balance}
+em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;font-stretch:100%;letter-spacing:0}
+.mono{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px var(--f);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s cubic-bezier(.23,1,.32,1),background .2s}
+.btn:active{transform:scale(.97)}
+.btn-acc{background:var(--sig);color:var(--graf)}.btn-ghost{border-color:var(--line);color:var(--ink)}.btn-ghost:hover{background:rgba(255,255,255,.08)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+
+/* nav + waypoint rail */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px var(--gut);pointer-events:none}
+.nav>*{pointer-events:auto}.logo svg{height:30px;width:auto;color:#fff;--dot:var(--sig);display:block}
+.rail{position:fixed;right:var(--gut);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:14px}
+.rail a{display:flex;align-items:center;gap:10px;justify-content:flex-end;text-decoration:none;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rail a span{opacity:0;transform:translateX(6px);transition:.25s}
+.rail a i{width:10px;height:10px;border:1.5px solid currentColor;border-radius:50%;transition:.25s}
+.rail a.on{color:#fff}.rail a.on i{background:var(--sig);border-color:var(--sig)}.rail a.on span,.rail a:hover span{opacity:1;transform:none}
+
+.scr{position:relative;min-height:100vh;min-height:100svh;padding:88px var(--gut) 28px;overflow:hidden}
+
+/* 1 · despegue */
+.s1{isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end}
+.s1 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.s1::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,13,18,.45),rgba(11,13,18,.05) 35%,rgba(11,13,18,.88) 88%)}
+.s1 h1{font-size:clamp(56px,11vw,176px)}
+.s1 h1 em{color:var(--sig)}
+.s1-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:22px}
+.s1-row p{margin:0 0 16px;font-size:18px;color:rgba(255,255,255,.86);max-width:44ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.tele{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.tele b{color:#fff;font-weight:500}
+.rec{position:absolute;top:84px;left:var(--gut);display:flex;gap:8px;align-items:center}
+.rec i{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* 2 · recorrido */
+.s2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,3vw,44px);align-items:stretch;background:var(--graf)}
+.s2-txt{display:flex;flex-direction:column;justify-content:center;gap:22px}
+.s2 h2{font-size:clamp(40px,5.2vw,84px)}
+.ben{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ben li{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding-top:12px;border-top:1px solid var(--line)}
+.ben b{font-size:17px}.ben p{grid-column:2;margin:0;color:var(--mute);font-size:15px}
+.ben svg{width:22px;height:22px;color:var(--sig);margin-top:2px}
+.filt{display:flex;flex-wrap:wrap;gap:6px}
+.filt button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font:500 13px var(--f);cursor:pointer;transition:.2s}
+.filt button.on{background:#fff;color:var(--graf);border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;height:calc(100svh - 116px);min-height:440px}
+.t{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;background:#141822;cursor:zoom-in;transition:opacity .35s,filter .35s,transform .35s cubic-bezier(.23,1,.32,1)}
+.t.big{grid-column:span 2;grid-row:span 2}
+.t img,.t video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.t:hover img,.t:hover video{transform:scale(1.05)}
+.t .cap{position:absolute;inset:auto 0 0;padding:26px 10px 8px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.75));font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.t .vid{position:absolute;top:8px;right:8px;font:500 10px var(--mono);background:rgba(0,0,0,.55);padding:3px 7px;border-radius:99px;color:#fff}
+.grid.wait .t{opacity:0;transform:scale(.9)}
+.t{transition-delay:calc(var(--d,0)*55ms)}
+.t.off{opacity:.18;filter:grayscale(1);transform:scale(.97);pointer-events:none}
+
+/* 3 · aterrizaje */
+.s3{background:var(--azul);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-content:center;padding-bottom:56px}
+.s3 h2{font-size:clamp(52px,6.6vw,120px);color:#fff}
+.s3 .mono{color:rgba(255,255,255,.75)}
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.steps li{padding:12px 0 0;border-top:2px solid rgba(255,255,255,.35)}
+.steps li:first-child{border-color:var(--sig)}
+.steps b{display:block;font-size:15px}.steps span{font-size:13px;color:rgba(255,255,255,.78);line-height:1.35;display:block;margin-top:4px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;background:rgba(11,13,18,.28);padding:16px;border-radius:14px}
+.form input,.form select{width:100%;min-height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:16px var(--f);padding:0 12px}
+.form input::placeholder{color:rgba(255,255,255,.6)}.form select option{color:#000}
+.form .btn{grid-column:1/-1;justify-content:center}
+.faq{background:var(--niebla);color:var(--graf);border-radius:16px;padding:clamp(16px,2vw,26px);align-self:center}
+.faq h3{margin:0 0 6px;font:800 26px/1 var(--f);font-stretch:62%;text-transform:uppercase}
+.faq details{border-top:1px solid rgba(11,13,18,.15)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-weight:600;font-size:15px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{font-style:normal;transition:transform .25s}.faq details[open] summary i{transform:rotate(45deg)}
+.faq p{margin:0 0 12px;font-size:14px;color:rgba(11,13,18,.72)}
+.pilot{display:flex;gap:12px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid rgba(11,13,18,.15);font-size:13px}
+.pilot img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.foot{position:absolute;inset:auto var(--gut) 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font:500 11px var(--mono);color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.05em}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1200px);max-height:88vh}
+dialog::backdrop{background:rgba(5,6,9,.9)}
+dialog img,dialog video{max-width:100%;max-height:82vh;display:block;border-radius:10px}
+dialog p{margin:8px 0 0;font:500 12px var(--mono);color:#fff;text-transform:uppercase}
+.x{position:fixed;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#000;font-size:18px;cursor:pointer}
+.draft{position:fixed;left:50%;transform:translateX(-50%);top:22px;z-index:20;font:500 10px var(--mono);color:var(--graf);background:var(--sig);padding:4px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
+
+@media(min-width:901px){.scr{padding-right:calc(var(--gut) + 110px)}}
+@media(max-width:900px){
+  .rail{display:none}
+  .draft{display:none}
+  .s1-row,.s2,.s3{grid-template-columns:minmax(0,1fr)}
+  .grid{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:150px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s3{padding-bottom:70px}
+}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}.nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="cenit-iso" viewBox="0 0 104 104"><g transform="translate(2 2)"><path fill="currentColor" d="M87.16 83.46A50 50 0 1 1 87.16 16.54L72.29 29.93A30 30 0 1 0 72.29 70.07Z"/><circle cx="50" cy="50" r="13" fill="var(--dot,currentColor)"/></g></symbol>
+<symbol id="cenit-word" viewBox="0 0 426 140"><g transform="translate(2 38)" fill="currentColor"><path d="M87.16 83.46A50 50 0 1 1 87.16 16.54L72.29 29.93A30 30 0 1 0 72.29 70.07ZM110 0h20v100h-20ZM110 0h72v20h-72ZM110 40h62v20h-62ZM110 80h72v20h-72ZM200 0h20v100h-20ZM266 0h20v100h-20ZM200 0h22L286 100h-22ZM304 0h20v100h-20ZM342 0h80v20h-80ZM372 0h20v100h-20Z"/><circle cx="314" cy="-22" r="12" fill="var(--dot,currentColor)"/></g></symbol>
+<symbol id="cenit-hz" viewBox="0 0 485.6 118"><g transform="translate(4 14)"><use href="#cenit-iso" x="-2" y="-2" width="104" height="104"/><g transform="translate(140 10) scale(.8)"><use href="#cenit-word" x="-2" y="-38" width="426" height="140"/></g></g></symbol>
+</defs></svg>
+
+<header class="nav">
+  <a class="logo" href="#despegue" aria-label="CENIT, inicio"><svg viewBox="0 0 485.6 118"><use href="#cenit-hz"/></svg></a>
+  <a class="btn btn-acc" href="#aterrizaje">Cotizá tu vuelo ↗</a>
+</header>
+<nav class="rail" aria-label="Pantallas">
+  <a href="#despegue" class="on"><span>Despegue</span><i></i></a>
+  <a href="#recorrido"><span>Trabajos</span><i></i></a>
+  <a href="#aterrizaje"><span>Contacto</span><i></i></a>
+</nav>
+<span class="draft">Croquis · versión 3 scrolls</span>
+
+<main>
+<!-- 1 · Hero -->
+<section class="scr s1" id="despegue">
+  <video autoplay muted loop playsinline poster="assets/v/avata-poster.webp" aria-label="El DJI Avata despegando al atardecer"><source src="assets/v/avata-despegue-m.mp4" media="(max-width:760px)" type="video/mp4"><source src="assets/v/avata-despegue.mp4" type="video/mp4"></video>
+  <div class="rec mono"><i></i><span style="color:#fff">REC</span><span>B-roll aéreo · FPV · Córdoba</span></div>
+  <h1 class="rv">Todo cambia <em>desde arriba.</em></h1>
+  <div class="s1-row">
+    <p class="rv">Tomas aéreas y vuelos FPV para pueblos, empresas, loteos, campo y eventos. Filmamos desde donde nadie llega y te lo entregamos listo para publicar.</p>
+    <div class="ctas rv"><a class="btn btn-acc" href="#aterrizaje">Cotizá tu vuelo ↗</a><a class="btn btn-ghost" href="#recorrido">Ver tomas</a></div>
+  </div>
+  <div class="tele mono rv">
+    <span>Piloto <b>Joaquín Maggia</b></span><span>Equipo <b>DJI Avata · Phantom 4 Pro</b></span><span>Entrega <b>7 días</b></span><span>Zona <b>toda la provincia de Córdoba</b></span>
+  </div>
+</section>
+
+<!-- 2 · Trabajos + beneficios -->
+<section class="scr s2" id="recorrido">
+  <div class="s2-txt">
+    <span class="mono rv">Ya volamos acá</span>
+    <h2 class="rv">Tomas reales para <em>cada rubro.</em></h2>
+    <ul class="ben">
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg><b>Mostrás la escala real</b><p>Calles, accesos y entorno en una sola toma.</p></li>
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg><b>Frenás el scroll</b><p>Ángulos FPV que nadie ve todos los días.</p></li>
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><b>Listo para publicar</b><p>Fotos, reels y video horizontal del mismo vuelo.</p></li>
+    </ul>
+    <div class="filt rv" role="group" aria-label="Filtrar por rubro">
+      <button class="on" data-f="all">Todo</button><button data-f="pueblos">Pueblos</button><button data-f="eventos">Eventos</button><button data-f="inmo">Inmobiliarias</button><button data-f="industria">Industria y campo</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- 3 · Cómo funciona + FAQ + contacto -->
+<section class="scr s3" id="aterrizaje">
+  <div>
+    <span class="mono rv">Simple, en cuatro pasos</span>
+    <h2 class="rv">¿Despe<wbr>gamos?</h2>
+    <ol class="steps">
+      <li class="rv"><b>Nos contás</b><span>Qué querés mostrar y dónde.</span></li>
+      <li class="rv"><b>Planificamos</b><span>Luz, clima, zona y permisos.</span></li>
+      <li class="rv"><b>Volamos</b><span>Cenitales, órbitas y pasadas FPV.</span></li>
+      <li class="rv"><b>Entregamos</b><span>Vertical y horizontal, en 7 días.</span></li>
+    </ol>
+    <form class="form rv" id="form">
+      <input name="nombre" placeholder="Tu nombre" autocomplete="name" required aria-label="Nombre">
+      <select name="tipo" aria-label="Tipo de proyecto"><option>Pueblo / municipio</option><option>Empresa</option><option>Loteo / inmobiliaria</option><option>Campo / energía</option><option>Evento</option></select>
+      <input name="lugar" placeholder="¿Dónde? Localidad" aria-label="Lugar" style="grid-column:1/-1">
+      <button class="btn btn-acc" type="submit">Enviar por WhatsApp ↗</button>
+    </form>
+  </div>
+  <div class="faq rv">
+    <h3>Antes de despegar</h3>
+    <details><summary>¿Y si llueve o hay viento?<i>+</i></summary><p>Miramos el pronóstico. Si no se puede volar seguro, acordamos otra fecha.</p></details>
+    <details><summary>¿Fotos, video o las dos?<i>+</i></summary><p>Lo definimos en el brief: fotos, clips de B-roll o un video editado.</p></details>
+    <details><summary>¿Sirve para redes?<i>+</i></summary><p>Sí: cortes verticales para reels e historias y horizontales para web o YouTube.</p></details>
+    <details><summary>¿Vuelan cerca de gente o adentro?<i>+</i></summary><p>El FPV con protectores permite tomas más cercanas. Cada caso se evalúa según el lugar y la normativa.</p></details>
+    <details><summary>¿Hasta dónde viajan?<i>+</i></summary><p>Toda la provincia de Córdoba: Las Varillas, Villa María y alrededores.</p></details>
+    <div class="pilot"><img src="assets/f/piloto-s.webp" alt="El piloto con antiparras FPV"><div><b>Joaquín Maggia</b><br>Piloto FPV · WhatsApp +54 9 3533 40-5062</div></div>
+  </div>
+  <div class="foot"><span>© CENIT · Servicios de dron</span><span>Fotos y video: material propio</span><span>Diseño: Vértice Studio Creativo</span></div>
+</section>
+</main>
+
+<dialog id="lb"><button class="x" id="lbX" aria-label="Cerrar">✕</button><div id="lbM"></div><p id="lbC"></p></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=[ // [archivo, título, rubro, big]
+  ['f/pueblo-aereo','El pueblo desde arriba','pueblos',1],
+  ['v/festival','Festival en la plaza','eventos'],
+  ['f/loteo','Loteo con casas nuevas','inmo'],
+  ['f/industria','Planta y cantera','industria'],
+  ['v/torre','Órbita a la torre','pueblos'],
+  ['f/sierras-casas','Lotes entre sierras','inmo'],
+  ['v/desfile','Desfile escolar','eventos'],
+  ['f/solar','Parque solar','industria'],
+  ['v/lago-vm','Lago de Villa María','pueblos'],
+];
+$('#grid').innerHTML=T.map(([f,t,c,b],i)=>{
+  const v=f.startsWith('v/');
+  const m=v?`<video src="assets/${f}.mp4" poster="assets/${f}-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vid">▶ video</span>`
+           :`<img src="assets/${f}-s.webp" alt="" loading="lazy" decoding="async">`;
+  return `<button style="--d:${i}" class="t${b?' big':''}" data-c="${c}" data-i="${i}" aria-label="Ver: ${t}">${m}<span class="cap">${t}</span></button>`;
+}).join('');
+
+// videos de la grilla: play al pasar el mouse o cuando entran en pantalla en celular
+const vids=$$('.t video');
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
+vids.forEach(v=>io.observe(v));
+
+// filtro por rubro: atenúa lo que no corresponde, sin mover la grilla
+$$('.filt button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.filt button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  $$('.t').forEach(t=>t.classList.toggle('off',f!=='all'&&t.dataset.c!==f));
+}));
+
+// lightbox
+const lb=$('#lb');
+$('#grid').addEventListener('click',e=>{
+  const t=e.target.closest('.t'); if(!t) return;
+  const [f,title]=T[+t.dataset.i];
+  $('#lbM').innerHTML=f.startsWith('v/')?`<video src="assets/${f}.mp4" autoplay controls playsinline></video>`:`<img src="assets/${f}.webp" alt="">`;
+  $('#lbM').firstChild.setAttribute('aria-label',title);
+  $('#lbC').textContent=title; lb.showModal();
+});
+$('#lbX').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb) lb.close()});
+lb.addEventListener('close',()=>{$('#lbM').innerHTML=''});
+
+// formulario → WhatsApp
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault(); const d=new FormData(e.target);
+  const txt=`Hola CENIT! Soy ${d.get('nombre')}. Quiero cotizar un vuelo (${d.get('tipo')})${d.get('lugar')?' en '+d.get('lugar'):''}.`;
+  const a=document.createElement('a'); a.href='https://wa.me/5493533405062?text='+encodeURIComponent(txt); a.target='_blank'; a.rel='noopener'; a.click();
+});
+
+// riel de pantallas
+const secs=$$('.scr'), rail=$$('.rail a');
+const railIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target); rail.forEach((a,j)=>a.classList.toggle('on',i===j))}}),{threshold:.55});
+secs.forEach(s=>railIO.observe(s));
+
+// movimiento: Lenis + GSAP (si cargaron)
+if(window.gsap && !RM){
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({lerp:.1});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=$(a.getAttribute('href')); if(el){e.preventDefault(); lenis.scrollTo(el,{duration:1.2})}}));
+  }
+  // entrada del hero
+  gsap.from('.s1 .rv',{y:40,opacity:0,duration:1,stagger:.12,ease:'expo.out',delay:.15});
+  // el hero se aleja al bajar
+  gsap.to('.s1 video',{scale:1.15,yPercent:12,ease:'none',scrollTrigger:{trigger:'.s1',start:'top top',end:'bottom top',scrub:true}});
+  // revelados de las pantallas 2 y 3
+  ['.s2','.s3'].forEach(s=>{
+    gsap.from(`${s} .rv`,{y:36,opacity:0,duration:.9,stagger:.07,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 70%'}});
+  });
+  $('#grid').classList.add('wait');
+  ScrollTrigger.create({trigger:'.s2',start:'top 65%',once:true,onEnter:()=>{$('#grid').classList.remove('wait');setTimeout(()=>$$('.t').forEach(t=>t.style.removeProperty('--d')),1200)}});
+  // snap a las 3 pantallas en escritorio
+  if(matchMedia('(min-width:901px)').matches){
+    ScrollTrigger.create({start:0,end:'max',snap:{snapTo:v=>{const M=ScrollTrigger.maxScroll(window);const pts=secs.map(x=>Math.min(1,x.offsetTop/M));return pts.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a)},duration:{min:.3,max:.8},delay:.08,ease:'power2.inOut'}});
+  }
+}
+}
+</script>
+</body>
+</html>
